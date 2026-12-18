@@ -90,3 +90,11 @@
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media (prefers-reduced-motion: reduce){.logo-stage,.logo-stage *{animation:none!important}.logo-stage .shine,.logo-stage .wheel-sheen,.glint{display:none}}
 @media(max-width:520px){.brand .wordmark-img{height:34px}}
+
+/* Previews: show each screenshot in full (no cropping), two per row */
+.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.showcase-grid img{height:auto;object-fit:contain;background:#0d0f12}
+@media(max-width:700px){.showcase-grid{grid-template-columns:1fr}}
+.showcase-grid figure,.showcase-grid figure:last-child{grid-column:auto}
+.showcase-grid img,.showcase-grid figure:last-child img{width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto}
+@media(min-width:701px){.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}

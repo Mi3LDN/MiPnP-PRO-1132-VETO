@@ -7,6 +7,8 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 - **Logo:** every logo is now built from the approved artwork (`assets/brand-source/MiPnP-PRO-reference.png`) by `scripts/brand/build_from_reference.py`. This covers the app and installer icons, extension icons, PDF logo, the website hero and favicon, and the app and website header wordmarks. Corners are transparent. The vector redraw is retired.
 - **Website hero:** a light sweep clipped to the badge, an orbiting sheen around the gear, twinkling glints, a breathing gold glow, a gentle float and a floor reflection (all off for reduced motion).
 - **Official platform logos:** `assets/brands/` and `website/assets/brands/` now accept SVG or PNG.
+- **PDF heading:** flat, with no effects: "Summary" in white and "Diagnostics Report" in orange.
+- **Website previews:** screenshots are shown in full, two per row, instead of cropped.
 
 ## 2.7.0
 

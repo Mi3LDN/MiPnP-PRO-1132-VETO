@@ -11,7 +11,7 @@ const PAGE_W = 792, PAGE_H = 612;
 const COL = {
   ink: [0.13, 0.15, 0.18], grey: [0.42, 0.46, 0.51], line: [0.86, 0.87, 0.88], paper: [0.925, 0.933, 0.941], white: [1, 1, 1],
   charcoal: [0.09, 0.10, 0.12], panel: [0.16, 0.18, 0.21], silver: [0.89, 0.91, 0.93], gold: [0.96, 0.72, 0.24], goldDark: [0.72, 0.50, 0.08],
-  green: [0.09, 0.64, 0.29], amber: [0.93, 0.57, 0.04], red: [0.86, 0.21, 0.21], muted: [0.62, 0.65, 0.69]
+  orange: [0.969, 0.576, 0.118], green: [0.09, 0.64, 0.29], amber: [0.93, 0.57, 0.04], red: [0.86, 0.21, 0.21], muted: [0.62, 0.65, 0.69]
 };
 // Polished chrome and glossy gold (top to bottom), matched to the approved logo and shared with the app and website.
 const CHROME = [[1, 1, 1], [0.933, 0.941, 0.949], [0.541, 0.573, 0.608], [0.851, 0.867, 0.882], [1, 1, 1], [0.698, 0.722, 0.749]];
@@ -135,8 +135,8 @@ function pdfSummary(report, options = {}) {
   rect(0, 0, PAGE_W, 112, COL.charcoal); rect(0, 112, PAGE_W, 3, COL.gold);
   ops.push(`q 92 0 0 92 26 ${Y(102)} cm /Logo Do Q`);
   // Main heading: the logo carries the brand; the report title is the headline.
-  // Heading in two stainless finishes: "Summary" silver, "Diagnostics Report" gold.
-  const hw = metal(134, 56, 'Summary', 26, 'ShC'); const hw2 = metal(134 + hw + 8, 56, 'Diagnostics Report', 26, 'ShG');
+  // Flat heading, no effects: "Summary" white, "Diagnostics Report" orange.
+  const hw = text(134, 56, 'Summary', 26, COL.white, true); const hw2 = text(134 + hw + 8, 56, 'Diagnostics Report', 26, COL.orange, true);
   hline(134, 134 + hw + 8 + hw2, 70, COL.gold, 1.2);
   text(134, 92, `Local-first report  |  Run ${String(report.run_id || 'unknown').slice(0, 8).toUpperCase()}  |  Full task history in the TXT and JSON files`, 8, COL.muted);
   // readiness banner
