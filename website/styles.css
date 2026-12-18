@@ -149,3 +149,12 @@
 .download-grid article:hover .os-icon{transform:scale(1.15)}
 .car-btn{transition:opacity .2s,background .2s,transform .2s}.car-btn:hover{transform:translateY(-50%) scale(1.08)}
 @media (prefers-reduced-motion: reduce){.primary,.outline,.free-dl,.textlink,.grid article,.feat,.download-grid article,.developer,.guide-notes,.car-btn{transition:none!important;transform:none!important}}
+
+/* Flat wordmark: Montserrat ExtraBold with tight tracking, closest match to the logo lettering */
+@font-face{font-family:"MiPnP Display";src:url("./assets/fonts/Montserrat-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+.wm-line{font-weight:800;letter-spacing:-.035em;word-spacing:-.06em}
+.wm-plate{font-weight:800;letter-spacing:.01em}
+/* "One toolkit" heading: logos sit inline on the text baseline so "and" lines up */
+.os-inline{display:inline;white-space:nowrap}
+.os-inline .brand-logo{display:inline-block;width:.78em;height:.78em;margin:0 .22em 0 .06em;vertical-align:-.04em}
+.os .brand-logo{margin-left:0;margin-right:6px}

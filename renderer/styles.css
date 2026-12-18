@@ -180,3 +180,8 @@ body.running .check-row.pending .ci{stroke:#f2c15a}
 .brand-tag{min-width:100%!important;margin-inline:0!important}
 .wm-line{font-size:30px}.wm-plate{font-size:15px}
 @media(max-width:620px){.wm-line{font-size:22px}.wm-plate{font-size:11px}}
+
+/* Flat wordmark: Montserrat ExtraBold with tight tracking, closest match to the logo lettering */
+@font-face{font-family:"MiPnP Display";src:url("../assets/fonts/Montserrat-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+.wm-line{font-weight:800;letter-spacing:-.035em;word-spacing:-.06em}
+.wm-plate{font-weight:800;letter-spacing:.01em}

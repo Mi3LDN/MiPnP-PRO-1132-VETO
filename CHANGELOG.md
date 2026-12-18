@@ -4,6 +4,8 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 
 ## 2.7.2
 
+- **Flat wordmark weight:** Montserrat ExtraBold with tight tracking, closer to the logo lettering than the previous Black weight.
+- **Logos only:** the neutral computer symbols beside the Apple, Windows and Chromium logos are removed (app header, heading and download cards). In the "One toolkit" heading, the logos sit on the text baseline so "and" lines up.
 - **Platform logos:** white Apple, Windows and Chromium logos (supplied by the owner) are added. They appear next to the OS version in the app header, and on the website in the "One toolkit" heading and the download cards.
 - **Flat wordmark:** "MiPnP+ PRO", the 1132 VETO plate and "AUTONOMOUS RECOVERY ENGINE" are plain text in the logo's colours (white, gold, black on gold), with no effects, in the app header, the website and every policy page. The badge logo keeps its artwork.
 - **Website hover animation:** buttons lift with a soft glow, the download arrow nudges and nav links underline. Boxes and cards lift with a gold edge and their icons react. All of this is off for reduced motion.
