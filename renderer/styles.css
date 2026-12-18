@@ -164,3 +164,8 @@ body.running .check-row.pending .ci{stroke:#f2c15a}
 .brand-sub{margin-top:2px;color:#cfd4d8}
 .brand-mark{width:78px;height:78px;border-radius:0;filter:drop-shadow(0 0 10px #f5b73b44) drop-shadow(0 4px 10px #000a)}
 @media(max-width:620px){.wordmark-img{height:40px}}
+
+/* "AUTONOMOUS RECOVERY ENGINE" spans exactly the width of the wordmark above it */
+.brand-text{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content}
+.brand-tag{display:block;width:0;min-width:96%;margin-inline:2%;height:auto;aspect-ratio:236/15;margin-top:3px;overflow:visible}
+.brand-tag text{font:700 11px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#cfd4d8}

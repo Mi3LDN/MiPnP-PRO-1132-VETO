@@ -114,3 +114,8 @@
 .car-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#ffffff33;cursor:pointer}
 .car-dots button[aria-selected=true]{background:#e7b43a;width:26px;border-radius:6px}
 @media (hover:none){.car-btn{opacity:1;width:44px;height:44px}}
+
+/* "AUTONOMOUS RECOVERY ENGINE" spans exactly the width of the wordmark above it */
+.brand-text{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content}
+.brand-tag{display:block;width:0;min-width:96%;margin-inline:2%;height:auto;aspect-ratio:236/15;margin-top:3px;overflow:visible}
+.brand-tag text{font:700 11px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#cfd4d8}
