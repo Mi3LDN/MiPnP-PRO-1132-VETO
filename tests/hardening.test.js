@@ -36,7 +36,7 @@ test('audit verification detects tampered task entries',async()=>{
 });
 test('actual DNS repair triggers a second scan and comparison in the final report',async()=>{
  const root=tmp();try{
-  const store=new Store(root);store.patch({maintenanceConsent:true,automaticSafeMaintenance:true});
+  const store=new Store(root);store.patch({maintenanceConsent:true,automaticSafeMaintenance:true,startZoomAfterCare:false});
   let scans=0,dnsFixes=0;
   const zoom={installed:true,version:'7.0.0',update:{status:'current',currentVersion:'7.0.0',latestVersion:'7.0.0'}};
   const deps={osSummary:()=>({os:'Test',arch:'x64'}),detectZoom:async()=>zoom,zoomRunning:async()=>false,scan:async()=>{scans++;return{zoom,checks:[check('dns','DNS',scans>1?'pass':'fail','test')]};},eligibleCachePaths:()=>[],networkPreflight:async()=>({status:'passed',detail:'ok'}),mediaPermissions:async()=>({status:'passed',detail:'ok'}),flushDns:async()=>{dnsFixes++;return {results:[{command:'test',ok:true}]};}};

@@ -46,7 +46,12 @@ async function meetingInProgress({ platform = process.platform, run = exec } = {
       for (const name of MEETING_HELPERS) if (new RegExp(`^"${name}\\.exe"`, 'im').test(stdout)) found.push(name);
     } else {
       for (const name of MEETING_HELPERS) {
-        try { await run('/usr/bin/pgrep', ['-x', name], { timeout: 3000 }); found.push(name); } catch { /* exit 1 = not running */ }
+        try { await run('/usr/bin/pgrep', ['-x', name], { timeout: 3000 }); found.push(name); }
+        catch (error) {
+          // pgrep exits 1 when nothing matches. Anything else (timeout, missing pgrep, error) means we could not tell.
+          if (error && error.code === 1) continue;
+          throw error;
+        }
       }
     }
   } catch { return { inMeeting: false, checked: false, evidence: [] }; }

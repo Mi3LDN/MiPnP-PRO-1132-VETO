@@ -7,7 +7,8 @@ where npm >nul 2>nul
 if errorlevel 1 goto missing
 node --version >nul 2>nul
 if errorlevel 1 goto broken
-npm --version >nul 2>nul
+REM npm is npm.cmd on Windows: without CALL, control would not return to this script.
+call npm --version >nul 2>nul
 if errorlevel 1 goto broken
 for /f %%V in ('node -p "require('./package.json').version"') do set "APP_VERSION=%%V"
 for /f %%V in ('node -p "require('./package.json').devDependencies.electron"') do set "EXPECTED_ELECTRON=%%V"

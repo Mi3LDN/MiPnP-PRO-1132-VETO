@@ -9,6 +9,7 @@ const { backupDeepState, deepPreview } = require('./advanced');
 const { steps: workflowSteps, summary: workflowSummary } = require('./workflow-matrix');
 const { closeZoom, meetingInProgress } = require('./zoom-control');
 const { networkQuality } = require('./network-quality');
+const { OperationLock } = require('./lock');
 const AUTOMATIONS = ['closeZoom', 'endMeeting', 'updates', 'cache', 'deep', 'launch'];
 
 class AutonomousEngine extends EventEmitter {
@@ -16,16 +17,33 @@ class AutonomousEngine extends EventEmitter {
     super(); this.reports = overrides.reports || new ReportStore(root); this.store = store;
     this.deps = { scan, detectZoom, zoomRunning, closeZoom, meetingInProgress, osSummary, backupCache, flushDns, eligibleCachePaths, backupDeepState, deepPreview, ...platform, ...overrides };
     this.active = false; this.cancelRequested = false; this.current = null;
+    // Shared with manual repairs and restores (main.js), so they never move files at the same time as a run.
+    this.lock = overrides.lock || new OperationLock();
+  }
+  // Records a recovery snapshot in the list. The snapshot is already safe on disk (its manifest), so a failed
+  // save is reported and the snapshot is picked up again the next time the app starts.
+  saveSnapshot(report, backup) {
+    try { this.store.addBackup(backup); return true; }
+    catch (error) {
+      report.deferred.push(`Recovery snapshot ${String(backup.id).slice(0, 8)} is safe on disk but could not be added to the list (${error.message}); it will be listed the next time the app starts.`);
+      return false;
+    }
   }
   cancel() { if (!this.active) return false; this.cancelRequested = true; return true; }
   getCurrent() { return this.current ? sanitized(this.current) : null; }
   // unattended: scheduled/background runs. They never close Zoom, change data, open dialogs, installers or Zoom windows.
   // consent: the automations the user left ticked in the pre-run prompt for this run (user-initiated runs only).
-  async run({ unattended = false, consent = null } = {}) {
+  async run(options = {}) {
+    if (this.active) throw new Error('The autonomous engine is already running.');
+    const release = this.lock.acquire('A recovery run');
+    this.active = true; this.cancelRequested = false;
+    // Everything from here, including report set-up and the final audit writes, is covered by this finally.
+    try { return await this.execute(options); }
+    finally { this.active = false; release(); }
+  }
+  async execute({ unattended = false, consent = null } = {}) {
     const approved = {};
     for (const k of AUTOMATIONS) approved[k] = !unattended && !!consent && consent[k] === true;
-    if (this.active) throw new Error('The autonomous engine is already running.');
-    this.active = true; this.cancelRequested = false;
     const report = { run_id: crypto.randomUUID(), application: 'MiPnP+ PRO - 1132 VETO', version: require('../package.json').version, started_at: new Date().toISOString(), finished_at: null, outcome: null, system: this.deps.osSummary(), zoom: null, readiness_score: null, baseline_readiness_score: null, post_readiness_score: null, post_checks: [], checks: [], tasks: [], changes: [], deferred: [], audit_hash: 'GENESIS', workflow_coverage: {status:'unverified',steps:[],counts:{}}, error: null };
     this.current = report; this.reports.start(report); this.emit('start', { run_id: report.run_id });
     const task = async (id, label, fn, risk = 'read-only') => {
@@ -50,7 +68,11 @@ class AutonomousEngine extends EventEmitter {
         // Never end a call by surprise: if a meeting appears to be running, close Zoom only when the user ticked "end the meeting".
         if (await this.deps.zoomRunning()) {
           const m = await this.deps.meetingInProgress();
-          report.meeting = { in_meeting: m.inMeeting, evidence: m.evidence };
+          report.meeting = { in_meeting: m.inMeeting, checked: m.checked !== false, evidence: m.evidence };
+          if (m.checked === false && !approved.endMeeting) {
+            report.deferred.push("Zoom's meeting status could not be checked, so Zoom was left open. Run again, or tick \"End the meeting\" if you are not in a call.");
+            return { status: 'deferred', detail: 'Meeting status could not be checked; Zoom was left open and repairs that need it closed were skipped.' };
+          }
           if (m.inMeeting && !approved.endMeeting) {
             report.deferred.push('A Zoom meeting appears to be in progress, so Zoom was left open. Run again after the meeting.');
             return { status: 'deferred', detail: 'A Zoom meeting appears to be in progress; Zoom was left open and repairs that need it closed were skipped.' };
@@ -98,6 +120,8 @@ class AutonomousEngine extends EventEmitter {
       const running = await this.deps.zoomRunning();
       await task('meeting-guard', 'Active-session protection', async () => ({ status: running ? 'deferred' : 'passed', detail: running ? 'Zoom process detected. All disruptive maintenance is deferred; call state cannot be reliably inferred.' : 'Zoom process not detected. Idle-time actions remain consent-controlled.' }));
       const stored = this.store.get();
+      let installerOpened = false;
+      const INSTALLER_WAIT = { status: 'deferred', detail: 'A Zoom installer is open. This step waits until it has finished; run again afterwards.' };
       // A user-started run uses the choices made in the pre-run prompt; background runs never change anything.
       const cfg = consent && !unattended ? { ...stored, automaticZoomUpdates: approved.updates, automaticSafeMaintenance: approved.cache, maintenanceConsent: approved.cache, advancedResetEnabled: approved.deep, startZoomAfterCare: approved.launch }
         : unattended ? { ...stored, automaticSafeMaintenance: false, maintenanceConsent: false } : stored;
@@ -114,6 +138,7 @@ class AutonomousEngine extends EventEmitter {
             try {
               const r = await this.deps.prepareZoomUpdate(u);
               if (r.status === 'opened') {
+                installerOpened = true;
                 report.changes.push({ action: 'Verified official Zoom installer opened', detail: `Installer v${u.latestVersion} launched; final installation requires native OS approval.` });
                 report.deferred.push('Zoom installer opened; complete operating-system authorisation and rerun diagnostics to verify the new version.');
                 return { status: 'deferred', detail: `Zoom ${u.latestVersion} installer signature-verified and opened; final installation unverified.` };
@@ -138,6 +163,7 @@ class AutonomousEngine extends EventEmitter {
       });
       await task('deep-reset', 'Advanced Zoom state refresh', async () => {
         if (!cfg.advancedResetEnabled) return {status:'skipped',detail:'Available as a backup-first advanced repair stage; advanced reset is not authorised.'};
+        if (installerOpened) return INSTALLER_WAIT;
         if (unattended) return {status:'deferred',detail:'Background scan: advanced reset needs you present to authorise it; no state changed.'};
         if (running || await this.deps.zoomRunning()) return {status:'deferred',detail:'Zoom is running or state uncertain; no local preferences or logs changed.'};
         const preview = this.deps.deepPreview();
@@ -145,23 +171,25 @@ class AutonomousEngine extends EventEmitter {
         // Authorised either by the user's pre-run prompt selection, or (CLI/legacy) by a native confirmation.
         if (!approved.deep && (!this.deps.authorizeDeepReset || !await this.deps.authorizeDeepReset(preview))) return {status:'deferred',detail:'Explicit authorisation not granted; no state changed.'};
         const backup = await this.deps.backupDeepState(this.reports.root.replace(/[/\\]runs$/, ''));
-        this.store.addBackup(backup);
+        const listed = this.saveSnapshot(report, backup);
         report.changes.push({action:'Authorised Zoom local-state refresh',backup_id:backup.id,detail:`${backup.moved.length} files moved to protected recovery.`});
-        return {status:'passed',backup_id:backup.id,detail:`${backup.moved.length} allowlisted local-state item(s) moved to recovery snapshot.`};
+        return {status:listed?'passed':'warning',backup_id:backup.id,detail:`${backup.moved.length} allowlisted local-state item(s) moved to recovery snapshot.`};
       }, 'advanced');
       await task('maintenance', 'Autonomous reversible maintenance', async () => {
         if (unattended) return { status: 'skipped', detail: 'Background scan: maintenance only runs when you start a recovery.' };
         if (!cfg.automaticSafeMaintenance || !cfg.maintenanceConsent) return { status: 'skipped', detail: 'Not selected for this run.' };
+        if (installerOpened) return INSTALLER_WAIT;
         if (running || await this.deps.zoomRunning()) { report.deferred.push('Cache maintenance deferred because Zoom may be in a meeting.'); return { status: 'deferred', detail: 'Zoom is running; no cache data changed.' }; }
         if (!this.deps.eligibleCachePaths().length) return { status: 'skipped', detail: 'No eligible cache to refresh.' };
         const backup = await this.deps.backupCache(this.reports.root.replace(/[/\\]runs$/, ''));
-        this.store.addBackup(backup);
+        const listed = this.saveSnapshot(report, backup);
         report.changes.push({ action: 'Temporary Zoom cache refresh', backup_id: backup.id, detail: `${backup.moved.length} cache directories safely moved to recovery.` });
-        return { backup_id: backup.id, detail: `Safely refreshed ${backup.moved.length} temporary cache directories. Recovery snapshot ${backup.id.slice(0, 8)} available.` };
+        return { status: listed ? 'passed' : 'warning', backup_id: backup.id, detail: `Safely refreshed ${backup.moved.length} temporary cache directories. Recovery snapshot ${backup.id.slice(0, 8)} available.` };
       }, 'reversible');
       await task('dns-remediation', 'Targeted DNS recovery', async () => {
         const badDns = report.checks.some(x => x.id === 'dns' && x.status === 'fail');
         if (!badDns) return { status: 'skipped', detail: 'System DNS resolution passed; no refresh necessary.' };
+        if (installerOpened) return INSTALLER_WAIT;
         if (!cfg.maintenanceConsent || !cfg.automaticSafeMaintenance) return { status: 'deferred', detail: 'DNS resolution failed; manual approval required for maintenance.' };
         if (running || await this.deps.zoomRunning()) return { status: 'deferred', detail: 'DNS refresh deferred while Zoom is running.' };
         const result = await this.deps.flushDns();
@@ -198,6 +226,7 @@ class AutonomousEngine extends EventEmitter {
       await task('zoom-launch', 'Verified Zoom launch handoff', async () => {
         if (!cfg.startZoomAfterCare) return {status:'skipped',detail:'Automatic Zoom launch is disabled; no new Zoom window opened.'};
         if (unattended) return {status:'skipped',detail:'Background scan: Zoom is never launched unattended.'};
+        if (installerOpened) return INSTALLER_WAIT;
         if (!report.zoom?.installed || !this.deps.launchZoom) return {status:'deferred',detail:'A supported Zoom installation/launcher is not available.'};
         if (await this.deps.zoomRunning()) return {status:'skipped',detail:'Zoom is already running; no duplicate instance started.'};
         const launch = await this.deps.launchZoom(report.zoom);
@@ -223,34 +252,37 @@ class AutonomousEngine extends EventEmitter {
       if (report.outcome !== 'Ready' && report.readiness_score !== null) report.readiness_score = this.readiness(report);
       this.record(report, 'report', 'Final diagnostic summary', 'passed', `Outcome ${report.outcome}. Local PDF, TXT and JSON generated.`, 'read-only', 0);
       report.artifacts = { pdf: `${this.reports.folder(report.run_id)}/summary.pdf`, txt: `${this.reports.folder(report.run_id)}/summary.txt`, json: `${this.reports.folder(report.run_id)}/report.json` };
-      try {
-        this.reports.complete(report);
-        this.store.record({ type: 'autonomous-run', label: `${report.outcome} · ${report.tasks.length} logged steps`, run_id: report.run_id });
-        this.reports.prune(this.store.get().logRetentionDays || 30);
-        this.emit('complete', sanitized(report));
-      } finally {
-        // A failed disk write must never leave the engine permanently locked.
-        this.active = false;
-      }
+      this.reports.complete(report);
+      this.store.record({ type: 'autonomous-run', label: `${report.outcome} · ${report.tasks.length} logged steps`, run_id: report.run_id });
+      this.reports.prune(this.store.get().logRetentionDays || 30);
+      this.emit('complete', sanitized(report));
     }
     return sanitized(report);
   }
   // 100 means nothing is left to do. Anything outstanding lowers the score, so 100 and "Deferred" can never appear together.
+  // The base always comes from the (latest) diagnostic checks, never from an already-adjusted score,
+  // so finalising twice cannot deduct the same penalty twice.
   readiness(report) {
-    const base = report.readiness_score ?? score(report.checks);
-    if (base === null || base === undefined) return null;
-    const tasks = report.tasks.filter(t => !String(t.id).startsWith('health-') && !String(t.id).startsWith('post-health-'));
-    const penalty = tasks.filter(t => t.status === 'failed').length * 15 + tasks.filter(t => t.status === 'warning').length * 5 + report.deferred.length * 5;
+    const base = score(report.checks);
+    if (base === null || base === undefined) return report.readiness_score ?? null;
+    const tasks = this.outstandingTasks(report);
+    const deferredCount = Math.max(report.deferred.length, tasks.filter(t => t.status === 'deferred').length);
+    const penalty = tasks.filter(t => t.status === 'failed').length * 15 + tasks.filter(t => t.status === 'warning').length * 5 + deferredCount * 5;
     let value = Math.max(0, base - penalty);
     if (report.outcome !== 'Ready') value = Math.min(value, 99);
     return value;
   }
+  // Tasks that still count. Individual health checks are judged through report.checks (the latest scan), and
+  // the baseline diagnostics task is superseded once a post-repair scan has run.
+  outstandingTasks(report) {
+    return report.tasks.filter(t => !/^(?:post-)?health-/.test(String(t.id)) && !(t.id === 'diagnostics' && report.post_checks?.length));
+  }
   outcome(report) {
+    const tasks = this.outstandingTasks(report);
     if (report.tasks.some(t => t.status === 'failed')) return 'Incomplete';
     if (report.checks.some(x => x.status === 'fail')) return 'Needs attention';
-    if (report.deferred.length) return 'Deferred';
-    const unresolvedTaskWarnings = report.tasks.some(t => t.status === 'warning' && !(t.id === 'diagnostics' && report.post_checks.length));
-    if (report.checks.some(x => x.status === 'warn') || unresolvedTaskWarnings) return 'Needs attention';
+    if (report.deferred.length || tasks.some(t => t.status === 'deferred')) return 'Deferred';
+    if (report.checks.some(x => x.status === 'warn') || tasks.some(t => t.status === 'warning')) return 'Needs attention';
     return 'Ready';
   }
   record(report, id, label, status, detail, risk, elapsed_ms, backup_id = null) {

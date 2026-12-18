@@ -82,7 +82,11 @@
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
       "shortcutName": "MiPnP+ PRO - 1132 VETO",
-      "runAfterFinish": true
+      "runAfterFinish": true,
+      "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}-Portable.${ext}"
     },
     "linux": {
       "icon": "assets/icons",

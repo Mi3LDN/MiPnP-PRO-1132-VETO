@@ -17,7 +17,8 @@ const { Store } = require('./core/store');
 const { sanitized } = require('./core/report');
 const secret = crypto.randomBytes(32).toString('hex');
 const tokenOk = t => typeof t === 'string' && t.length === secret.length && crypto.timingSafeEqual(Buffer.from(t), Buffer.from(secret));
-const basedir = process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(),'AppData','Local'), 'MiPnP-PRO-1132-VETO')
+// VETO_DATA_DIR overrides the data folder (used by the tests, so they never touch real reports).
+const basedir = process.env.VETO_DATA_DIR ? path.resolve(process.env.VETO_DATA_DIR) : process.platform === 'win32' ? path.join(process.env.LOCALAPPDATA || path.join(os.homedir(),'AppData','Local'), 'MiPnP-PRO-1132-VETO')
   : process.platform === 'darwin' ? path.join(os.homedir(), 'Library', 'Application Support', 'MiPnP-PRO-1132-VETO')
   : path.join(process.env.XDG_DATA_HOME || path.join(os.homedir(), '.local', 'share'), 'MiPnP-PRO-1132-VETO');
 fs.mkdirSync(basedir, {recursive:true, mode:0o700});

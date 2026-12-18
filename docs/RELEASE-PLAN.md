@@ -31,7 +31,8 @@ Verify with `signtool verify /pa /v <exe>` and `Get-AuthenticodeSignature`. Inst
 `.github/workflows/build.yml` already runs tests on pull requests and, on a `v*` tag, builds both platforms, signs them when the secrets below are present, and attaches the binaries plus `SHA256SUMS.txt` to a **draft** GitHub Release.
 - macOS secrets: `MAC_CSC_LINK` (base64 .p12), `MAC_CSC_KEY_PASSWORD`, `APPLE_API_KEY` (.p8 contents), `APPLE_API_KEY_ID`, `APPLE_API_ISSUER`.
 - Windows: `WIN_CSC_LINK` / `WIN_CSC_KEY_PASSWORD` only work for legacy file certificates. For Azure Trusted Signing or a cloud HSM, add `win.azureSignOptions` or a custom `sign` hook to `package.json` (see section 2).
-- Still to do: protect the release job with an `environment: release` approval rule, and pin actions to commit SHAs.
+- Done in 2.7.2: signing runs only in the `build` job, which uses the `release` environment; pull requests use a separate `pr-build` job with no secrets. Move the signing secrets above from repository secrets into **Settings → Environments → release**, and set its deployment rule to allow only `v*` tags.
+- Still to do: pin actions to commit SHAs.
 
 ## 4. Physical-device acceptance (from RELEASE-CHECKLIST.md)
 Test on at least macOS 13, macOS 15/26 Apple Silicon, macOS Intel, Windows 10 x64, Windows 11 x64 and Windows 11 ARM64:
@@ -46,7 +47,8 @@ Test on at least macOS 13, macOS 15/26 Apple Silicon, macOS Intel, Windows 10 x6
 - [ ] Extension: with a Zoom tab open, cleanup completes. On other sites the button stays disabled.
 
 ## 5. Publishing
-1. Upload the signed artefacts to the site's `downloads/` folder, regenerate `SHA256SUMS.txt`, and switch the macOS and Windows cards from "Native installer not released" to download buttons.
-2. Add a privacy notice (what's collected locally, that there is no telemetry, where reports live) and a support contact before release. Neither exists yet.
+1. Publish the draft GitHub Release. The website's extension and checksum buttons already link to `releases/latest/download/…`, so they work as soon as a release is published. Then switch the macOS and Windows cards from "Native installer not released" to download buttons pointing at the release assets.
+2. Privacy notice: done (`PRIVACY.md`, `website/privacy.html`). Still to fill in before release: the publisher name, address, privacy contact email and hosting details marked in `website/privacy.html`.
 3. Serve the site over HTTPS only. Consider publishing the extension through the Chrome Web Store rather than as a developer-mode zip.
-4. Choose a licence. `package.json` says `UNLICENSED`, so it's not clear what people can do with the source zip offered for download.
+4. Licence: done. The source is MIT (`LICENSE`, `package.json`).
+5. Security reports: `SECURITY.md` points at GitHub private vulnerability reporting. Turn it on under **Settings → Security → Private vulnerability reporting**, or the link shows an error.

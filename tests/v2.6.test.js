@@ -25,7 +25,7 @@ function engineWith(dir, over = {}) {
 }
 
 test('meeting detection looks for Zoom meeting helper processes on every platform', async () => {
-  const mac = await meetingInProgress({ platform: 'darwin', run: async (f, a) => { if (a[1] === 'CptHost') return { stdout: '123' }; throw new Error('none'); } });
+  const mac = await meetingInProgress({ platform: 'darwin', run: async (f, a) => { if (a[1] === 'CptHost') return { stdout: '123' }; throw Object.assign(new Error('none'), { code: 1 }); } });
   assert.deepEqual(mac, { inMeeting: true, checked: true, evidence: ['CptHost'] });
   const win = await meetingInProgress({ platform: 'win32', run: async () => ({ stdout: '"explorer.exe","1"\r\n"aomhost64.exe","2"\r\n' }) });
   assert.equal(win.inMeeting, true); assert.deepEqual(win.evidence, ['aomhost64']);

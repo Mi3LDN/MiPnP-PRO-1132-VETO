@@ -7,6 +7,7 @@ const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const { getCacheCandidates, zoomRunning } = require('./diagnostics');
 const exec = promisify(execFile);
+const { Journal, moveNoReplace, removeSnapshotFolder } = require('./recovery');
 const exists = p => { try { return fs.existsSync(p); } catch { return false; } };
 function hasSymlinkInParents(p) {
   let cursor = path.resolve(path.dirname(p));
@@ -29,33 +30,39 @@ function preview(action) {
   if (action === 'dns') return { action, count: 1, targets: [], title: 'Refresh system DNS cache', detail: 'Ask the operating system to refresh cached DNS lookups. This does not modify DNS servers, VPN, firewall or proxy settings. Some macOS versions may require administrator permission.' };
   throw new Error('Unknown repair action');
 }
-async function backupCache(baseDir) {
-  if (await zoomRunning()) throw new Error('Close Zoom completely before refreshing its cache.');
+async function backupCache(baseDir, { isRunning = () => zoomRunning() } = {}) {
+  if (await isRunning()) throw new Error('Close Zoom completely before refreshing its cache.');
   const items = eligibleCachePaths();
   if (!items.length) throw new Error('No safe, eligible Zoom caches were found.');
-  const id = crypto.randomUUID();
+  const id = crypto.randomUUID(); const at = new Date().toISOString(); const label = 'Zoom cache refresh';
   const backupRoot = path.join(baseDir, 'recovery', id);
-  fs.mkdirSync(backupRoot, { recursive: true, mode: 0o700 });
+  // The manifest is on disk before anything moves, and lists each item before it moves.
+  const journal = new Journal(backupRoot, { id, type: 'cache', at, label });
   const moved = [];
   try {
     for (let i = 0; i < items.length; i++) {
       const src = items[i];
-      if (await zoomRunning()) throw new Error('Zoom started during cache maintenance; reverting changes.');
+      if (await isRunning()) throw new Error('Zoom started during cache maintenance; reverting changes.');
       if (!eligibleCachePaths().includes(src)) continue;
       const dest = path.join(backupRoot, String(i).padStart(2, '0'));
-      fs.renameSync(src, dest);
+      journal.intend({ from: src, to: dest });
+      moveNoReplace(src, dest);
       moved.push({ from: src, to: dest });
     }
   } catch (e) {
-    // Roll back immediately if the operation was not fully successful.
-    for (const item of moved.reverse()) { try { fs.renameSync(item.to, item.from); } catch { /* show recovery path on error */ } }
-    throw new Error(`Cache backup failed: ${e.message}. Inspect ${backupRoot} before retrying.`);
+    // Roll back immediately if the operation was not fully successful, never over newer data.
+    const stuck = [];
+    for (const item of moved.reverse()) { try { moveNoReplace(item.to, item.from); } catch { stuck.push(item); } }
+    if (stuck.length) { journal.keep(stuck); throw new Error(`Cache backup failed: ${e.message}. ${stuck.length} item(s) stay in recovery snapshot ${id.slice(0, 8)}; restore it from Recovery.`); }
+    journal.discard();
+    throw new Error(`Cache backup failed: ${e.message}. Rollback complete.`);
   }
-  if (!moved.length) { try { fs.rmdirSync(backupRoot); } catch {} throw new Error('No eligible cache remained to move.'); }
-  return { id, at: new Date().toISOString(), label: 'Zoom cache refresh', moved, restored: false };
+  if (!moved.length) { journal.discard(); throw new Error('No eligible cache remained to move.'); }
+  journal.finish(moved);
+  return { id, type: 'cache', at, label, moved, restored: false };
 }
-async function restoreCache(backup, baseDir) {
-  if (await zoomRunning()) throw new Error('Close Zoom before restoring its cache.');
+async function restoreCache(backup, baseDir, { isRunning = () => zoomRunning() } = {}) {
+  if (await isRunning()) throw new Error('Close Zoom before restoring its cache.');
   if (!backup || typeof backup.id !== 'string' || !/^[0-9a-f-]{36}$/.test(backup.id)) throw new Error('Invalid recovery record.');
   const root = path.resolve(baseDir, 'recovery', backup.id);
   const known = new Set(getCacheCandidates().map(p => path.resolve(p)));
@@ -75,18 +82,20 @@ async function restoreCache(backup, baseDir) {
   const restored = [];
   try {
     for (const item of validated) {
-      if (await zoomRunning()) throw new Error('Zoom reopened during recovery.');
+      if (await isRunning()) throw new Error('Zoom reopened during recovery.');
       fs.mkdirSync(path.dirname(item.target), { recursive: true });
-      fs.renameSync(item.source, item.target);
+      // Atomic: fails instead of replacing anything Zoom created since the check above.
+      moveNoReplace(item.source, item.target);
       restored.push(item);
     }
   } catch (error) {
     const failures = [];
     for (const item of restored.reverse()) {
-      try { fs.renameSync(item.target, item.source); } catch (e) { failures.push(e.message); }
+      try { moveNoReplace(item.target, item.source); } catch (e) { failures.push(e.message); }
     }
     throw new Error(`Recovery stopped: ${error.message}. ${failures.length ? `Partial rollback; inspect ${root}.` : 'Rollback complete.'}`);
   }
+  removeSnapshotFolder(root);
   return { restored: restored.map(x => x.target) };
 }
 async function flushDns() {

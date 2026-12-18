@@ -24,7 +24,7 @@
   }
   const on=(event,cb)=>{const set=callbacks.get(event)||new Set();set.add(cb);callbacks.set(event,set);return()=>set.delete(cb);};
   const report=(id,format,dl)=>{
-    if (!/^[a-f0-9-]{36}$/i.test(id) || !['pdf','json','txt'].includes(format))throw Error('Invalid report request.');
+    if (!/^[a-f0-9-]{36}$/i.test(id) || !['pdf','json','txt','ansi'].includes(format))throw Error('Invalid report request.');
     const url=`/api/report?t=${encodeURIComponent(token)}&id=${encodeURIComponent(id)}&format=${format}&dl=${dl?'yes':'no'}`;
     if(dl){ const a=document.createElement('a');a.href=url;a.download='';document.body.append(a);a.click();a.remove(); }
     else window.open(url,'_blank','noopener,noreferrer');

@@ -4,9 +4,13 @@ const assert=require('node:assert/strict');
 const {spawn}=require('node:child_process');
 const path=require('node:path');
 const {once}=require('node:events');
+const fs=require('node:fs');
+const os=require('node:os');
 const runner=path.resolve(__dirname,'../browser-server.js');
 test('local browser app serves real diagnostics, secured APIs and PDF reports', {timeout:35000},async()=>{
- const proc=spawn(process.execPath,[runner],{env:{...process.env,VETO_NO_BROWSER:'1'},stdio:['ignore','pipe','pipe']});
+ // Its own data folder: the test must never write reports into, or prune, the developer's real ones.
+ const dataDir=fs.mkdtempSync(path.join(os.tmpdir(),'veto-local-api-'));
+ const proc=spawn(process.execPath,[runner],{env:{...process.env,VETO_NO_BROWSER:'1',VETO_DATA_DIR:dataDir},stdio:['ignore','pipe','pipe']});
  try {
   let buffer=''; const url=await Promise.race([
     new Promise((resolve,reject)=>{
@@ -42,5 +46,5 @@ test('local browser app serves real diagnostics, secured APIs and PDF reports', 
   const safeConfig=await call('store:update',{values:{advancedResetEnabled:true,automaticSafeMaintenance:true,automaticZoomUpdates:true}});
   assert.equal(safeConfig.advancedResetEnabled,false);
   assert.equal(safeConfig.automaticSafeMaintenance,false);
- } finally {proc.kill('SIGINT');}
+ } finally {proc.kill('SIGINT'); if(proc.exitCode===null) await once(proc,'exit').catch(()=>{}); fs.rmSync(dataDir,{recursive:true,force:true});}
 });

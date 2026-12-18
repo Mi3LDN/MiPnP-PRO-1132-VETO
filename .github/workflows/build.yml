@@ -1,6 +1,7 @@
 name: Build and release
-# Pull requests: run tests and build test DMG/EXE artifacts. Tags (v*): build macOS DMG and Windows EXE, sign them if the
-# signing secrets are set, and attach them with SHA256SUMS.txt to a GitHub Release.
+# Pull requests: run tests and build unsigned test DMG/EXE artifacts, with no access to secrets.
+# Tags (v*): build macOS DMG and Windows EXE in the "release" environment, sign them if its signing secrets are set,
+# and attach them with SHA256SUMS.txt to a GitHub Release.
 # Binaries are never committed to the repository.
 on:
   workflow_dispatch:
@@ -19,10 +20,47 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check
 
+  # Pull requests: unsigned test builds only. This job never references a secret, so PR-controlled build
+  # scripts can never see signing certificates or notarisation keys.
+  pr-build:
+    needs: tests
+    if: github.event_name == 'pull_request'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-15, target: mac }
+          - { os: windows-latest, target: win }
+    runs-on: ${{ matrix.os }}
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22', cache: npm }
+      - run: npm ci --no-audit --no-fund
+      - run: npm run install:electron
+      - name: macOS (unsigned test build)
+        if: matrix.target == 'mac'
+        run: npm run dist:mac -- -c.mac.hardenedRuntime=false
+      - name: Windows (unsigned test build)
+        if: matrix.target == 'win'
+        run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: test-build-${{ matrix.target }}
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.exe
+          if-no-files-found: error
+
+  # Release builds (v* tags, or a manual run): signed when the signing secrets exist. They live in the
+  # "release" environment, whose deployment rules should allow only v* tags (see docs/RELEASE-PLAN.md).
   build:
     needs: tests
-    # Also builds on pull requests, so every PR has downloadable DMG/EXE artifacts to test before release.
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    environment: release
     strategy:
       fail-fast: false
       matrix:

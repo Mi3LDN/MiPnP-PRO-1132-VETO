@@ -1,7 +1,7 @@
 # Security policy
 
 ## Reporting a vulnerability
-Email **[security contact email]** with steps to reproduce. Please do not open a public issue or disclose the problem until a fix is released. We aim to acknowledge reports within 5 working days.
+Report it privately through GitHub: [Report a vulnerability](https://github.com/Mi3LDN/MiPnP-PRO-1132-VETO/security/advisories/new) (Security tab → Advisories → Report a vulnerability). Include steps to reproduce. Please do not open a public issue or disclose the problem until a fix is released. We aim to acknowledge reports within 5 working days.
 
 ## Verifying downloads
 Every release includes `SHA256SUMS.txt`.

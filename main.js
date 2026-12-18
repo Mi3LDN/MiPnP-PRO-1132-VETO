@@ -11,6 +11,11 @@ const { AutonomousEngine } = require('./core/engine');
 const { Store } = require('./core/store');
 const { meetingInProgress } = require('./core/zoom-control');
 const { checkAppUpdate } = require('./core/app-update');
+const { discoverSnapshots } = require('./core/recovery');
+// One running copy only: two copies would each keep their own list of recovery snapshots and overwrite each other's state file.
+const gotSingleInstanceLock = app.requestSingleInstanceLock();
+if (!gotSingleInstanceLock) app.quit();
+else app.on('second-instance', () => { if (window && !window.isDestroyed()) { if (window.isMinimized()) window.restore(); window.focus(); } });
 let window = null; let store = null; let engine = null; let pendingInstaller = null; let monitorTimer = null; let updateTimer = null; let updateBusy = false;
 const APP_NAME = 'MiPnP+ PRO — 1132 VETO';
 function push(name, payload) { if (window && !window.isDestroyed()) window.webContents.send('veto:' + name, payload); }
@@ -51,12 +56,14 @@ async function confirmAction(action, details) {
   });
   return response.response === 1 && response.checkboxChecked;
 }
-async function prepareUpdate(automatic = false, knownUpdate = null) {
+async function prepareUpdate(automatic = false, knownUpdate = null, { authorised = false } = {}) {
   if (updateBusy) throw new Error('Zoom updater is already working.');
   updateBusy = true;
   try {
     const policy = await managedZoomPolicy();
-    if (policy.managed) throw new Error('Zoom appears to be managed by your organisation. Its update policy must be respected.');
+    if (policy.managed !== false) throw new Error(policy.checked === false
+      ? "Couldn't confirm whether your organisation manages Zoom updates, so no installer was opened."
+      : 'Zoom appears to be managed by your organisation. Its update policy must be respected.');
     const zoom = await detectZoom();
     if (!zoom.installed) throw new Error('Zoom is not installed. Use the official download link first.');
     const update = knownUpdate?.status === 'update-available' ? knownUpdate : await checkZoomUpdate(zoom);
@@ -65,13 +72,14 @@ async function prepareUpdate(automatic = false, knownUpdate = null) {
     const staged = await stageZoomInstaller(app.getPath('userData'), update);
     logManual('zoom-update', `Signature-verified official Zoom ${staged.version} installer staged`, { version: staged.version });
     if (await zoomRunning()) {
-      pendingInstaller = staged;
+      pendingInstaller = { ...staged, authorised };
       toast('Zoom update safely deferred', 'The signed installer is ready. Zoom must be fully closed before an installer can open.');
       push('update', { status: 'deferred', version: staged.version });
       return { status: 'deferred', version: staged.version };
     }
     // Only start an installer after user has enabled automatic updates, or asked manually.
-    if (automatic && !store.get().automaticZoomUpdates) return { status: 'staged', version: staged.version };
+    // authorised = the user ticked "Zoom updates" in this run's start prompt; otherwise the saved default decides.
+    if (automatic && !authorised && !store.get().automaticZoomUpdates) return { status: 'staged', version: staged.version };
     const error = await shell.openPath(staged.path);
     if (error) throw new Error(error);
     logManual('zoom-update', `Opened Zoom installer version ${staged.version}`, { version: staged.version });
@@ -88,7 +96,7 @@ function register() {
     const keys = ['closeZoom', 'endMeeting', 'updates', 'cache', 'deep', 'launch'];
     if (!consent || typeof consent !== 'object' || Array.isArray(consent)) throw new Error('Choose the automations for this run first.');
     const clean = {}; for (const k of keys) clean[k] = consent[k] === true;
-    store.patch({ closeZoomFirst: clean.closeZoom, automaticZoomUpdates: clean.updates, automaticSafeMaintenance: clean.cache, maintenanceConsent: clean.cache, advancedResetEnabled: clean.deep, startZoomAfterCare: clean.launch });
+    // These choices apply to this run only. The defaults the prompt starts from are changed under Advanced controls.
     logManual('consent', 'Recovery started with selected automations', { selected: keys.filter(k => clean[k]) });
     return await engine.run({ consent: clean });
   });
@@ -142,21 +150,31 @@ function register() {
     if (!['cache', 'dns', 'deep'].includes(action)) throw new Error('Unsupported repair.');
     const requested = action === 'deep' ? deepPreview() : preview(action);
     if (!(await confirmAction(requested.title, requested.detail + (requested.targets?.length ? `\n\nTargets: ${requested.targets.join(', ')}` : '')))) return { cancelled: true };
-    if (await zoomRunning()) throw new Error('Zoom may be in an active meeting. Fully quit Zoom before using repairs.');
-    const result = action === 'deep' ? await backupDeepState(app.getPath('userData')) : action === 'cache' ? await backupCache(app.getPath('userData')) : await flushDns();
-    if (action !== 'dns') store.addBackup(result);
-    logManual('repair', `${action.toUpperCase()} repair completed`, { backup_id: result.id || null });
-    toast('Repair completed', 'The action completed. Where applicable, recovery data has been retained.', 'success');
-    return { ok: true, result };
+    // Same lock as recovery runs and restores: never move Zoom files while another operation is moving them.
+    return engine.lock.run('A repair', async () => {
+      if (await zoomRunning()) throw new Error('Zoom may be in an active meeting. Fully quit Zoom before using repairs.');
+      const result = action === 'deep' ? await backupDeepState(app.getPath('userData')) : action === 'cache' ? await backupCache(app.getPath('userData')) : await flushDns();
+      let warning = null;
+      if (action !== 'dns') {
+        // The snapshot is already safe on disk (its manifest); if the list can't be saved it is picked up at next start.
+        try { store.addBackup(result); }
+        catch (error) { warning = `The recovery snapshot is safe on disk but could not be added to the list (${error.message}). It will be listed the next time the app starts.`; }
+      }
+      logManual('repair', `${action.toUpperCase()} repair completed`, { backup_id: result.id || null, warning });
+      toast(warning ? 'Repair completed with a warning' : 'Repair completed', warning || 'The action completed. Where applicable, recovery data has been retained.', warning ? 'error' : 'success');
+      return { ok: true, result, warning };
+    });
   });
   handler('repair:restore', async id => {
     if (typeof id !== 'string') throw new Error('Invalid recovery ID.');
     const backup = store.get().backups.find(x => x.id === id);
     if (!backup) throw new Error('Recovery snapshot not found.');
     if (!(await confirmAction('Restore previous snapshot', 'Zoom must be closed. Existing files will never be overwritten.'))) return { cancelled: true };
-    const result = backup.type === 'deep' ? await restoreDeepState(backup, app.getPath('userData')) : await restoreCache(backup, app.getPath('userData'));
-    store.removeBackup(id); logManual('restore', `Restored ${result.restored.length} Zoom item(s)`, { backup_id: id });
-    return { ok: true, restored: result.restored.length };
+    return engine.lock.run('A restore', async () => {
+      const result = backup.type === 'deep' ? await restoreDeepState(backup, app.getPath('userData')) : await restoreCache(backup, app.getPath('userData'));
+      store.removeBackup(id); logManual('restore', `Restored ${result.restored.length} Zoom item(s)`, { backup_id: id });
+      return { ok: true, restored: result.restored.length };
+    });
   });
   handler('zoom:update', () => prepareUpdate(false));
   handler('zoom:launch', async () => {
@@ -174,10 +192,14 @@ function register() {
   });
 }
 app.whenReady().then(() => {
+  if (!gotSingleInstanceLock) return;
   app.setAppUserModelId('app.mipnp.pro.1132veto');
   store = new Store(app.getPath('userData'));
+  // List any snapshot left on disk by an interrupted run or a failed save, so it can still be restored.
+  try { const added = store.syncSnapshots(discoverSnapshots(app.getPath('userData'))); if (added) logManual('recovery', `Found ${added} recovery snapshot(s) from an interrupted operation`); }
+  catch (error) { console.error('Could not scan recovery snapshots:', error); }
   engine = new AutonomousEngine(app.getPath('userData'), store, {
-    networkPreflight, mediaPermissions, prepareZoomUpdate: update => prepareUpdate(true, update),
+    networkPreflight, mediaPermissions, prepareZoomUpdate: update => prepareUpdate(true, update, { authorised: true }),
     authorizeDeepReset: info => confirmAction(info.title, info.detail + '\n\nAffected files: ' + info.targets.join(', ')),
     launchZoom: async zoom => {
       if (await zoomRunning()) return {status:'skipped',detail:'Zoom already running.'};
@@ -194,7 +216,7 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionCheckHandler((wc, permission) => Boolean(window && wc === window.webContents && permission === 'media'));
   register(); buildWindow();
   updateTimer = setInterval(async () => {
-    if (pendingInstaller && !await zoomRunning() && store.get().automaticZoomUpdates) {
+    if (pendingInstaller && !await zoomRunning() && (pendingInstaller.authorised || store.get().automaticZoomUpdates)) {
       const ready = pendingInstaller; pendingInstaller = null;
       let error;
       try { await verifyInstaller(ready.path); error = await shell.openPath(ready.path); }

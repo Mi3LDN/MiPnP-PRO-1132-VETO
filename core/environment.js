@@ -33,15 +33,21 @@ async function mediaPermissions() {
   if (process.platform === 'win32') return { status: 'skipped', detail: 'Camera and microphone are never opened automatically. Use the device test buttons to check them.' };
   return { status: 'skipped', detail: 'Camera and microphone are never opened automatically. Use the device test buttons to check them.' };
 }
-async function managedZoomPolicy() {
-  if (process.platform === 'darwin') {
+// managed: true / false when the check succeeded; null with checked:false when it could not be read.
+// Callers must treat anything other than managed === false as "do not start an installer".
+async function managedZoomPolicy({ platform = process.platform, run = exec } = {}) {
+  if (platform === 'darwin') {
     const paths = ['/Library/Managed Preferences/us.zoom.xos.plist', '/Library/Managed Preferences/zoom.us.plist'];
-    return { managed: paths.some(p => fs.existsSync(p)), source: 'macOS managed-preferences file check' };
+    return { managed: paths.some(p => fs.existsSync(p)), checked: true, source: 'macOS managed-preferences file check' };
   }
-  if (process.platform === 'win32') {
-    try { const r = await exec('reg.exe', ['query', 'HKLM\\SOFTWARE\\Policies\\Zoom', '/s'], { timeout: 4000, windowsHide: true }); return { managed: /Zoom/i.test(r.stdout), source: 'Windows policy registry' }; }
-    catch { return { managed: false, source: 'Windows policy registry (not detected)' }; }
+  if (platform === 'win32') {
+    // HKLM\SOFTWARE\Policies always exists, so listing it separates "no Zoom policy" from "could not read",
+    // without depending on the language of reg.exe's error messages.
+    try {
+      const r = await run('reg.exe', ['query', 'HKLM\\SOFTWARE\\Policies'], { timeout: 4000, windowsHide: true });
+      return { managed: /\\Policies\\Zoom\s*$/im.test(String(r.stdout || '')), checked: true, source: 'Windows policy registry' };
+    } catch { return { managed: null, checked: false, source: 'Windows policy registry (could not be read)' }; }
   }
-  return { managed: false, source: 'Not supported on this operating system' };
+  return { managed: false, checked: true, source: 'Not supported on this operating system' };
 }
 module.exports = { inspectNetwork, networkPreflight, mediaPermissions, managedZoomPolicy };

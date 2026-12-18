@@ -25,7 +25,8 @@ const fakeDeps = (more = {}) => ({
 });
 test('v2 runs completely without editing data and creates PDF, TXT, JSON and audit JSONL', async() => {
   const root = tmp(); try {
-    const store = new Store(root); const engine = new AutonomousEngine(root,store,fakeDeps());
+    const store = new Store(root); store.patch({ startZoomAfterCare: false }); // read-only run, like the CLI
+    const engine = new AutonomousEngine(root,store,fakeDeps());
     const events = []; engine.on('event', e => events.push(e));
     const result = await engine.run();
     assert.equal(result.outcome, 'Ready'); assert.equal(result.readiness_score,100);

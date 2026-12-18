@@ -9,16 +9,26 @@ function redact(value) {
   const home = os.homedir();
   let result = String(value ?? '');
   if (home && home !== '/') result = result.split(home).join('~');
-  result = result.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '[IP REDACTED]');
+  // IPv4 addresses, but not four-part version numbers such as "Zoom 7.2.5.123" or "7.2.5.1 -> 7.2.6.124".
+  result = result.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, (match, offset, all) => {
+    if (!match.split('.').every(part => Number(part) <= 255)) return match;
+    const before = all.slice(Math.max(0, offset - 24), offset), after = all.slice(offset + match.length, offset + match.length + 6);
+    if (/(?:\bv|\bversion|\bzoom|->|→)\s*$/i.test(before) || /^\s*(?:->|→)/.test(after)) return match;
+    return '[IP REDACTED]';
+  });
   result = result.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '[EMAIL REDACTED]');
-  result = result.replace(/\b(?:token|password|secret|authorization)\s*[:=]\s*\S+/gi, '$1=[REDACTED]');
+  // Keep the field name; remove the value, including an authentication scheme such as "Bearer abc123".
+  result = result.replace(/\b(token|password|secret|authorization)\s*[:=]\s*(?:(?:bearer|basic|digest|token|negotiate)\s+)?\S+/gi, '$1=[REDACTED]');
   return result;
 }
+// Version fields hold version numbers, never addresses, so they are kept as they are.
+const VERSION_FIELD = /^(?:version|currentVersion|latestVersion|appVersion)$/;
 function sanitized(obj) {
   if (typeof obj === 'string') return redact(obj);
   if (Array.isArray(obj)) return obj.map(sanitized);
   if (obj && typeof obj === 'object') {
-    return Object.fromEntries(Object.entries(obj).filter(([key]) => !/^(accessToken|refreshToken|password|credential|meetingId|chatContent|authorization|userName|loginEmail)$/i.test(key)).map(([key,value]) => [key, sanitized(value)]));
+    return Object.fromEntries(Object.entries(obj).filter(([key]) => !/^(accessToken|refreshToken|password|credential|meetingId|chatContent|authorization|userName|loginEmail)$/i.test(key))
+      .map(([key, value]) => [key, VERSION_FIELD.test(key) && typeof value === 'string' && /^\d+(?:\.\d+){1,3}$/.test(value) ? value : sanitized(value)]));
   }
   return obj;
 }

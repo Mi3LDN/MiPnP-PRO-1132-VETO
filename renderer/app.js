@@ -5,7 +5,7 @@ const api = window.veto || null;
 const browserMode = !api || api.transport === 'web';
 const taskRows = new Map();          // task_id -> latest state; one console row per task
 const checks = new Map();
-let current = null, busy = false, prefs = {}, backups = [], media = { camera:null, mic:null, ctx:null, raf:null, peak:0 }, runChoices = null, appUpdate = null;
+let current = null, busy = false, starting = false, prefs = {}, backups = [], media = { camera:null, mic:null, ctx:null, raf:null, peak:0 }, runChoices = null, appUpdate = null;
 const AUTOMATION_NAMES = { closeZoom:'Close Zoom', endMeeting:'End meeting', updates:'Zoom updates', cache:'Cache refresh', deep:'Advanced state refresh', launch:'Start Zoom when finished' };
 const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 // One colour rule everywhere: 100 green, 75-99 amber, below 75 red.
@@ -137,14 +137,18 @@ async function askRunOptions(){
   dlg.returnValue='';dlg.addEventListener('close',done);dlg.showModal();$('run-confirm').focus();
  });
 }
-async function start(){if(!api||busy)return;
- let consent=null;
- if(!browserMode){consent=await askRunOptions();if(!consent)return;}
- runChoices=consent;
- taskRows.clear();checks.clear();setChecks();renderConsole();onStart({run_id:'starting'});showAutomations(consent||{});
- const result=await safeCall(()=>api.start(consent),'Recovery run failed');if(result)onComplete(result);else mode(false);
- const s=await safeCall(()=>api.settings(),'Settings unavailable');if(s){prefs=s;populatePreferences();}
- showAutomations(defaultChoices());
+// starting covers the meeting check and the start prompt too, so a double-click can't open a second start flow.
+async function start(){if(!api||busy||starting)return;
+ starting=true;
+ try{
+  let consent=null;
+  if(!browserMode){consent=await askRunOptions();if(!consent)return;}
+  runChoices=consent;
+  taskRows.clear();checks.clear();setChecks();renderConsole();onStart({run_id:'starting'});showAutomations(consent||{});
+  const result=await safeCall(()=>api.start(consent),'Recovery run failed');if(result)onComplete(result);else mode(false);
+  const s=await safeCall(()=>api.settings(),'Settings unavailable');if(s){prefs=s;populatePreferences();}
+  showAutomations(defaultChoices());
+ }finally{starting=false;}
 }
 function defaultChoices(){const o={};for(const [k,[,key]] of Object.entries(RUN_OPTIONS))if(key!=='__never_default__')o[k]=prefs[key]!==false;return o;}
 function supportSummary(r){

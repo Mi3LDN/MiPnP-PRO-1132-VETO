@@ -125,16 +125,19 @@ async function checkZoomUpdate(zoom, options = {}) {
   }
 }
 
-function downloadFile(url, destination, redirects = 0) {
+function downloadFile(url, destination, redirects = 0, get = https.get) {
   return new Promise((resolve, reject) => {
     let parsed;
     try { parsed = assertOfficialUrl(url); } catch (error) { reject(error); return; }
     if (redirects > MAX_REDIRECTS) { reject(new Error('Zoom installer download exceeded the redirect limit.')); return; }
-    const req = https.get(parsed, { timeout: 180000, headers: { 'User-Agent': `MiPnP-PRO-1132-VETO/${require('../package.json').version}` } }, res => {
+    const req = get(parsed, { timeout: 180000, headers: { 'User-Agent': `MiPnP-PRO-1132-VETO/${require('../package.json').version}` } }, res => {
       if ([301, 302, 303, 307, 308].includes(res.statusCode || 0) && res.headers.location) {
-        const next = assertOfficialUrl(res.headers.location, parsed);
         res.resume();
-        downloadFile(next.toString(), destination, redirects + 1).then(resolve, reject);
+        // This callback runs outside the Promise executor: a throw here would crash the app, so reject instead.
+        let next;
+        try { next = assertOfficialUrl(res.headers.location, parsed); }
+        catch (error) { reject(new Error(`Zoom redirected the installer download to an untrusted or invalid address (${error.message}).`)); return; }
+        downloadFile(next.toString(), destination, redirects + 1, get).then(resolve, reject);
         return;
       }
       if (res.statusCode !== 200) {
@@ -170,7 +173,33 @@ function downloadFile(url, destination, redirects = 0) {
 const ZOOM_APPLE_TEAM_ID = 'BJ4HAAB9B3';
 // Zoom renamed itself from "Zoom Video Communications, Inc." to "Zoom Communications, Inc."
 // (late 2024). Accept either legal name, but only as the exact Organisation (O=) field.
-const ZOOM_WINDOWS_ORG = /(?:^|,\s*)O="?Zoom (?:Video )?Communications, Inc\.?"?\s*(?:,|$)/;
+const ZOOM_WINDOWS_ORG = /^Zoom (?:Video )?Communications, Inc\.?$/;
+// Splits an X.500 subject such as `CN="A, B", O=C, C=US` into attributes, honouring quotes ("" is an escaped quote).
+// Returns null for anything malformed, so a confusing subject is never accepted.
+function parseDistinguishedName(text) {
+  const s = String(text || '').trim(); const out = []; let i = 0;
+  while (i < s.length) {
+    while (s[i] === ' ') i++;
+    const eq = s.indexOf('=', i); if (eq < 0) return null;
+    const key = s.slice(i, eq).trim(); if (!/^[A-Za-z][A-Za-z0-9.]*$/.test(key)) return null;
+    i = eq + 1; let value = '';
+    if (s[i] === '"') {
+      i++;
+      for (;;) {
+        if (i >= s.length) return null;
+        if (s[i] === '"') { if (s[i + 1] === '"') { value += '"'; i += 2; continue; } i++; break; }
+        value += s[i++];
+      }
+      while (s[i] === ' ') i++;
+      if (i < s.length && s[i] !== ',') return null;
+    } else {
+      const comma = s.indexOf(',', i); const end = comma < 0 ? s.length : comma;
+      value = s.slice(i, end).trim(); if (value.includes('"')) return null; i = end;
+    }
+    out.push({ key: key.toUpperCase(), value }); if (s[i] === ',') i++;
+  }
+  return out;
+}
 
 function macSignatureOk(output) {
   const text = String(output || '');
@@ -179,7 +208,12 @@ function macSignatureOk(output) {
   const leaf = text.match(/^\s*1\.\s*(.+)$/m);
   return Boolean(leaf && /^Developer ID Installer: .+\(([A-Z0-9]{10})\)\s*$/.test(leaf[1].trim()) && leaf[1].trim().endsWith(`(${ZOOM_APPLE_TEAM_ID})`));
 }
-function windowsSubjectOk(subject) { return ZOOM_WINDOWS_ORG.test(String(subject || '').trim()); }
+function windowsSubjectOk(subject) {
+  const attrs = parseDistinguishedName(subject);
+  if (!attrs) return false;
+  const orgs = attrs.filter(a => a.key === 'O');
+  return orgs.length === 1 && ZOOM_WINDOWS_ORG.test(orgs[0].value);
+}
 
 async function verifyInstaller(filePath, platform = process.platform) {
   if (platform === 'darwin') {
@@ -232,4 +266,4 @@ async function stageZoomInstaller(userDataPath, update, options = {}) {
   return { path: destination, version: update.latestVersion, bytes: stat.size, signature, stagedAt: new Date().toISOString() };
 }
 
-module.exports = { macSignatureOk, windowsSubjectOk, ZOOM_APPLE_TEAM_ID, installerEndpoint, extractVersionFromUrl, versionParts, compareVersions, resolveLatestZoom, checkZoomUpdate, stageZoomInstaller, verifyInstaller, assertOfficialUrl };
+module.exports = { macSignatureOk, windowsSubjectOk, parseDistinguishedName, downloadFile, ZOOM_APPLE_TEAM_ID, installerEndpoint, extractVersionFromUrl, versionParts, compareVersions, resolveLatestZoom, checkZoomUpdate, stageZoomInstaller, verifyInstaller, assertOfficialUrl };

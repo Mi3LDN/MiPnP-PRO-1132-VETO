@@ -34,13 +34,25 @@ function download(url, { maxBytes = MAX_BYTES, maxMs = MAX_MS, redirects = 3, ge
     if (u.protocol !== 'https:' || !ZOOM_HOST.test(u.hostname)) return resolve(null);
     const req = get(u, { headers: { Range: `bytes=0-${maxBytes - 1}`, 'User-Agent': 'MiPnP-PRO-1132-VETO network test' }, timeout: 4000 }, res => {
       if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location && redirects > 0) {
-        res.resume(); return resolve(download(new URL(res.headers.location, u).toString(), { maxBytes, maxMs, redirects: redirects - 1, get }));
+        res.resume();
+        // Runs outside the Promise executor: an invalid Location must not throw here.
+        let next; try { next = new URL(res.headers.location, u).toString(); } catch { return resolve(null); }
+        return resolve(download(next, { maxBytes, maxMs, redirects: redirects - 1, get }));
       }
       if (![200, 206].includes(res.statusCode)) { res.resume(); return resolve(null); }
       const t0 = process.hrtime.bigint(); let bytes = 0;
-      const finish = () => { const sec = Number(process.hrtime.bigint() - t0) / 1e9; resolve(sec > 0.2 && bytes > 256 * 1024 ? { mbps: Number((bytes * 8 / sec / 1e6).toFixed(1)), bytes, seconds: Number(sec.toFixed(2)) } : null); };
+      let done = false;
+      const finish = (capped = false) => {
+        if (done) return; done = true;
+        const sec = Number(process.hrtime.bigint() - t0) / 1e9;
+        if (bytes <= 256 * 1024) return resolve(null);
+        // A capped sample that finished in under 0.2 s is too fast to time precisely; the true speed is at
+        // least the cap divided by 0.2 s, so report that lower bound instead of "could not be measured".
+        if (capped && sec <= 0.2) return resolve({ mbps: Number((bytes * 8 / 0.2 / 1e6).toFixed(1)), bytes, seconds: Number(sec.toFixed(2)), atLeast: true });
+        resolve(sec > 0.2 ? { mbps: Number((bytes * 8 / sec / 1e6).toFixed(1)), bytes, seconds: Number(sec.toFixed(2)) } : null);
+      };
       const stop = setTimeout(() => { res.destroy(); finish(); }, maxMs);
-      res.on('data', chunk => { bytes += chunk.length; if (bytes >= maxBytes) { clearTimeout(stop); res.destroy(); finish(); } });
+      res.on('data', chunk => { bytes += chunk.length; if (bytes >= maxBytes) { clearTimeout(stop); res.destroy(); finish(true); } });
       res.on('end', () => { clearTimeout(stop); finish(); });
       res.on('error', () => { clearTimeout(stop); finish(); });
     });
@@ -65,7 +77,7 @@ async function networkQuality({ probe = handshakeMs, fetcher = download, samples
   checks.push(check('jitter', 'Connection stability (jitter)', jit, `${s.jitter} ms average variation between samples.`, jit === 'pass' ? '' : 'Unstable connection: try Ethernet, another network, or turn off VPN.', 'network'));
   const d = await fetcher(THROUGHPUT_URL);
   const bw = d ? (d.mbps >= 3.0 ? 'pass' : d.mbps >= 1.5 ? 'warn' : 'fail') : 'info';
-  checks.push(check('bandwidth', 'Download speed to Zoom', bw, d ? `${d.mbps} Mbps download from Zoom's servers.` : 'Download speed could not be measured.', bw === 'pass' || bw === 'info' ? '' : 'Below Zoom’s HD guidance (about 3 Mbps). Close other streaming or use a faster connection.', 'network'));
+  checks.push(check('bandwidth', 'Download speed to Zoom', bw, d ? `${d.atLeast ? 'At least ' : ''}${d.mbps} Mbps download from Zoom's servers.` : 'Download speed could not be measured.', bw === 'pass' || bw === 'info' ? '' : 'Below Zoom’s HD guidance (about 3 Mbps). Close other streaming or use a faster connection.', 'network'));
   return { checks, metrics: { latency_ms: s.median, jitter_ms: s.jitter, download_mbps: d ? d.mbps : null } };
 }
 module.exports = { networkQuality, stats, download, handshakeMs };

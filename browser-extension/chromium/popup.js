@@ -28,7 +28,8 @@ async function eraseZoomCookies() {
       const host=cookie.domain.replace(/^\./,'');
       if(!allowed(host)) continue;
       const result = await chrome.cookies.remove({
-        url:`${cookie.secure?'https':'http'}://${host}${cookie.path||'/'}`,
+        // An https URL removes Secure and non-Secure cookies alike, and matches the https-only host permissions.
+        url:`https://${host}${cookie.path||'/'}`,
         name:cookie.name,
         storeId:cookie.storeId
       });

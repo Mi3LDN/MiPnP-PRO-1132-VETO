@@ -128,6 +128,12 @@ function pdfSummary(report, options = {}) {
   const checkById = id => checks.find(x => x.id === id);
   const outcome = ascii(report.outcome || 'Incomplete');
   const score = Number.isFinite(report.readiness_score) ? report.readiness_score : null;
+  // report.meeting is what was seen before closing Zoom; whether Zoom was then closed comes from the recorded change.
+  const zoomClosed = changes.some(c => c && c.action === 'Zoom closed for recovery');
+  const meetingWord = !report.meeting ? 'Zoom not running'
+    : report.meeting.checked === false ? (zoomClosed ? 'Not checked - Zoom closed' : 'Not checked - left open')
+    : report.meeting.in_meeting ? (zoomClosed ? 'Ended at your request' : 'In progress - left open') : 'None detected';
+  const meetingTone = report.meeting && (report.meeting.in_meeting || report.meeting.checked === false) && !zoomClosed ? 'warn' : 'pass';
   const passedChecks = checks.filter(x => x.status === 'pass').length, warnChecks = checks.filter(x => x.status === 'warn' || x.status === 'fail').length;
 
   // ---- page + header band
@@ -164,7 +170,7 @@ function pdfSummary(report, options = {}) {
       ['Client', report.zoom?.installed ? `Installed${report.zoom.version ? ` (v${report.zoom.version})` : ''}` : 'Not detected', report.zoom?.installed ? 'pass' : 'warn'],
       ['Updates', report.zoom?.update?.status === 'current' ? 'Current' : report.zoom?.update?.status === 'update-available' ? `v${report.zoom.update.latestVersion} available` : 'Not verified', checkById('zoom-update')?.status || 'none'],
       ['Closed first', statusWord(tasks.find(t => t.id === 'close-zoom')?.status || 'skipped'), tasks.find(t => t.id === 'close-zoom')?.status || 'none'],
-      ['Meeting', report.meeting ? (report.meeting.in_meeting ? 'In progress - left open' : 'None detected') : 'Zoom not running', report.meeting?.in_meeting ? 'warn' : 'pass'],
+      ['Meeting', meetingWord, meetingTone],
       ['Cache', checkById('cache')?.detail || 'Not measured', checkById('cache')?.status || null]]],
     ['Network & Media', 'wifi', [
       ['DNS', checkById('dns')?.status === 'pass' ? 'Resolving' : checkById('dns') ? 'Failed' : 'Not measured', checkById('dns')?.status || 'none'],
@@ -238,7 +244,11 @@ function pdfSummary(report, options = {}) {
     ...checks.filter(x => ['fail', 'warn'].includes(x.status) && x.recommendation).map(x => ascii(x.recommendation)),
     ...(deferred.length ? ['Review the deferred items above, then run the recovery again.'] : [])
   ])];
-  if (!recs.length) recs.push('No action needed. Join your Zoom meeting as normal.');
+  const badDevices = ['camera', 'mic', 'speaker'].filter(k => report.device_tests?.[k]?.status === 'fail').map(k => k === 'mic' ? 'microphone' : k);
+  if (badDevices.length) recs.push(`Fix the ${badDevices.join(' and ')} (connected, selected in Zoom, allowed in privacy settings), then test again.`);
+  // "No action needed" only for a Ready result; anything else points at the items that need attention.
+  if (outcome === 'Ready') { if (!recs.length) recs.push('No action needed. Join your Zoom meeting as normal.'); }
+  else if (!recs.some(r => /^Review the /.test(r))) recs.unshift('Review the items marked for attention above, then run the recovery again.');
   if (recs.length < 3) recs.push('Re-run diagnostics after any change to confirm a Ready status.');
   if (recs.length < 3 && score !== 100) recs.push('Keep this report in case Zoom Support asks for it.');
   const rtop = 482, rh = 94;

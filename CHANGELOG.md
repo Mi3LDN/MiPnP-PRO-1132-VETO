@@ -4,6 +4,18 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 
 ## 2.7.2
 
+### Fixes from the pull-request review
+- **Zoom is never closed on a guess.** If the meeting check fails (a timeout, or `pgrep` erroring rather than finding nothing), Zoom is left open unless you ticked "End the meeting". Only `pgrep` exit code 1 means "not running".
+- **Updates fail closed.** If the Windows Zoom policy registry can't be read, no installer is opened. The installer signer check now parses the certificate subject properly, so an `O=` inside another field can't pass. A bad redirect during the installer download now fails the download instead of crashing the app.
+- **Installer first, then stop.** Once a Zoom installer is opened, the rest of that run (cache, advanced reset, DNS, Zoom launch) waits for the next run.
+- **Recovery snapshots survive interruptions.** Each snapshot writes a manifest before anything moves and updates it as it goes. At start-up the app lists any snapshot left by a crash or a failed save. Moves and restores never replace files that appeared in the meantime, and a finished restore removes the snapshot from disk.
+- **One operation at a time.** Recovery runs, manual repairs and restores share one lock, and only one copy of the app can run.
+- **Per-run choices stay per-run.** Unticking an automation in the start prompt no longer changes the defaults under Advanced controls.
+- **Reports:** credentials such as `Authorization: Bearer …` are fully redacted; four-part Zoom versions are no longer shown as `[IP REDACTED]`; scores are no longer penalised twice; deferred steps stop a run being called Ready; a repaired DNS problem can finish Ready at 100; the PDF says "Ended at your request" when you chose to end the meeting, and only says "No action needed" for a Ready result; very fast connections show "At least N Mbps" instead of "could not be measured".
+- **Other fixes:** a double-click on Start can't open two prompts; ANSI export works in browser mode; the Windows source launcher no longer exits after the npm version check; the extension removes cookies over https only; the Windows installer and portable EXE have different file names; tests use their own data folder.
+- **Builds and website:** pull-request builds are unsigned and never see signing secrets; signing moves to a `release` environment. The website's extension and checksum downloads link to the GitHub release.
+
+### Design
 - **Preflight loading effect:** the box glow is gone; while a run is in progress, the names and symbols of checks still loading now pulse with a soft gold glow.
 - **Flat wordmark weight:** Montserrat ExtraBold with tight tracking, closer to the logo lettering than the previous Black weight.
 - **Logos only:** the neutral computer symbols beside the Apple, Windows and Chromium logos are removed (app header, heading and download cards). In the "One toolkit" heading, the logos sit on the text baseline so "and" lines up.
