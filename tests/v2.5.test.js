@@ -134,12 +134,14 @@ test('summary PDF is one landscape ANSI A page with a transparent logo, metallic
   assert.match(ops, /0\.090 0\.640 0\.290 rg/, 'green used for passed items');
 });
 
-test('logo is pure vector with upright text and transparent corners', () => {
-  const svg = fs.readFileSync(path.join(root, 'assets', 'app-icon.svg'), 'utf8');
-  assert.doesNotMatch(svg, /<image|italic|skewX|oblique/i);
-  assert.match(svg, /M172 648 H852 L874 670 V746 L852 768 H172 L150 746 V670 Z/, '1132 VETO plate: straight edges with small chamfered corners, as in the approved logo');
+test('logo assets are built from the approved artwork, with transparent corners', () => {
+  assert.ok(fs.statSync(path.join(root, 'assets', 'brand-source', 'MiPnP-PRO-reference.png')).size > 500_000);
   const png = fs.readFileSync(path.join(root, 'assets', 'app-icon.png'));
   assert.equal(png[25], 6, 'app icon PNG has an alpha channel');
+  const { decodePng } = require('../core/summary-pdf');
+  const icon = decodePng(png);
+  assert.equal(icon.alpha[0], 0, 'corner is transparent'); assert.equal(icon.alpha[(icon.h >> 1) * icon.w + (icon.w >> 1)], 255, 'centre is opaque');
+  for (const f of ['wordmark.png', 'identity-horizontal.png', 'report-logo.png', 'app-icon.icns', 'app-icon.ico']) assert.ok(fs.existsSync(path.join(root, 'assets', f)), f);
 });
 
 test('renderer: CSP-safe markup, start prompt, help, icon device buttons and an icon for every preflight check', () => {

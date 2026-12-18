@@ -154,7 +154,13 @@ body.running .check-row.pending .ci{stroke:#f2c15a}
 .metal-silver,.metal-gold{font-family:"MiPnP Display",Montserrat,Inter,system-ui,sans-serif;font-weight:900;font-style:normal;letter-spacing:-.01em;-webkit-text-stroke:.6px #0a0b0d;paint-order:stroke fill;filter:drop-shadow(0 0 .6px #000) drop-shadow(0 1.5px 0 #000) drop-shadow(0 3px 4px #0008)}
 .veto-plate{font-family:"MiPnP Display",Montserrat,Inter,system-ui,sans-serif;font-weight:900;color:#101113;border:1.5px solid #0a0b0d;clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px);box-shadow:inset 0 1px 0 #fff7cf}
 
-.os-brand{width:16px;height:16px;object-fit:contain;filter:brightness(0) invert(1)}
+.os-brand{width:16px;height:16px;object-fit:contain}
 .ext-row{margin:8px 0}
 .ext-steps{margin:8px 0 18px;padding-left:18px;color:#a9b3b7;font-size:11.5px;line-height:1.7}
 .ext-steps code{background:#ffffff10;border-radius:4px;padding:0 5px}
+
+/* ===== v2.7.1: brand artwork from the approved reference ===== */
+.wordmark-img{display:block;height:56px;width:auto}
+.brand-sub{margin-top:2px;color:#cfd4d8}
+.brand-mark{width:78px;height:78px;border-radius:0;filter:drop-shadow(0 0 10px #f5b73b44) drop-shadow(0 4px 10px #000a)}
+@media(max-width:620px){.wordmark-img{height:40px}}

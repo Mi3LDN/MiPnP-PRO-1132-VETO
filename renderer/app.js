@@ -88,7 +88,7 @@ function osIconId(platform){return ['darwin','win32','linux'].includes(platform)
 // Official OS logo next to the computer symbol, only if the file exists in assets/brands/.
 function showOsBrand(platform){
  const name={darwin:'apple',win32:'windows'}[platform];const img=$('os-brand');if(!name){img.hidden=true;return;}
- img.onload=()=>{img.hidden=false;};img.onerror=()=>{img.hidden=true;};img.src=`../assets/brands/${name}.svg`;img.alt=name==='apple'?'macOS':'Windows';
+ img.onload=()=>{img.hidden=false;};img.onerror=()=>{if(img.src.endsWith('.svg'))img.src=`../assets/brands/${name}.png`;else img.hidden=true;};img.src=`../assets/brands/${name}.svg`;img.alt=name==='apple'?'macOS':'Windows';
 }
 function showSystem(system, platform){
  if(!system)return;

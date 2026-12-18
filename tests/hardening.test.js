@@ -52,6 +52,6 @@ test('local launch mode bundles only built-in Node dependencies and metallic ass
  assert.match(server,/listen\(0,'127\.0\.0\.1'/);assert.match(server,/crypto\.randomBytes\(32\)/);assert.match(server,/Non-local host rejected/);
  assert.match(html,/bridge-browser\.js/);assert.match(html,/connect-src 'self'/);
  assert.ok(fs.statSync(path.join(root,'assets','app-icon.png')).size>100_000);for(const s of [16,32,48,64,128,256,512])assert.ok(fs.existsSync(path.join(root,'assets','icons',`${s}x${s}.png`)));
- for(const n of ['identity-horizontal.svg','identity-compact.svg'])assert.doesNotMatch(fs.readFileSync(path.join(root,'assets',n),'utf8'),/\bESP\b/);
+ assert.ok(fs.existsSync(path.join(root,'assets','identity-horizontal.png')));
  assert.doesNotMatch(fs.readFileSync(path.join(root,'renderer/styles.css'),'utf8'),/font-family:\s*ESP/i);
 });

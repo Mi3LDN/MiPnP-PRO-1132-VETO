@@ -45,6 +45,7 @@
 // Official platform logos: shown next to the neutral icon only if the file exists in assets/brands/.
 document.querySelectorAll('img[data-brand]').forEach(img => {
   img.addEventListener('load', () => { img.hidden = false; });
-  img.addEventListener('error', () => img.remove());
+  // try .svg, then .png, otherwise keep only the neutral icon
+  img.addEventListener('error', () => { if (img.src.endsWith('.svg')) img.src = `./assets/brands/${img.dataset.brand}.png`; else img.remove(); });
   img.src = `./assets/brands/${img.dataset.brand}.svg`;
 });

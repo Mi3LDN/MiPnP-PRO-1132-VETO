@@ -2,6 +2,19 @@
 
 All notable changes to MiPnP+ PRO - 1132 VETO.
 
+## 2.7.1
+
+- **Logo:** every logo is now built from the approved artwork (`assets/brand-source/MiPnP-PRO-reference.png`) by `scripts/brand/build_from_reference.py`. This covers the app and installer icons, extension icons, PDF logo, the website hero and favicon, and the app and website header wordmarks. Corners are transparent. The vector redraw is retired.
+- **Website hero:** a light sweep clipped to the badge, an orbiting sheen around the gear, twinkling glints, a breathing gold glow, a gentle float and a floor reflection (all off for reduced motion).
+- **Official platform logos:** `assets/brands/` and `website/assets/brands/` now accept SVG or PNG.
+
+## 2.7.0
+
+- Chromium extension bundled inside the DMG and EXE (`resources/chromium-extension`, opened from Advanced controls → Open extension folder), and released separately.
+- Optional official Apple, Windows and Chromium logo slots in the app header and on the website.
+- Montserrat lettering; chrome and gold metallic text; chamfered 1132 VETO plate.
+- MIT licence; in-app update checks point at Mi3LDN/MiPnP-PRO-1132-VETO.
+
 ## 2.6.0
 
 ### New

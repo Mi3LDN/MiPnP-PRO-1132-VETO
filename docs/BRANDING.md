@@ -1,6 +1,6 @@
 # MiPnP+ PRO — 1132 VETO visual identity (v2.6)
 
-- **Master logo:** `assets/app-icon.svg`, fully vector. All lettering is upright Inter (converted to outlines, so it is never italic or font-dependent). The corners outside the badge are transparent. Every icon size, ICO, ICNS, extension icon, splash, identity file and the animated website logo is generated from this one source by `scripts/brand/build_assets.py`.
+- **Master logo:** the approved artwork `assets/brand-source/MiPnP-PRO-reference.png`. Every logo file (icons, ICO/ICNS, extension icons, PDF logo, wordmark, lockup, website logo and favicon) is cut from it by `scripts/brand/build_from_reference.py`, with transparent corners. To update the brand, replace that file with a higher-resolution export of the same layout and re-run the script.
 - **Finish:** every metallic element is **brushed stainless steel silver** or **brushed stainless steel gold**, including the logo bezel, gear, lettering and plate.
 - **Wordmark:** `MiPnP+` uses stainless silver and `PRO` stainless gold in every context: app header, website, splash, identity, PDF and ANSI reports.
   - Stainless silver: `#F7F8F9 → #D8DCE0 → #A2A9B0 → #CDD2D7 → #ECEFF1` (top to bottom)
