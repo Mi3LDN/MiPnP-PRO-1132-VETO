@@ -1,7 +1,7 @@
 {
   "name": "mipnp-pro-1132-veto",
   "productName": "MiPnP+ PRO - 1132 VETO",
-  "version": "2.7.1",
+  "version": "2.7.2",
   "private": true,
   "description": "Autonomous Zoom meeting-readiness, diagnostics, audited recovery and report suite for macOS and Windows",
   "main": "main.js",
@@ -37,7 +37,6 @@
       "package.json",
       "core/**/*",
       "renderer/**/*",
-      "assets/wordmark.png",
       "assets/app-icon.png",
       "assets/report-logo.png",
       "assets/fonts/**/*",

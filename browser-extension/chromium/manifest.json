@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MiPnP+ PRO - 1132 VETO (Zoom Site Reset)",
-  "version": "2.7.1",
+  "version": "2.7.2",
   "description": "Consent-based Zoom-only cookie and active-origin storage reset.",
   "permissions": ["activeTab", "cookies", "scripting"],
   "host_permissions": [

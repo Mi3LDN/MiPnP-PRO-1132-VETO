@@ -119,3 +119,33 @@
 .brand-text{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content}
 .brand-tag{display:block;width:0;min-width:96%;margin-inline:2%;height:auto;aspect-ratio:236/15;margin-top:3px;overflow:visible}
 .brand-tag text{font:700 11px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#cfd4d8}
+
+/* ===== v2.7.2: flat wordmark (plain text, no effects) in the logo's colours ===== */
+.metal-silver,.metal-gold{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
+.metal-silver{color:#eef0f2!important}.metal-gold{color:#f5b83d!important}
+.brand-text{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content}
+.wm-line{font-family:"MiPnP Display",Montserrat,Inter,system-ui,sans-serif;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.wm-mi{color:#eef0f2}.wm-pro{color:#f5b83d}
+.wm-plate{display:block;margin-top:4px;background:#f2b630;color:#111214;font-family:"MiPnP Display",Montserrat,Inter,system-ui,sans-serif;font-weight:900;line-height:1.35;text-align:center;letter-spacing:.04em;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.brand-tag{min-width:100%!important;margin-inline:0!important}
+.brand .wm-line{font-size:23px}.brand .wm-plate{font-size:11.5px}
+@media(max-width:520px){.brand .wm-line{font-size:18px}.brand .wm-plate{font-size:9.5px}}
+/* Disclaimer: same size as the smallest text on the page (11px) */
+.disclaimer{padding:22px 0}.disclaimer h2{font-size:11px;letter-spacing:.02em;margin:0 0 6px}.disclaimer p{font-size:11px;line-height:1.6;margin:0 0 4px}
+/* ===== Hover animation for buttons and boxes ===== */
+.primary,.outline,.free-dl,.textlink,.quick-actions button,.topnav a,.legal a,.quick-actions a,.disclaimer a{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,filter .18s ease}
+.primary:hover,.outline:hover,.free-dl:hover,.textlink:hover,.quick-actions button:hover{transform:translateY(-2px);box-shadow:0 8px 22px #0007,0 0 0 3px #e7b43a33}
+.free-dl:hover{box-shadow:0 8px 24px #16a34a66,0 0 0 3px #16a34a33!important}
+.primary:active,.outline:active,.free-dl:active,.textlink:active,.quick-actions button:active{transform:translateY(0) scale(.98)}
+.free-dl svg{transition:transform .25s ease}.free-dl:hover svg{transform:translateY(2px)}
+.topnav a:not(.free-dl){position:relative}
+.topnav a:not(.free-dl)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;background:#e7b43a;transform:scaleX(0);transform-origin:left;transition:transform .22s ease}
+.topnav a:not(.free-dl):hover::after{transform:scaleX(1)}
+.grid article,.feat,.download-grid article,.developer,.guide-notes,.showcase-grid figure{transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease,background-color .25s ease}
+.grid article:hover,.feat:hover,.download-grid article:hover,.developer:hover,.guide-notes:hover{transform:translateY(-4px);border-color:#e7b43a99;box-shadow:0 14px 34px #0008,0 0 0 1px #e7b43a44,0 0 24px #e7b43a22}
+.feat svg,.step-num,.os .os-icon{transition:transform .3s ease}
+.feat:hover svg{transform:scale(1.15) rotate(-6deg)}
+.grid article:hover .step-num{transform:scale(1.12)}
+.download-grid article:hover .os-icon{transform:scale(1.15)}
+.car-btn{transition:opacity .2s,background .2s,transform .2s}.car-btn:hover{transform:translateY(-50%) scale(1.08)}
+@media (prefers-reduced-motion: reduce){.primary,.outline,.free-dl,.textlink,.grid article,.feat,.download-grid article,.developer,.guide-notes,.car-btn{transition:none!important;transform:none!important}}

@@ -2,6 +2,12 @@
 
 All notable changes to MiPnP+ PRO - 1132 VETO.
 
+## 2.7.2
+
+- **Flat wordmark:** "MiPnP+ PRO", the 1132 VETO plate and "AUTONOMOUS RECOVERY ENGINE" are plain text in the logo's colours (white, gold, black on gold), with no effects, in the app header, the website and every policy page. The badge logo keeps its artwork.
+- **Website hover animation:** buttons lift with a soft glow, the download arrow nudges and nav links underline. Boxes and cards lift with a gold edge and their icons react. All of this is off for reduced motion.
+- **Website:** the third preview is a full-page screenshot of the start prompt, and the disclaimer section uses the page's smallest text size (11px).
+
 ## 2.7.1
 
 - **Logo:** every logo is now built from the approved artwork (`assets/brand-source/MiPnP-PRO-reference.png`) by `scripts/brand/build_from_reference.py`. This covers the app and installer icons, extension icons, PDF logo, the website hero and favicon, and the app and website header wordmarks. Corners are transparent. The vector redraw is retired.

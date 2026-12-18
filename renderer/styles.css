@@ -169,3 +169,14 @@ body.running .check-row.pending .ci{stroke:#f2c15a}
 .brand-text{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content}
 .brand-tag{display:block;width:0;min-width:96%;margin-inline:2%;height:auto;aspect-ratio:236/15;margin-top:3px;overflow:visible}
 .brand-tag text{font:700 11px Inter,system-ui,-apple-system,"Segoe UI",sans-serif;fill:#cfd4d8}
+
+/* ===== v2.7.2: flat wordmark (plain text, no effects) in the logo's colours ===== */
+.metal-silver,.metal-gold{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;-webkit-text-stroke:0!important;filter:none!important;text-shadow:none!important}
+.metal-silver{color:#eef0f2!important}.metal-gold{color:#f5b83d!important}
+.brand-text{display:inline-flex;flex-direction:column;align-items:stretch;width:max-content}
+.wm-line{font-family:"MiPnP Display",Montserrat,Inter,system-ui,sans-serif;font-weight:900;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.wm-mi{color:#eef0f2}.wm-pro{color:#f5b83d}
+.wm-plate{display:block;margin-top:4px;background:#f2b630;color:#111214;font-family:"MiPnP Display",Montserrat,Inter,system-ui,sans-serif;font-weight:900;line-height:1.35;text-align:center;letter-spacing:.04em;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.brand-tag{min-width:100%!important;margin-inline:0!important}
+.wm-line{font-size:30px}.wm-plate{font-size:15px}
+@media(max-width:620px){.wm-line{font-size:22px}.wm-plate{font-size:11px}}
