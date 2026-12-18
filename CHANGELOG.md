@@ -8,7 +8,7 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 - **Website hero:** a light sweep clipped to the badge, an orbiting sheen around the gear, twinkling glints, a breathing gold glow, a gentle float and a floor reflection (all off for reduced motion).
 - **Official platform logos:** `assets/brands/` and `website/assets/brands/` now accept SVG or PNG.
 - **PDF heading:** flat, with no effects: "Summary" in white and "Diagnostics Report" in orange.
-- **Website previews:** screenshots are shown in full, two per row, instead of cropped.
+- **Website previews:** a carousel showing one full-size screenshot at a time, with arrows that appear on hover on each side, position dots, arrow-key and swipe support, and wrap-around.
 
 ## 2.7.0
 

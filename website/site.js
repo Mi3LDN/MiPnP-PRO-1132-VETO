@@ -49,3 +49,26 @@ document.querySelectorAll('img[data-brand]').forEach(img => {
   img.addEventListener('error', () => { if (img.src.endsWith('.svg')) img.src = `./assets/brands/${img.dataset.brand}.png`; else img.remove(); });
   img.src = `./assets/brands/${img.dataset.brand}.svg`;
 });
+
+// Screenshot carousel: one slide at a time; arrows (shown on hover), dots, arrow keys and swipe. Wraps around at the ends.
+(() => {
+  const root = document.getElementById('preview-carousel'); if (!root) return;
+  const track = root.querySelector('.car-track'), slides = [...track.children], dots = root.querySelector('.car-dots');
+  let current = 0, settle = null;
+  const index = () => current;
+  const go = i => { current = (i + slides.length) % slides.length; track.scrollTo({ left: slides[current].offsetLeft - slides[0].offsetLeft, behavior: 'smooth' }); sync(); };
+  slides.forEach((s, i) => {
+    s.querySelectorAll('img').forEach(img => img.loading = 'eager');
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', `Screenshot ${i + 1} of ${slides.length}: ${s.querySelector('b')?.textContent || ''}`);
+    b.addEventListener('click', () => go(i)); dots.append(b);
+  });
+  const sync = () => [...dots.children].forEach((d, i) => d.setAttribute('aria-selected', String(i === index())));
+  // after a swipe or trackpad scroll settles, adopt the slide that is showing
+  track.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { current = Math.round(track.scrollLeft / Math.max(1, track.clientWidth)); sync(); }, 140); }, { passive: true });
+  root.querySelector('.prev').addEventListener('click', () => go(index() - 1));
+  root.querySelector('.next').addEventListener('click', () => go(index() + 1));
+  root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') { e.preventDefault(); go(index() - 1); } if (e.key === 'ArrowRight') { e.preventDefault(); go(index() + 1); } });
+  addEventListener('resize', () => track.scrollTo({ left: slides[current].offsetLeft - slides[0].offsetLeft }));
+  sync();
+})();

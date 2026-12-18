@@ -98,3 +98,19 @@
 .showcase-grid figure,.showcase-grid figure:last-child{grid-column:auto}
 .showcase-grid img,.showcase-grid figure:last-child img{width:100%;height:auto;max-height:none;object-fit:contain;aspect-ratio:auto}
 @media(min-width:701px){.showcase-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Previews carousel: one full-width screenshot at a time, arrows appear on hover */
+.carousel{position:relative;margin-top:23px}
+.showcase-grid.car-track{display:flex;gap:0;margin:0;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;border-radius:15px;outline:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track figure,.car-track figure:last-child{flex:0 0 100%;min-width:0;scroll-snap-align:start;grid-column:auto;border-radius:15px}
+.car-track img,.car-track figure:last-child img{width:100%;height:auto;max-height:76vh;object-fit:contain;background:#0d0f12}
+.car-btn{position:absolute;top:calc(50% - 40px);transform:translateY(-50%);z-index:2;width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#0b0d10cc;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;transition:opacity .2s,background .2s;backdrop-filter:blur(6px)}
+.car-btn svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.car-btn.prev{left:14px}.car-btn.next{right:14px}
+.carousel:hover .car-btn,.car-btn:focus-visible,.car-track:focus-visible~.car-btn{opacity:1}
+.car-btn:hover{background:#e7b43a;color:#17150f;border-color:#e7b43a}
+.car-dots{display:flex;justify-content:center;gap:9px;margin-top:14px}
+.car-dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:#ffffff33;cursor:pointer}
+.car-dots button[aria-selected=true]{background:#e7b43a;width:26px;border-radius:6px}
+@media (hover:none){.car-btn{opacity:1;width:44px;height:44px}}
