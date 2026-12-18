@@ -126,6 +126,7 @@ test('v2.7: official platform logos are optional drop-ins with a neutral fallbac
   const site = fs.readFileSync(path.join(root, 'website/index.html'), 'utf8');
   assert.ok((site.match(/data-brand="(apple|windows|chromium)"/g) || []).length >= 6);
   assert.match(fs.readFileSync(path.join(root, 'website/site.js'), 'utf8'), /img\.remove\(\)/);
-  assert.match(fs.readFileSync(path.join(root, 'renderer/app.js'), 'utf8'), /assets\/brands\/\$\{name\}\.svg/);
+  assert.match(fs.readFileSync(path.join(root, 'renderer/app.js'), 'utf8'), /assets\/brands\/\$\{name\}\.png/);
+  for (const n of ['apple', 'windows', 'chromium']) for (const d of ['assets/brands', 'website/assets/brands']) assert.ok(fs.existsSync(path.join(root, d, `${n}.png`)), `${d}/${n}.png`);
   assert.ok(fs.existsSync(path.join(root, 'assets/brands/README.md')));
 });

@@ -45,9 +45,9 @@
 // Official platform logos: shown next to the neutral icon only if the file exists in assets/brands/.
 document.querySelectorAll('img[data-brand]').forEach(img => {
   img.addEventListener('load', () => { img.hidden = false; });
-  // try .svg, then .png, otherwise keep only the neutral icon
-  img.addEventListener('error', () => { if (img.src.endsWith('.svg')) img.src = `./assets/brands/${img.dataset.brand}.png`; else img.remove(); });
-  img.src = `./assets/brands/${img.dataset.brand}.svg`;
+  // try .png, then .svg, otherwise keep only the neutral icon
+  img.addEventListener('error', () => { if (img.src.endsWith('.png')) img.src = `./assets/brands/${img.dataset.brand}.svg`; else img.remove(); });
+  img.src = `./assets/brands/${img.dataset.brand}.png`;
 });
 
 // Screenshot carousel: one slide at a time; arrows (shown on hover), dots, arrow keys and swipe. Wraps around at the ends.
