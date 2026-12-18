@@ -1,0 +1,24 @@
+# dependencies and build output
+node_modules/
+release/
+dist/
+out/
+# binaries are published on GitHub Releases, never committed
+*.dmg
+*.exe
+*.blockmap
+*.zip
+website/downloads/
+# local state and secrets
+.env
+.env.*
+*.p12
+*.p8
+*.pfx
+# OS / editor / tooling
+.DS_Store
+Thumbs.db
+*.log
+__pycache__/
+.vscode/
+.idea/

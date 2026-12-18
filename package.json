@@ -1,0 +1,117 @@
+{
+  "name": "mipnp-pro-1132-veto",
+  "productName": "MiPnP+ PRO - 1132 VETO",
+  "version": "2.7.2",
+  "private": true,
+  "description": "Autonomous Zoom meeting-readiness, diagnostics, audited recovery and report suite for macOS and Windows",
+  "main": "main.js",
+  "author": "MiPnP+ PRO",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "diagnose": "node cli.js --open-report",
+    "dev": "electron . --dev",
+    "test": "node --test",
+    "check": "node scripts/check-syntax.js && npm test",
+    "dist:mac": "electron-builder --mac dmg zip --x64 --arm64",
+    "dist:win": "electron-builder --win nsis portable --x64 --arm64",
+    "dist:linux": "electron-builder --linux AppImage --x64",
+    "install:electron": "install-electron --no",
+    "start:local": "node browser-server.js"
+  },
+  "devDependencies": {
+    "electron": "45.8.0",
+    "electron-builder": "^26.4.0"
+  },
+  "build": {
+    "appId": "app.mipnp.pro.1132veto",
+    "productName": "MiPnP+ PRO - 1132 VETO",
+    "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}.${ext}",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "browser-server.js",
+      "package.json",
+      "core/**/*",
+      "renderer/**/*",
+      "assets/app-icon.png",
+      "assets/report-logo.png",
+      "assets/fonts/**/*",
+      "assets/brands/**/*",
+      "!**/*.map"
+    ],
+    "asar": true,
+    "compression": "normal",
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "assets/app-icon.icns",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "extendInfo": {
+        "NSCameraUsageDescription": "Allow a local camera preview only when you select Test camera.",
+        "NSMicrophoneUsageDescription": "Allow a local microphone level test only when you select Test microphone."
+      },
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "notarize": false
+    },
+    "dmg": {
+      "sign": false,
+      "window": {
+        "width": 570,
+        "height": 390
+      }
+    },
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "MiPnP+ PRO - 1132 VETO",
+      "runAfterFinish": true,
+      "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}-Setup.${ext}"
+    },
+    "portable": {
+      "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}-Portable.${ext}"
+    },
+    "linux": {
+      "icon": "assets/icons",
+      "category": "Utility"
+    },
+    "publish": null,
+    "extraResources": [
+      {
+        "from": "browser-extension/chromium",
+        "to": "chromium-extension",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ]
+  },
+  "allowScripts": {
+    "electron": true,
+    "electron-winstaller": true
+  },
+  "mipnp": {
+    "updateRepo": "Mi3LDN/MiPnP-PRO-1132-VETO"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mi3LDN/MiPnP-PRO-1132-VETO.git"
+  }
+}
