@@ -96,7 +96,7 @@ test('UI: single-colour glowing start buttons, spinner state, live feed, ANSI co
   assert.match(html, /<symbol id="play"[^>]*><path[^>]*fill="currentColor"/); assert.match(html, /<symbol id="spinner"/);
   assert.match(js, /Recovery in Progress\.\.\./); assert.match(js, /liveFeed\(/);
   assert.match(css, /\.round-btn\.help-btn\{background:#2563eb/); assert.match(css, /\.round-btn\.settings-btn\{background:#6b7280/);
-  assert.match(css, /@keyframes start-glow/); assert.match(css, /@keyframes pf-glow/);
+  assert.match(css, /@keyframes start-glow/); assert.match(css, /@keyframes pf-text-glow/);
   assert.match(js, /\[ \$\{tag\} \]/, 'console uses terminal-style status tags');
   assert.doesNotMatch(html, /class="sep">\//, 'no slash before AUTONOMOUS RECOVERY ENGINE');
   assert.doesNotMatch(html, /\sstyle="/);

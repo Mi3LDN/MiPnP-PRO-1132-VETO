@@ -4,6 +4,7 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 
 ## 2.7.2
 
+- **Preflight loading effect:** the box glow is gone; while a run is in progress, the names and symbols of checks still loading now pulse with a soft gold glow.
 - **Flat wordmark weight:** Montserrat ExtraBold with tight tracking, closer to the logo lettering than the previous Black weight.
 - **Logos only:** the neutral computer symbols beside the Apple, Windows and Chromium logos are removed (app header, heading and download cards). In the "One toolkit" heading, the logos sit on the text baseline so "and" lines up.
 - **Platform logos:** white Apple, Windows and Chromium logos (supplied by the owner) are added. They appear next to the OS version in the app header, and on the website in the "One toolkit" heading and the download cards.
