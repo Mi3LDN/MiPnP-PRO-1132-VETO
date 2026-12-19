@@ -6,7 +6,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const COL = { ink: '#21262e', grey: '#6b7582', line: '#dbdee0', paper: '#eceef0', white: '#fff', charcoal: '#171a1f', panel: '#292e36', gold: '#f5b83d', goldDark: '#b88014', orange: '#f7931e', green: '#17a34a', amber: '#ed910a', red: '#db3636', muted: '#9ea6b0' };
+const COL = { ink: '#21262e', grey: '#6b7582', line: '#dbdee0', paper: '#eceef0', white: '#fff', charcoal: '#0B0D10', panel: '#161A20', gold: '#F59E0B', goldDark: '#D98500', orange: '#F59E0B', cyan: '#00E5FF', green: '#17a34a', amber: '#ed910a', red: '#db3636', muted: '#9ea6b0' };
+const { aiLinesSvg } = require('./ai-lines');
 const tone = s => ['pass', 'passed', 'ready'].includes(String(s).toLowerCase()) ? 'pass'
   : ['fail', 'failed', 'incomplete'].includes(String(s).toLowerCase()) ? 'fail'
   : ['warn', 'warning', 'deferred', 'needs attention', 'cancelled'].includes(String(s).toLowerCase()) ? 'warn' : 'none';
@@ -93,8 +94,8 @@ function summaryHtml(report, L, options = {}) {
   if (recs.length < 3) recs.push(t('Re-run diagnostics after any change to confirm a Ready status.'));
   if (recs.length < 3 && score !== 100) recs.push(t('Keep this report in case Zoom Support asks for it.'));
 
-  const head = (title, ic) => `<div class="sh">${icon(ic, 15, COL.gold)}<span>${esc(t(title))}</span></div>`;
-  const cardHtml = ([title, ic, rs], i) => `<div class="card" style="inset-inline-start:${26 + i * 177}pt">${head(title, ic)}${rs.map(([label, value, st]) => {
+  const head = (title, ic) => `<div class="sh">${icon(ic, 15, COL.cyan)}<span>${esc(t(title))}</span></div>`;
+  const cardHtml = ([title, ic, rs], i) => `<div class="card" style="inset-inline-start:${26 + i * 188}pt">${head(title, ic)}${rs.map(([label, value, st]) => {
     const tt = st ? tone(st) : null, strong = Boolean(tt && tt !== 'none');
     return `<div class="kv"><span class="k">${esc(t(label))}</span><span class="v${strong ? ' b' : ''}" style="color:${strong ? toneColour(tt) : COL.ink}">${esc(value)}</span>${tt ? statusIcon(tt, 10.4) : ''}</div>`;
   }).join('')}</div>`;
@@ -110,6 +111,8 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 .abs{position:absolute}
 .band{left:0;right:0;top:0;height:112pt;background:${COL.charcoal}}
 .bandline{left:0;right:0;top:112pt;height:3pt;background:${COL.gold}}
+.lines{top:0;left:120pt;width:672pt;height:112pt}.lines svg{width:100%;height:100%;display:block}
+[dir=rtl] .lines{left:0;transform:scaleX(-1)}
 .logo{top:10pt;inset-inline-start:26pt;width:92pt;height:92pt}
 .title{top:30pt;inset-inline-start:134pt;font-size:26pt;font-weight:700;line-height:1.1;white-space:nowrap;padding-bottom:4pt;border-bottom:1.2pt solid ${COL.gold}}
 .title .w{color:#fff}.title .o{color:${COL.orange}}
@@ -119,7 +122,7 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 .banner .out{font-size:15pt;font-weight:700;margin-top:3pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .banner .sc{text-align:end;flex-shrink:0}.banner .sc .scn{font-size:15pt;font-weight:700;margin-top:3pt;white-space:nowrap}
 .explain{top:124pt;inset-inline-start:26pt;width:740pt;font-size:9.5pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card{position:absolute;top:146pt;width:165pt;height:132pt;background:#fff;border:.8pt solid ${COL.line};border-radius:6pt;overflow:hidden}
+.card{position:absolute;top:146pt;width:176pt;height:132pt;background:#fff;border:.8pt solid ${COL.line};border-radius:6pt;overflow:hidden}
 .sh{height:24pt;background:${COL.charcoal};border-bottom:2pt solid ${COL.gold};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700;white-space:nowrap;overflow:hidden}
 .ic{flex-shrink:0}.st{flex-shrink:0}
 .kv{display:flex;align-items:center;gap:5pt;height:19pt;margin:0 8pt;border-top:.5pt solid #edeef0;font-size:7.6pt}
@@ -148,7 +151,7 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 .foot{top:588pt;inset-inline-start:26pt;width:740pt;border-top:1pt solid ${COL.gold};padding-top:5pt;display:flex;justify-content:space-between;gap:12pt;font-size:7.6pt;color:${COL.grey}}
 .foot .id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot .brand{font-weight:700;white-space:nowrap;direction:ltr}.foot .brand .p{color:${COL.goldDark}}
 </style></head><body>
-<div class="abs band"></div><div class="abs bandline"></div>
+<div class="abs band"></div><div class="abs bandline"></div><div class="abs lines">${aiLinesSvg(672, 112, { n: 12, seed: 1132, lane: 8 })}</div>
 <img class="abs logo" src="${logoUri}" alt="">
 <div class="abs title" style="font-size:${fitSize(t('Summary') + ' ' + t('Diagnostics Report'), 26, 364)}pt"><span class="w">${esc(t('Summary'))}</span> <span class="o">${esc(t('Diagnostics Report'))}</span></div>
 <div class="abs sub">${esc(t('Local-first report | Run {0} | Full task history in the TXT and JSON files', String(report.run_id || 'unknown').slice(0, 8).toUpperCase()))}</div>

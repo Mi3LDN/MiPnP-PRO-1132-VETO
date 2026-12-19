@@ -5,13 +5,14 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
+const { aiTraces, fade } = require('./ai-lines');
 const W_REG=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
 const W_BOLD=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584];
 const PAGE_W = 792, PAGE_H = 612;
 const COL = {
   ink: [0.13, 0.15, 0.18], grey: [0.42, 0.46, 0.51], line: [0.86, 0.87, 0.88], paper: [0.925, 0.933, 0.941], white: [1, 1, 1],
-  charcoal: [0.09, 0.10, 0.12], panel: [0.16, 0.18, 0.21], silver: [0.89, 0.91, 0.93], gold: [0.96, 0.72, 0.24], goldDark: [0.72, 0.50, 0.08],
-  orange: [0.969, 0.576, 0.118], green: [0.09, 0.64, 0.29], amber: [0.93, 0.57, 0.04], red: [0.86, 0.21, 0.21], muted: [0.62, 0.65, 0.69]
+  charcoal: [0.043, 0.051, 0.063], panel: [0.086, 0.102, 0.125], silver: [0.91, 0.93, 0.945], gold: [0.961, 0.620, 0.043], goldDark: [0.851, 0.522, 0.0], cyan: [0.0, 0.898, 1.0],
+  orange: [0.961, 0.620, 0.043], green: [0.09, 0.64, 0.29], amber: [0.93, 0.57, 0.04], red: [0.86, 0.21, 0.21], muted: [0.62, 0.65, 0.69]
 };
 // Polished chrome and glossy gold (top to bottom), matched to the approved logo and shared with the app and website.
 const CHROME = [[1, 1, 1], [0.933, 0.941, 0.949], [0.541, 0.573, 0.608], [0.851, 0.867, 0.882], [1, 1, 1], [0.698, 0.722, 0.749]];
@@ -103,7 +104,7 @@ function pdfSummary(report, options = {}) {
     ops.push('0 J 0 j');
   }
   // Line icons for section headers (24-unit grid, drawn in gold).
-  function icon(name, x, top, s, col = COL.gold) {
+  function icon(name, x, top, s, col = COL.cyan) {
     const k = s / 24, P = (px, py) => `${(x + px * k).toFixed(2)} ${(Y(top + py * k)).toFixed(2)}`;
     stroke(col); ops.push(`${(1.9 * k).toFixed(2)} w 1 J 1 j`);
     const paths = {
@@ -139,6 +140,27 @@ function pdfSummary(report, options = {}) {
   // ---- page + header band
   rect(0, 0, PAGE_W, PAGE_H, COL.paper);
   rect(0, 0, PAGE_W, 112, COL.charcoal); rect(0, 112, PAGE_W, 3, COL.gold);
+  // AI lines: faint traces from the logo's edge across the header band (opacity simulated by mixing
+  // the line colour into the band colour, so no transparency groups are needed).
+  {
+    const X0 = 120, W = PAGE_W - X0, H = 112;
+    const mix = (col, a) => COL.charcoal.map((b, i) => b + (col[i] - b) * a);
+    ops.push('0.55 w 1 j 1 J');
+    for (const t of aiTraces(W, H, { n: 12, seed: 1132, lane: 8 })) {
+      const col = t.colour === 'amber' ? COL.gold : COL.cyan;
+      for (let k = 1; k < t.pts.length; k++) {
+        const [ax, ay] = t.pts[k - 1], [bx, by] = t.pts[k], steps = Math.max(1, Math.ceil(Math.abs(bx - ax) / 36));
+        for (let j = 0; j < steps; j++) {   // short pieces so the colour can fade along the line
+          const x1 = ax + (bx - ax) * j / steps, y1 = ay + (by - ay) * j / steps, x2 = ax + (bx - ax) * (j + 1) / steps, y2 = ay + (by - ay) * (j + 1) / steps;
+          stroke(mix(col, fade((x1 + x2) / 2, W))); ops.push(`${(X0 + x1).toFixed(1)} ${Y(y1).toFixed(1)} m ${(X0 + x2).toFixed(1)} ${Y(y2).toFixed(1)} l S`);
+        }
+      }
+      if (t.node) { const [ex, ey] = t.pts[t.pts.length - 1], r = 1.6, k = 0.5523 * r, cx = X0 + ex, cy = Y(ey);
+        stroke(mix(col, fade(ex, W)));
+        ops.push(`${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c S`); }
+    }
+    ops.push('0 J 0 j');
+  }
   ops.push(`q 92 0 0 92 26 ${Y(102)} cm /Logo Do Q`);
   // Main heading: the logo carries the brand; the report title is the headline.
   // Flat heading, no effects: "Summary" white, "Diagnostics Report" orange.

@@ -88,15 +88,16 @@ test('app update check compares versions, is off until configured, and only link
   assert.equal(bad.status, 'unavailable');
 });
 
-test('UI: single-colour glowing start buttons, spinner state, live feed, ANSI console, blue help and grey settings', () => {
+test('UI: single-colour start buttons, spinner state, live feed, ANSI console, blue help and grey settings', () => {
   const html = fs.readFileSync(path.join(root, 'renderer', 'index.html'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'renderer', 'styles.css'), 'utf8');
   const js = fs.readFileSync(path.join(root, 'renderer', 'app.js'), 'utf8');
   assert.match(html, /id="run-button"[^>]*/); assert.match(html, /class="primary start-btn glow" id="run-button"/); assert.match(html, /class="primary start-btn glow" value="start" id="run-confirm"/);
   assert.match(html, /<symbol id="play"[^>]*><path[^>]*fill="currentColor"/); assert.match(html, /<symbol id="spinner"/);
   assert.match(js, /Recovery in Progress\.\.\./); assert.match(js, /liveFeed\(/);
-  assert.match(css, /\.round-btn\.help-btn\{background:#2563eb/); assert.match(css, /\.round-btn\.settings-btn\{background:#6b7280/);
-  assert.match(css, /@keyframes start-glow/); assert.match(css, /@keyframes pf-text-glow/);
+  // v2.8 flat theme: cyan help button, slate settings button, no glow effects; loading checks pulse in cyan.
+  assert.match(css, /\.help-btn\{background:var\(--cyan\)/); assert.match(css, /\.settings-btn\{background:var\(--surface-2\)/);
+  assert.match(css, /@keyframes loading/); assert.doesNotMatch(css, /@keyframes start-glow/);
   assert.match(js, /\[ \$\{tag\} \]/, 'console uses terminal-style status tags');
   assert.doesNotMatch(html, /class="sep">\//, 'no slash before AUTONOMOUS RECOVERY ENGINE');
   assert.doesNotMatch(html, /\sstyle="/);
