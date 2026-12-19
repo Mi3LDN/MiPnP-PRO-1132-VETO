@@ -19,9 +19,10 @@
     "install:electron": "install-electron --no",
     "start:local": "node browser-server.js",
     "prepare:font": "node scripts/prepare-jetbrains-font.js",
-    "predist:mac": "npm run prepare:font",
-    "predist:win": "npm run prepare:font",
-    "predist:linux": "npm run prepare:font"
+    "predist:mac": "npm run prepare:font && npm run prepare:icons",
+    "predist:win": "npm run prepare:font && npm run prepare:icons",
+    "predist:linux": "npm run prepare:font && npm run prepare:icons",
+    "prepare:icons": "python scripts/prepare-brand-icons.py"
   },
   "devDependencies": {
     "electron": "45.8.0",
@@ -88,7 +89,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "MiPnP+ PRO - 1132 VETO",
+      "shortcutName": "1132 VETO",
       "runAfterFinish": true,
       "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}-Setup.${ext}"
     },
