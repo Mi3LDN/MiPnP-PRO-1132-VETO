@@ -26,7 +26,7 @@ test('three appearance modes exist, with OS-driven auto mode', () => {
   for(const mode of ['system','light','dark']) assert.match(html,new RegExp('value="'+mode+'"'));
   assert.match(app,/removeAttribute\('data-theme'\)/);
   assert.match(app,/setAttribute\('data-theme',theme\)/);
-  assert.match(app,/api\.saveSettings\(\{theme\}\)/);
+  assert.match(app,/api\.saveSettings\(\{theme:requested\}\)/);
 });
 
 test('appearance persists and defaults to the OS', () => {
