@@ -17,7 +17,11 @@
     "dist:win": "electron-builder --win nsis portable --x64 --arm64",
     "dist:linux": "electron-builder --linux AppImage --x64",
     "install:electron": "install-electron --no",
-    "start:local": "node browser-server.js"
+    "start:local": "node browser-server.js",
+    "prepare:font": "node scripts/prepare-jetbrains-font.js",
+    "predist:mac": "npm run prepare:font",
+    "predist:win": "npm run prepare:font",
+    "predist:linux": "npm run prepare:font"
   },
   "devDependencies": {
     "electron": "45.8.0",
@@ -40,8 +44,6 @@
       "locales/*.js",
       "assets/app-icon.png",
       "assets/report-logo.png",
-      "assets/ai-lines.svg",
-      "assets/code-1132.svg",
       "assets/fonts/**/*",
       "assets/brands/**/*",
       "!**/*.map"
