@@ -91,6 +91,8 @@ jobs:
             codesign --verify --deep --strict release/mac*/*.app
           else
             echo "::warning::Signing secrets not set - building UNSIGNED macOS packages"
+            # Unset secrets arrive as empty strings; electron-builder reads CSC_LINK="" as a path and fails.
+            unset CSC_LINK CSC_KEY_PASSWORD
             CSC_IDENTITY_AUTO_DISCOVERY=false npm run dist:mac -- -c.mac.hardenedRuntime=false
           fi
 
@@ -101,7 +103,12 @@ jobs:
           CSC_LINK: ${{ secrets.WIN_CSC_LINK }}
           CSC_KEY_PASSWORD: ${{ secrets.WIN_CSC_KEY_PASSWORD }}
         run: |
-          if [ -z "$CSC_LINK" ]; then echo "::warning::No Windows signing configured - building UNSIGNED installers (see docs/RELEASE-PLAN.md)"; export CSC_IDENTITY_AUTO_DISCOVERY=false; fi
+          if [ -z "$CSC_LINK" ]; then
+            echo "::warning::No Windows signing configured - building UNSIGNED installers (see docs/RELEASE-PLAN.md)"
+            # Unset secrets arrive as empty strings; clear them so electron-builder never treats them as a path.
+            unset CSC_LINK CSC_KEY_PASSWORD
+            export CSC_IDENTITY_AUTO_DISCOVERY=false
+          fi
           npm run dist:win
 
       - uses: actions/upload-artifact@v4
