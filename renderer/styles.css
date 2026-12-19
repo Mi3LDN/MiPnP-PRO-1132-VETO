@@ -1,4 +1,6 @@
-/* Original spectrum styling removed. Industrial themes are defined here, not layered. */
+@font-face{font-family:"JetBrains Mono";src:url("../assets/fonts/JetBrainsMono-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("../assets/fonts/JetBrainsMono-Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+/* Industrial system theme: original app styles replaced in place, no override stylesheet. */
 :root{
 --bg:#16181D;--surface:#20232A;--surface-2:#262A33;--surface-3:#323741;--inset:#14161A;
 --line:#414853;--metal-edge:#707A86;--text:#E9EDF2;--muted:#B3BBC7;--faint:#8993A1;
