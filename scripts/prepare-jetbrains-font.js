@@ -8,7 +8,7 @@ const path = require('node:path');
 const https = require('node:https');
 const crypto = require('node:crypto');
 const cp = require('node:child_process');
-const URL = 'https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip';
+const SOURCE_URL = 'https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip';
 const SHA256 = '6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf';
 const OUT = path.resolve(__dirname, '../assets/fonts');
 const REQUIRED = ['JetBrainsMono-Regular.ttf','JetBrainsMono-Bold.ttf','OFL-JetBrainsMono.txt'];
@@ -37,7 +37,7 @@ function run(cmd,args){
 }
 async function main(){
   if(REQUIRED.every(f=>fs.existsSync(path.join(OUT,f)))){console.log('JetBrains Mono already provisioned.');return;}
-  const buf=await get(URL);
+  const buf=await get(SOURCE_URL);
   const hash=crypto.createHash('sha256').update(buf).digest('hex');
   if(hash!==SHA256)throw new Error('JetBrains Mono SHA-256 verification failed.');
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'mipnp-font-'));
