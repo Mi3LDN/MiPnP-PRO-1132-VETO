@@ -113,7 +113,7 @@ main{display:grid;gap:14px}
 .live-automations{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
 .la-label{font-size:12px;color:var(--muted);margin-inline-end:2px}
 .chip{font-size:12px;padding:3px 10px;border-radius:var(--radius-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--text)}
-/* readiness ring: status colour on a recessed track, inside a thin spectrum rim */
+/* readiness ring: status colour on a recessed instrument track */
 .meter-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .meter{--pct:0;--tone:var(--faint);width:140px;height:140px;border-radius:50%;display:grid;place-content:center;text-align:center;position:relative;padding:4px;background:var(--metal-edge)}
 .meter::before{content:"";position:absolute;inset:3px;border-radius:50%;background:conic-gradient(var(--tone) calc(var(--pct)*1%),var(--inset) 0)}
@@ -288,7 +288,7 @@ dialog#lang-dialog{max-width:720px}
 .lang-tile .lt-en{font-size:11px;color:var(--muted)}
 .lang-tile .lt-auto{position:absolute;inset-inline-end:10px;bottom:9px;font-size:9.5px;font-weight:700;letter-spacing:.05em;color:var(--accent);text-transform:uppercase}
 .lang-tile .lt-tick{position:absolute;top:9px;inset-inline-end:9px;width:16px;height:16px;display:none;color:var(--accent)}
-/* selection border: always the four-colour gradient */
+/* selected language tiles use a solid industrial yellow edge */
 .lang-tile.sel{border:2px solid var(--accent);background:var(--surface)}
 .lang-tile.sel .lt-tick{display:block}
 .lang-note{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--muted);margin-top:14px}
