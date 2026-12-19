@@ -40,6 +40,7 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npm run install:electron
+      - run: npm run prepare:font
       - name: macOS (unsigned test build)
         if: matrix.target == 'mac'
         run: npm run dist:mac -- -c.mac.hardenedRuntime=false
@@ -74,6 +75,7 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npm run install:electron
+      - run: npm run prepare:font
 
       - name: macOS (signed + notarised when secrets are present)
         if: matrix.target == 'mac'
