@@ -9,9 +9,14 @@ from PIL import Image, ImageOps, ImageFilter
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets" / "theme-logo-dark.webp"
+LIGHT = ROOT / "assets" / "theme-logo-light.webp"
 OUT = ROOT / "assets"
 
 def main():
+    # Check both theme assets can be decoded; packaging must never ship broken logos.
+    with Image.open(LIGHT) as alternate:
+        alternate.load()
+        if alternate.width < 64: raise SystemExit("Light emblem is not valid.")
     with Image.open(SOURCE) as img:
         rgba = img.convert("RGBA")
         if rgba.width < 64 or rgba.height < 64:
