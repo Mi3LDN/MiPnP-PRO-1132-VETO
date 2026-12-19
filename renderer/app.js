@@ -12,6 +12,17 @@ let L = I18N.translator(null);                       // current interface langua
 const EN = I18N.translator(null);                    // English, for reports when the user keeps them in English
 const t = (s, ...a) => L.t(s, ...a);                 // English template -> current language
 const tr = s => L.tr(s);                             // whole English message (from the engine) -> current language
+// Single source of appearance truth. Removing data-theme means following OS automatically.
+const THEME_MODES = ['system','light','dark'];
+let themePref = 'system';
+function applyTheme(next){
+  const theme = THEME_MODES.includes(next) ? next : 'system';
+  themePref = theme;
+  if(theme === 'system') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',theme);
+  const selector = $('pref-theme');
+  if(selector) selector.value = theme;
+}
 const AUTOMATION_NAMES = { closeZoom:'Close Zoom', endMeeting:'End meeting', updates:'Zoom updates', cache:'Cache refresh', deep:'Advanced state refresh', launch:'Start Zoom when finished' };
 const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 // One colour rule everywhere: 100 green, 75-99 amber, below 75 red.
@@ -248,7 +259,7 @@ async function confirmWithinApp(title,detail){
  return new Promise(resolve=>{const accept=()=>{$('consent-checkbox').checked?close(true):notify(t('Tick the authorisation checkbox before continuing.'));};const decline=()=>close(false);const close=decision=>{modal.close();$('consent-accept').removeEventListener('click',accept);$('consent-decline').removeEventListener('click',decline);resolve(decision);};$('consent-accept').addEventListener('click',accept);$('consent-decline').addEventListener('click',decline);modal.showModal();});
 }
 const preferenceKeys={'pref-close':'closeZoomFirst','pref-updates':'automaticZoomUpdates','pref-cache':'automaticSafeMaintenance','pref-deep':'advancedResetEnabled','pref-launch':'startZoomAfterCare','pref-autostart':'diagnosticsAtLaunch','pref-background':'backgroundMonitoring','pref-reduced':'reduceMotion','pref-report-en':'reportsInEnglish'};
-function populatePreferences(){if(!busy)setTimeout(()=>showAutomations(defaultChoices()),0);for(const [id,key] of Object.entries(preferenceKeys))$(id).checked=!!prefs[key];document.body.classList.toggle('reduced-motion',!!prefs.reduceMotion);
+function populatePreferences(){applyTheme(prefs.theme||'system');if(!busy)setTimeout(()=>showAutomations(defaultChoices()),0);for(const [id,key] of Object.entries(preferenceKeys))$(id).checked=!!prefs[key];document.body.classList.toggle('reduced-motion',!!prefs.reduceMotion);
  const sel=$('pref-language');sel.innerHTML=I18N.LANGS.map(l=>`<option value="${l.code}"${l.code===L.code?' selected':''}>${escapeHTML(l.name)}${l.code===L.code?'':' · '+escapeHTML(t(l.english))}</option>`).join('');
  if(browserMode){for(const id of Object.keys(preferenceKeys))if(id!=='pref-reduced')$(id).disabled=true;}}
 async function savePreference(id,checked){
@@ -287,6 +298,15 @@ async function init(){
  $('copy-console').addEventListener('click',async()=>{const data=[...taskRows.values()].map(r=>`${r.started} [${t(STATUS_WORD[r.status]||r.status)}] ${tr(r.label)}: ${tr(r.detail)}`).join('\n');try{await navigator.clipboard.writeText(data);notify(t('Console copied to clipboard.'));}catch{notify(t('Clipboard permission denied. Use report export.'),true);}});
  $('run-button').addEventListener('click',start);$('stop-button').addEventListener('click',()=>safeCall(()=>api.cancel(),'Stop could not be requested'));
  $('settings-button').addEventListener('click',()=>{$('settings-drawer').hidden=!$('settings-drawer').hidden;});$('close-settings').addEventListener('click',()=>{$('settings-drawer').hidden=true;});
+ $('pref-theme').addEventListener('change',async e=>{
+   const requested=e.target.value;
+   applyTheme(requested);
+   if(api&&!browserMode){
+     const saved=await safeCall(()=>api.saveSettings({theme:requested}),'Appearance setting could not be saved');
+     if(saved)prefs=saved;
+     else applyTheme(prefs.theme||'system');
+   }else prefs.theme=requested;
+ });
  $('pref-language').addEventListener('change',async e=>{const code=e.target.value;await applyLanguage(code);await saveLanguage(code);});
  $('help-button').addEventListener('click',()=>$('help-dialog').showModal());$('help-close').addEventListener('click',()=>$('help-dialog').close());
  $('help-update').addEventListener('click',async()=>{if(!api?.checkAppUpdate)return;const r=await safeCall(()=>api.checkAppUpdate(),'Update check failed');if(!r)return;if(r.status==='available')showUpdate(r);else notify(r.status==='current'?t('MiPnP+ PRO {0} is up to date.',r.current):r.status==='not-configured'?t('Update checks are not configured for this build yet.'):t('Could not check for updates right now.'));});

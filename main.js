@@ -16,11 +16,14 @@ const i18n = require('./core/i18n');
 const { summaryHtml } = require('./core/summary-html');
 const { sanitized } = require('./core/report');
 // One running copy only: two copies would each keep their own list of recovery snapshots and overwrite each other's state file.
+// Preserve existing settings/backups while changing the visible app name.
+const SETTINGS_HOME = path.join(app.getPath('appData'), 'MiPnP+ PRO - 1132 VETO');
+app.setPath('userData', SETTINGS_HOME);
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) app.quit();
 else app.on('second-instance', () => { if (window && !window.isDestroyed()) { if (window.isMinimized()) window.restore(); window.focus(); } });
 let window = null; let store = null; let engine = null; let pendingInstaller = null; let monitorTimer = null; let updateTimer = null; let updateBusy = false;
-const APP_NAME = 'MiPnP+ PRO — 1132 VETO';
+const APP_NAME = '1132 VETO by MiPnP+ PRO';
 function push(name, payload) { if (window && !window.isDestroyed()) window.webContents.send('veto:' + name, payload); }
 function toast(title, body, level = 'info') {
   push('toast', { title, body, level });
@@ -37,7 +40,7 @@ function logManual(type, label, result = {}) {
 function buildWindow() {
   window = new BrowserWindow({
     title: APP_NAME, width: 1400, height: 920, minWidth: 900, minHeight: 660,
-    backgroundColor: '#15171A', autoHideMenuBar: true, show: false,
+    backgroundColor: '#16181D', autoHideMenuBar: true, show: false,
     icon: path.join(__dirname, 'assets', 'app-icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, devTools: process.argv.includes('--dev') }
   });

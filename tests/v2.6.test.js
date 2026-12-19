@@ -88,15 +88,15 @@ test('app update check compares versions, is off until configured, and only link
   assert.equal(bad.status, 'unavailable');
 });
 
-test('UI: single-colour start buttons, spinner state, live feed, ANSI console, blue help and grey settings', () => {
+test('UI: industrial controls, spinner state, live feed, ANSI console and help/settings', () => {
   const html = fs.readFileSync(path.join(root, 'renderer', 'index.html'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'renderer', 'styles.css'), 'utf8');
   const js = fs.readFileSync(path.join(root, 'renderer', 'app.js'), 'utf8');
   assert.match(html, /id="run-button"[^>]*/); assert.match(html, /class="primary start-btn glow" id="run-button"/); assert.match(html, /class="primary start-btn glow" value="start" id="run-confirm"/);
   assert.match(html, /<symbol id="play"[^>]*><path[^>]*fill="currentColor"/); assert.match(html, /<symbol id="spinner"/);
   assert.match(js, /Recovery in Progress\.\.\./); assert.match(js, /liveFeed\(/);
-  // v2.8 flat matte theme: cyan-to-purple help button, flat grey settings button, no glow effects; loading checks pulse through the accents.
-  assert.match(css, /\.help-btn\{background:linear-gradient\(135deg,var\(--cyan\),var\(--purple\)\)/); assert.match(css, /\.settings-btn\{background:var\(--surface-2\)/);
+  // Industrial theme: yellow-accented help and neutral settings; loading checks still pulse.
+  assert.match(css, /\.help-btn\{background:var\(--surface-2\);color:var\(--accent\)/); assert.match(css, /\.settings-btn\{background:var\(--surface-2\)/);
   assert.match(css, /@keyframes loading/); assert.doesNotMatch(css, /@keyframes start-glow/);
   assert.match(js, /\[ \$\{tag\} \]/, 'console uses terminal-style status tags');
   assert.doesNotMatch(html, /class="sep">\//, 'no slash before AUTONOMOUS RECOVERY ENGINE');
