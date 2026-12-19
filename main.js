@@ -12,6 +12,9 @@ const { Store } = require('./core/store');
 const { meetingInProgress } = require('./core/zoom-control');
 const { checkAppUpdate } = require('./core/app-update');
 const { discoverSnapshots } = require('./core/recovery');
+const i18n = require('./core/i18n');
+const { summaryHtml } = require('./core/summary-html');
+const { sanitized } = require('./core/report');
 // One running copy only: two copies would each keep their own list of recovery snapshots and overwrite each other's state file.
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) app.quit();
@@ -43,6 +46,32 @@ function buildWindow() {
   window.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
   window.webContents.on('will-navigate', e => e.preventDefault());
   window.webContents.on('will-attach-webview', e => e.preventDefault());
+}
+function systemLocales() { try { return app.getPreferredSystemLanguages(); } catch { return [app.getLocale()]; } }
+// Translated summary PDF: Chromium prints an HTML copy of the same one-page layout, so every script is
+// shaped correctly. The original English PDF is kept next to it as summary.en.pdf.
+const localizing = new Map();
+function reportLanguage() { const s = store.get(); return s.reportsInEnglish ? 'en' : (i18n.isSupported(s.language) ? s.language : 'en'); }
+async function localizeReport(report) {
+  const code = reportLanguage(); if (code === 'en' || !report?.run_id) return;
+  const dir = engine.reports.folder(report.run_id), pdf = path.join(dir, 'summary.pdf');
+  if (!fs.existsSync(pdf)) return;
+  const L = i18n.translator(require(`./locales/${code}.js`));
+  const page = path.join(dir, 'summary.print.html');
+  fs.writeFileSync(page, summaryHtml(sanitized(report), L), { mode: 0o600 });
+  const printer = new BrowserWindow({ show: false, width: 1056, height: 816, webPreferences: { javascript: false, sandbox: true, contextIsolation: true, nodeIntegration: false } });
+  printer.webContents.on('will-navigate', e => e.preventDefault());
+  try {
+    await printer.loadFile(page);
+    const data = await printer.webContents.printToPDF({ landscape: true, pageSize: 'Letter', printBackground: true, margins: { marginType: 'none' }, preferCSSPageSize: true });
+    fs.copyFileSync(pdf, path.join(dir, 'summary.en.pdf'));
+    fs.writeFileSync(pdf, data, { mode: 0o600 });
+  } finally { printer.destroy(); fs.rmSync(page, { force: true }); }
+}
+function localizeOnce(report) {
+  if (!report?.run_id) return Promise.resolve();
+  if (!localizing.has(report.run_id)) localizing.set(report.run_id, localizeReport(report).catch(error => console.error('Translated report failed:', error.message)));
+  return localizing.get(report.run_id);
 }
 function checkSender(event) {
   if (!window || event.sender !== window.webContents || event.senderFrame !== window.webContents.mainFrame) throw new Error('Untrusted IPC message.');
@@ -90,7 +119,7 @@ async function prepareUpdate(automatic = false, knownUpdate = null, { authorised
   finally { updateBusy = false; }
 }
 function register() {
-  handler('bootstrap', () => ({ appVersion: app.getVersion(), system: osSummary(), settings: store.get(), reports: engine.reports.list().slice(0, 25), currentRun: engine.getCurrent(), guidance: supportGuidance(), platform: process.platform }));
+  handler('bootstrap', () => ({ locales: systemLocales(), appVersion: app.getVersion(), system: osSummary(), settings: store.get(), reports: engine.reports.list().slice(0, 25), currentRun: engine.getCurrent(), guidance: supportGuidance(), platform: process.platform }));
   handler('run:start', async consent => {
     // consent = the automations left ticked in the pre-run prompt. Only plain booleans are accepted.
     const keys = ['closeZoom', 'endMeeting', 'updates', 'cache', 'deep', 'launch'];
@@ -98,7 +127,8 @@ function register() {
     const clean = {}; for (const k of keys) clean[k] = consent[k] === true;
     // These choices apply to this run only. The defaults the prompt starts from are changed under Advanced controls.
     logManual('consent', 'Recovery started with selected automations', { selected: keys.filter(k => clean[k]) });
-    return await engine.run({ consent: clean });
+    const result = await engine.run({ consent: clean });
+    await localizeOnce(result); return result;
   });
   handler('zoom:meeting', async () => ({ zoomRunning: await zoomRunning(), ...(await meetingInProgress()) }));
   handler('device:record', (device, status, detail) => {
@@ -211,7 +241,7 @@ app.whenReady().then(() => {
   engine.on('event', event => push('task', event));
   engine.on('check', check => push('check', check));
   engine.on('start', info => push('start', info));
-  engine.on('complete', report => push('complete', report));
+  engine.on('complete', report => { localizeOnce(report).then(() => push('complete', report)); });
   session.defaultSession.setPermissionRequestHandler((wc, permission, cb) => cb(Boolean(window && wc === window.webContents && permission === 'media')));
   session.defaultSession.setPermissionCheckHandler((wc, permission) => Boolean(window && wc === window.webContents && permission === 'media'));
   register(); buildWindow();
