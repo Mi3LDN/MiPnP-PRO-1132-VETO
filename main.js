@@ -20,7 +20,7 @@ const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) app.quit();
 else app.on('second-instance', () => { if (window && !window.isDestroyed()) { if (window.isMinimized()) window.restore(); window.focus(); } });
 let window = null; let store = null; let engine = null; let pendingInstaller = null; let monitorTimer = null; let updateTimer = null; let updateBusy = false;
-const APP_NAME = 'MiPnP+ PRO — 1132 VETO';
+const APP_NAME = '1132 VETO by MiPnP+ PRO';
 function push(name, payload) { if (window && !window.isDestroyed()) window.webContents.send('veto:' + name, payload); }
 function toast(title, body, level = 'info') {
   push('toast', { title, body, level });
