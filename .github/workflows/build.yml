@@ -40,7 +40,11 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npm run install:electron
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install Pillow==11.3.0
       - run: npm run prepare:font
+      - run: npm run prepare:icons
       - name: macOS (unsigned test build)
         if: matrix.target == 'mac'
         run: npm run dist:mac -- -c.mac.hardenedRuntime=false
@@ -75,7 +79,11 @@ jobs:
         with: { node-version: '22', cache: npm }
       - run: npm ci --no-audit --no-fund
       - run: npm run install:electron
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python -m pip install Pillow==11.3.0
       - run: npm run prepare:font
+      - run: npm run prepare:icons
 
       - name: macOS (signed + notarised when secrets are present)
         if: matrix.target == 'mac'
