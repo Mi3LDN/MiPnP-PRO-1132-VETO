@@ -17,6 +17,7 @@
 - **Reports:** Summary Diagnostics Report PDF (US Letter landscape), text, ANSI and JSON, plus *Copy for Zoom Support*.
 - **Honest readiness score:** green only at 100, amber 75–99, red below 75.
 - **Chromium extension** for Zoom-only site-data cleanup, bundled in both apps and available separately.
+- **14 languages:** English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Arabic (right to left), Hindi, Chinese, Japanese and Korean. Chosen on first launch (your computer's language is preselected) and changeable in Settings. Reports follow the app language, or stay in English for Zoom Support.
 
 MiPnP+ PRO cannot remove a Zoom account restriction. Error 1132 can be an account-level matter that only Zoom can review.
 

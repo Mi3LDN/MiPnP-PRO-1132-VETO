@@ -1,0 +1,722 @@
+1	Cihaz algılanıyor…
+2	Algılanan işletim sistemi ve işlemci
+3	Yardım
+4	Ayarlar
+5	Ayarları göster veya gizle
+6	<strong>Tarayıcı izleme modu: salt okunur.</strong> Yerel Zoom onarımları ve işletim sistemi yetkilendirmesi, yüklü masaüstü uygulamasını gerektirir. Bu web sitesi her onarım adımını güvenle yapamaz.
+7	Kurtarma kontrol merkezi
+8	SİSTEM BEKLEMEDE
+9	BAŞLATILMADI
+10	MiPnP+ PRO, Zoom'u kapatır, tam bir ön kontrol yapar, onayladığınız onarımları uygular ve eksiksiz bir rapor yazar. Her işlem kaydedilir.
+11	Tam kurtarmayı başlat
+12	Güvenle durdur
+13	Hazır. Bu çalıştırmanın otomasyonlarını seçmek için Tam kurtarmayı başlat'a basın.
+14	HAZIRLIK
+15	Ön kontrol bekleniyor
+16	Devam eden görev yok
+17	İş akışı ilerlemesi
+18	Sistem ön kontrolü
+19	Canlı ön kontrol
+20	ALGILANAN KOŞULLAR
+21	Tümleşik yürütme konsolu
+22	CANLI ETKİNLİK
+23	Yerleşik işlem konsolu
+24	Görev ara
+25	Görevleri filtrele
+26	Tüm durumlar
+27	Başarılı
+28	Uyarılar
+29	Ertelendi
+30	Atlandı
+31	Başarısız
+32	Çalışıyor
+33	Konsolu kopyala
+34	BAŞLANGIÇ
+35	DURUM
+36	GÖREV VE SONUÇ
+37	SÜRE
+38	YEREL DENETİM · HER GÖREV KAYDEDİLİR
+39	Çalıştırma sonu tanılama özeti
+40	Son tanılama özeti
+41	ÇALIŞTIRMA BEKLENİYOR
+42	Henüz değerlendirilmedi
+43	Sonuç burada görünecek; değiştirilen her ayar, her doğrulama, ertelenen her adım ve her yedek referansıyla birlikte.
+44	SİSTEM
+45	ZOOM
+46	YÜRÜTME
+47	PDF özet raporunu aç
+48	Zoom Destek için kopyala
+49	JSON olarak dışa aktar
+50	Metin günlüğünü dışa aktar
+51	ANSI günlüğünü dışa aktar
+52	Gelişmiş denetimler, kurtarma ve cihaz testleri
+53	Varsayılan otomasyonlar
+54	Varsayılan olarak hepsi işaretlidir. Her çalıştırmadan önce bunları yeniden görür ve o çalıştırma için istediğinizin işaretini kaldırabilirsiniz.
+55	Başlamadan önce Zoom'u kapat
+56	Önce Zoom'dan kapanması istenir. Devam eden bir toplantı sona erer.
+57	Resmî Zoom güncellemelerini yükle
+58	Yalnızca Zoom tarafından imzalanmış yükleyiciler açılır. Yönetilen sistem politikalarına uyulur.
+59	Geri alınabilir önbellek yenileme
+60	Geçici önbellek bir kurtarma anlık görüntüsüne taşınır. Kayıtlar ve oturum açma verileri hariç tutulur.
+61	Gelişmiş Zoom durumu sıfırlama
+62	Zoom'un yerel ayarlarını sıfırlar. Zoom oturumunuzu kapatır; tam bir yedek saklanır.
+63	Bitince Zoom'u başlat
+64	Normal Zoom açılışı; asla bir atlatma veya zorla oturum yeniden başlatması değil.
+65	Kurtarma anlık görüntüleri
+66	Chromium uzantısı
+67	Chrome, Edge ve Brave için MiPnP+ PRO ile birlikte gelir. Bastığınızda yalnızca Zoom çerezlerini ve Zoom site depolamasını temizler.
+68	Uzantı klasörünü aç
+69	Tarayıcınızda <code>chrome://extensions</code> adresini açın (Edge: <code>edge://extensions</code>).
+70	<strong>Geliştirici modunu</strong> açın.
+71	<strong>Paketlenmemiş öğe yükle</strong>'yi seçin ve açılan klasörü seçin.
+72	Cihaz testleri
+73	Kamera ve mikrofon yalnızca bastığınızda açılır. Durdurmak için yeniden basın.
+74	Kamera
+75	Kamerayı test et
+76	Mikrofon
+77	Mikrofonu test et
+78	Hoparlör
+79	Hoparlör test sesini çal
+80	Test sesini duydunuz mu?
+81	Evet
+82	Hayır
+83	Medya cihazları kapalı. Sonuçlar kaydedilir ve bir sonraki raporunuza eklenir.
+84	BAĞIMSIZ ZOOM HAZIRLIK ARACI
+85	ÖNCE YEREL
+86	HESAP KISITLAMASI ATLATILMAZ
+87	Uygulama ayarları
+88	Ayarları kapat
+89	Dil
+90	Tüm uygulamaya hemen uygulanır.
+91	Raporlar İngilizce
+92	PDF raporunu ve “Zoom Destek için kopyala”yı İngilizce tut; böylece Zoom Destek bunları okuyabilir.
+93	Açılışta tanılamayı çalıştır
+94	Uygulama açıldığında başlatma penceresini gösterir.
+95	Arka planda durum kontrolleri
+96	Salt okunur. Zoom'u asla kapatmaz ve hiçbir şeyi değiştirmez.
+97	Azaltılmış hareket
+98	Gereksiz ışık animasyonlarını kapatır.
+99	Tam uygulama yerel kurulum gerektirir. İşletim sisteminin yükseltilmiş kimlik doğrulaması, uygulama içi bir taklitle değiştirilemez.
+100	MiPnP+ PRO'nun yeni bir sürümü var.
+101	Güncellemeyi indir
+102	Daha sonra
+103	Dilinizi seçin
+104	Bilgisayarınızın dilini seçtik. Ayarlar'dan istediğiniz zaman değiştirebilirsiniz.
+105	Kurtarmaya başlamaya hazır
+106	MiPnP+ PRO bu adımları sırayla çalıştıracak. Bu kez istemediklerinizin işaretini kaldırın.
+107	<strong>Devam eden bir Zoom toplantısı var gibi görünüyor.</strong> “Toplantıyı bitir ve Zoom'u kapat” seçeneğini işaretlemezseniz Zoom açık bırakılır.
+108	Önce Zoom'u kapat
+109	Zoom'dan normal şekilde kapanması istenir. İşaret kaldırılırsa Zoom'un kapalı olmasını gerektiren onarımlar atlanır.
+110	Toplantıyı bitir ve Zoom'u kapat
+111	Yalnızca bir görüşmedeyseniz gerekir. Toplantınızın sürmesi için işaretsiz bırakın.
+112	Daha yeni bir sürüm varsa Zoom'un imzalı yükleyicisini açar.
+113	Geçici önbelleği geri yükleyebileceğiniz bir anlık görüntüye taşır.
+114	Zoom'un yerel ayarlarını sıfırlar ve oturumunuzu kapatır. Tam bir yedek saklanır.
+115	Sonunda Zoom'u normal şekilde açar.
+116	İptal
+117	Kurtarmayı başlat
+118	MiPnP+ PRO nasıl çalışır
+119	<strong>Tam kurtarmayı başlat.</strong> Bir pencere tüm otomasyonları işaretli olarak listeler. İstemediklerinizin işaretini kaldırın ve başlatın.
+120	<strong>Önce Zoom kapatılır;</strong> böylece onarımlar Zoom'un kullandığı dosyalara asla dokunmaz. Devam eden bir toplantı varsa, siz bitirmeyi seçmedikçe Zoom açık bırakılır.
+121	<strong>Ağ kalitesi</strong> Zoom'a kadar ölçülür: gecikme, jitter ve indirme hızı.
+122	<strong>Canlı ön kontrol</strong>, başarılı her kontrol için yeşil bir onay ve ilgilenilmesi gereken her şey için kırmızı bir çarpı gösterir. Ayrıntılar için imleci bir kontrolün üzerine getirin.
+123	<strong>Konsolda</strong> her görev için bir satır vardır. Durum ve sonuç yerinde güncellenir.
+124	<strong>Hazırlık</strong> yalnızca 100'de yeşil, 75–99 arasında turuncu, 75'in altında kırmızıdır. İlerleme çubuğu da aynı renkleri kullanır.
+125	<strong>Raporlar</strong> (PDF, metin, ANSI ve JSON) her çalıştırmadan sonra bu cihaza kaydedilir. <strong>Zoom Destek için kopyala</strong> kısa ve anonimleştirilmiş bir özet kopyalar. Gelişmiş denetimlerdeki anlık görüntüler her değişikliği geri alır.
+126	<strong>Cihaz testleri</strong> (kamera, mikrofon, hoparlör) kaydedilir ve bir sonraki raporunuza eklenir.
+127	1132 hatası çoğu zaman yalnızca Zoom'un kaldırabileceği hesap düzeyinde bir kısıtlamadır. MiPnP+ PRO cihazınızı kontrol eder ve onarır; hesap kısıtlamasını kaldıramaz.
+128	MiPnP+ PRO güncellemelerini denetle
+129	Zoom'un 1132 hatası makalesi
+130	Zoom Destek
+131	Kapat
+132	İşlemi yetkilendir
+133	Bu değişikliği anlıyor ve yetkilendiriyorum.
+134	Yetkilendir
+135	Gelişmiş Zoom ayarları ve günlükleri sıfırlama
+136	macOS'ta bu; Zoom Application Support verilerini, önbelleği, tercihleri, kayıtlı durumu ve ilgili günlükleri kapsar. Oturumunuzu kapatabilir ve yerel ayarları sıfırlayabilir. Mevcut veriler güvenli biçimde silinmez, erişimi kısıtlı yerel bir yedeğe taşınır. Zoom hesap kısıtlamalarını değiştirmez. Yerel onay gerektirir ve Zoom'un tamamen kapalı olması gerekir.
+137	Zoom çalışıyor; bir toplantı sırasında veya hemen öncesinde uygulama durumunu sıfırlamayın.
+138	Uygun gelişmiş durum dosyası bulunamadı. Hiçbir şey değiştirilmedi.
+139	Bakım sırasında Zoom başladı; değişiklikler geri alınıyor.
+140	Seçilen dosya değişti veya sembolik bağlantıya dönüştü; iptal ediliyor.
+141	Geri alma işleminin {0} konumunda incelenmesi gerekiyor.
+142	Geri alma tamamlandı.
+143	Gelişmiş Zoom yerel durumu sıfırlama
+144	Ayarları geri yüklemeden önce Zoom'dan çıkın.
+145	Bu anlık görüntüde geri yüklenebilir öğe yok.
+146	Kurtarma kaydı doğrulamadan geçemedi.
+147	Kurtarma konumunda güvensiz sembolik bağlantı.
+148	Yeni Zoom tercihleri zaten var. Geri yükleme daha yeni verilerin üzerine yazmaz.
+149	Kurtarma sırasında Zoom yeniden açıldı.
+150	Kısmi geri alma; {0} konumunu inceleyin.
+151	Geri alma tamamlandı; anlık görüntü saklandı.
+152	Güvenli TLS bağlantısı kuruldu.
+153	Sertifika doğrulanamadı.
+154	Bağlantı zaman aşımına uğradı.
+155	Bağlantı başarısız oldu.
+156	{0} (derleme {1})
+157	Bilinmeyen işlemci
+158	{0}, {1}, {2} çekirdek
+159	Bilinmeyen CPU
+160	Zoom kurulumu
+161	Zoom algılandı{0}.
+162	Desteklenen bir Zoom masaüstü kurulumu bulunamadı.
+163	MiPnP+ PRO, Zoom'un güncel genel sürümünü otomatik olarak denetler.
+164	Resmî Zoom Workplace istemcisini yükleyin.
+165	Zoom {0}, Zoom'un genel {1} sürümüne göre güncel.
+166	Zoom {0}, genel {1} sürümünün gerisinde.
+167	Denetlenecek bir Zoom kurulumu bulunamadı.
+168	Zoom'un genel sürümü doğrulanamadı. Hiçbir sürüm varsayılmadı.
+169	Zoom sürümü ve güncellemeleri
+170	Resmî Zoom yükleyicisi otomatik olarak hazırlanabilir.
+171	Zoom işlemi
+172	Zoom hâlâ çalışıyor; Zoom'un kapalı olmasını gerektiren onarımlar atlandı.
+173	Zoom kapalı; onarımlar güvenle çalışabilir.
+174	Zoom'dan çıkın ve yeniden çalıştırın.
+175	Onarılabilir uygulama önbelleği
+176	{0} bilinen önbellek konumu bulundu. Oturum açma verisi veya kayıt seçilmedi.
+177	Uygun Zoom önbellek klasörü algılanmadı.
+178	İsteğe bağlı: Zoom kapalıysa Önbelleği yedekle ve yenile'yi kullanın.
+179	Kullanılabilir bellek
+180	{1} GB'ın {0} GB'ı boş.
+181	Toplantınızdan önce arka plandaki ağır uygulamaları kapatın.
+182	Boş depolama
+183	{0} GB kullanılabilir.
+184	Depolama bilgisi alınamadı.
+185	Güncellemeden veya kayıttan önce en az 2 GB boş alan açın.
+186	İşlemci kapasitesi
+187	{0} mantıksal işlemci kullanılabilir.
+188	Görüntülü toplantılar için daha güçlü bir cihaz düşünün.
+189	Zoom DNS çözümlemesi
+190	zoom.us, sistemin DNS çözümleyicisiyle çözümlendi.
+191	zoom.us çözümlenemedi.
+192	DNS, VPN, giriş portalları ve ağ ayarlarını kontrol edin.
+193	HTTPS/TLS bağlantısı
+194	zoom.us ile doğrulanmış HTTPS/TLS bağlantısı.
+195	Güvenlik duvarı, proxy, sistem saati veya VPN ayarlarını kontrol edin.
+196	Zoom Destek erişimi
+197	Zoom Destek ile doğrulanmış HTTPS/TLS bağlantısı.
+198	Zoom Destek'e rapor göndermek için başka bir ağ gerekebilir.
+199	Zoom'a gecikme
+200	Bağlantı kararlılığı (jitter)
+201	Zoom'dan indirme hızı
+202	Ölçülmedi: zoom.us ile güvenli bağlantı başarısız oldu.
+203	Zoom Workplace masaüstü uygulamasını güncelleyin.
+204	1132 hatasını yeniden üretmek için tekrar oturum açmayı deneyin.
+205	Hatanın yanındaki “Report to Zoom” seçeneğini seçin ve istenen bilgileri verin.
+206	Zoom'un e-postayla gönderdiği raporu onaylayın, ardından Zoom'un yanıtını izleyin.
+207	Zoom'u güncelleyin ve tanılamayı tekrarlayın.
+208	Sorun sürerse tanılama raporuyla birlikte Zoom Destek'e başvurun.
+209	Otonom motor zaten çalışıyor.
+210	Güvenli bir kontrol noktasında iptal edildi.
+211	Görev başlatılıyor...
+212	Sistem ve mimari
+213	Kurtarmadan önce Zoom'u kapat
+214	Arka plan taraması: Zoom gözetimsiz asla kapatılmaz; yalnızca okuma kontrolleri.
+215	Salt okunur çalıştırma: Zoom olduğu gibi bırakılır.
+216	Zoom'u açık tutmayı seçtiniz; Zoom'un kapalı olmasını gerektiren onarımlar atlanacak.
+217	Zoom çalışmıyordu.
+218	Devam eden bir Zoom toplantısı var gibi göründüğü için Zoom açık bırakıldı. Toplantıdan sonra yeniden çalıştırın.
+219	Devam eden bir Zoom toplantısı var gibi görünüyor; Zoom açık bırakıldı ve kapalı olmasını gerektiren onarımlar atlandı.
+220	Zoom kurtarma için kapatıldı
+221	Zoom kapatılamadı; Zoom'un kapalı olmasını gerektiren onarımlar atlandı.
+222	Yönetici izni ön kontrolü
+223	Etkin arabirim, Wi-Fi, Ethernet ve VPN
+224	Ağ arabirimi uyumluluğu
+225	Zoom kurulumunun bulunması
+226	Zoom bulundu. Sürüm {0}.
+227	Zoom bilinen kurulum konumlarında bulunamadı.
+228	Zoom kurulum yolu doğrulaması
+229	Yüklü Zoom konumu doğrulandı ({0} aday algılandı).
+230	Standart bir Zoom konumu algılanmadı. Özel kurulumlar sistem düzeyinde algılama gerektirebilir.
+231	Zoom işlemleri ve güncelleyici envanteri
+232	Zoom tercihleri, günlükleri ve kayıtlı durumu
+233	Tam sistem tanılaması
+234	{0} kontrol tamamlandı · hazırlık {1}/100.
+235	Ağ ve arabirim ön kontrolü
+236	Ağ, DNS/TLS tanılamasıyla doğrulandı.
+237	Medya izinleri ve hazırlık
+238	Medya erişimi sizin denetiminizde kalır; kamera veya mikrofon açılmadı.
+239	Kamera, mikrofon ve hoparlör testleri
+240	Henüz test edilmedi. Kamera, mikrofon ve hoparlör düğmelerini kullanın; sonuçlar bir sonraki rapora eklenir.
+241	Onarım planı / prova güvenlik incelemesi
+242	Onaylandı: önce okuma kontrolleri; yerel değişikliklerden önce yedekler; derin sıfırlama onay gerektirir; toplantı sırasında kesinti yok.
+243	Etkin oturum koruması
+244	Zoom işlemi algılandı. Kesintiye yol açan tüm bakımlar ertelendi; görüşme durumu güvenilir biçimde anlaşılamaz.
+245	Zoom işlemi algılanmadı. Boşta yapılacak işlemler yine onaya bağlıdır.
+246	Zoom güncelleme değerlendirmesi
+247	Güncelleme doğrulaması kullanılamıyor.
+248	Zoom {0}, doğrulanmış genel {1} sürümüyle eşleşiyor.
+249	Zoom güncellemesi var: {0} -> {1}; yüklemek için uygulamayı açın.
+250	Zoom {0} mevcut; arka plan taramaları asla yükleyici başlatmaz.
+251	Doğrulanmış resmî Zoom yükleyicisi açıldı
+252	v{0} yükleyicisi başlatıldı; son kurulum işletim sisteminin onayını gerektirir.
+253	Zoom yükleyicisi açıldı; işletim sistemi yetkilendirmesini tamamlayın ve yeni sürümü doğrulamak için tanılamayı yeniden çalıştırın.
+254	İmzası doğrulanmış Zoom {0} yükleyicisi açıldı; son kurulum doğrulanmadı.
+255	Zoom {0} yükleyicisi hazırlandı. Zoom'un kapanması ve/veya işletim sistemi yetkilendirmesi bekleniyor.
+256	Zoom {0} yükleyicisi hazırlandı ancak yüklenmedi. Zoom'un çalışma durumu korunuyor.
+257	Zoom güncellemesi var: {0} -> {1}; resmî imzalı yükleyici gerekli.
+258	Zoom {0} mevcut; otomatik güncelleme hazırlığı kapalı veya kullanılamıyor.
+259	Zoom güncelleme durumu: {0}.
+260	Kurtarma klasörü ve yol güvenliği
+261	{0} uygun geçici önbellek klasörü bulundu. Kimlik bilgileri ve kayıtlar hariç.
+262	Önce yedek alan gelişmiş bir onarım aşaması olarak kullanılabilir; gelişmiş sıfırlama yetkilendirilmedi.
+263	Arka plan taraması: gelişmiş sıfırlamanın yetkilendirilmesi için orada olmanız gerekir; hiçbir şey değişmedi.
+264	Zoom çalışıyor veya durumu belirsiz; yerel tercih veya günlük değiştirilmedi.
+265	İzin listesindeki hiçbir yerel ayar veya günlük dosyasının sıfırlanması gerekmiyor.
+266	Açık yetkilendirme verilmedi; hiçbir şey değişmedi.
+267	Yetkilendirilmiş Zoom yerel durum yenileme
+268	{0} dosya korumalı kurtarmaya taşındı.
+269	İzin listesindeki {0} yerel durum öğesi kurtarma anlık görüntüsüne taşındı.
+270	Otonom geri alınabilir bakım
+271	Arka plan taraması: bakım yalnızca siz bir kurtarma başlattığınızda çalışır.
+272	Bu çalıştırma için seçilmedi.
+273	Zoom bir toplantıda olabileceği için önbellek bakımı ertelendi.
+274	Zoom çalışıyor; önbellek verileri değiştirilmedi.
+275	Yenilenecek uygun önbellek yok.
+276	Geçici Zoom önbelleği yenileme
+277	{0} önbellek klasörü güvenle kurtarmaya taşındı.
+278	{0} geçici önbellek klasörü güvenle yenilendi. {1} kurtarma anlık görüntüsü kullanılabilir.
+279	Hedefli DNS kurtarma
+280	Sistem DNS çözümlemesi başarılı; yenileme gerekmiyor.
+281	DNS çözümlemesi başarısız; bakım için elle onay gerekiyor.
+282	Zoom çalışırken DNS yenilemesi ertelendi.
+283	DNS çözümleyici yenileme
+284	{0} onaylı sistem komutu tamamlandı.
+285	DNS çözümleyici yenilendi; ardından otomatik olarak tam ve bağımsız bir tarama yapılır.
+286	Zoom başlatma uyumluluğu
+287	Onarım sonrası bağımsız tanılama taraması
+288	Onarım sonrası doğrulama {0} başarısız kontrol buldu. Son raporu inceleyin.
+289	Hazırlık {0} → {1}/100. Bakımdan sonra {2} kontrol doğrulandı.
+290	İşlem sonrası doğrulama
+291	Zoom {0}. {1} uygun önbellek klasörü kaldı.
+292	Doğrulanmış Zoom başlatma devri
+293	Otomatik Zoom başlatma kapalı; yeni Zoom penceresi açılmadı.
+294	Arka plan taraması: Zoom gözetimsiz asla başlatılmaz.
+295	Desteklenen bir Zoom kurulumu veya başlatıcısı yok.
+296	Zoom zaten çalışıyor; yinelenen örnek başlatılmadı.
+297	Standart Zoom başlatması istendi. Oturum açma/sonuç bağımsız olarak doğrulanmadı.
+298	Platform iş akışı kapsamı incelemesi
+299	{0} belgelenmiş aşama; geçerli olmayan platforma özgü adımlar atlandı olarak kaydedilir, asla başarılı olarak değil.
+300	Destek için 1132 hatası sınıflandırması
+301	Yerel hazırlık değerlendirildi. Gerçek bir 1132 hesap kısıtlaması bu uygulama tarafından doğrulanamaz veya kaldırılamaz.
+302	Sonuç {0}. Yerel PDF, TXT ve JSON oluşturuldu.
+303	{0} · {1} kayıtlı adım
+304	İlgilenilmeli
+305	Ethernet / Wi-Fi
+306	Tünel / VPN
+307	Ağ bağdaştırıcısı
+308	VPN/tünel arabirimi algılandı
+309	Ortam proxy'si yapılandırılmış
+310	{0} etkin arabirim
+311	Kamera ve mikrofon asla otomatik olarak açılmaz. Bunları kontrol etmek için cihaz testi düğmelerini kullanın.
+312	macOS yönetilen tercihler dosyası kontrolü
+313	Windows ilke kayıt defteri
+314	Windows ilke kayıt defteri (algılanmadı)
+315	Bu işletim sisteminde desteklenmiyor
+316	Gecikme testi için zoom.us'a ulaşılamadı.
+317	Bağlantınızı, güvenlik duvarınızı, proxy'nizi veya VPN'inizi kontrol edin.
+318	Ölçülmedi: zoom.us'a ulaşılamıyor.
+319	zoom.us'a {0} ms ortanca bağlantı süresi ({1} örnek).
+320	Kablolu bağlantı kullanın veya Wi-Fi yönlendiricisine yaklaşın; büyük indirmeleri duraklatın.
+321	Örnekler arasında ortalama {0} ms değişim.
+322	Kararsız bağlantı: Ethernet'i veya başka bir ağı deneyin ya da VPN'i kapatın.
+323	Zoom sunucularından {0} Mbps indirme.
+324	İndirme hızı ölçülemedi.
+325	Zoom'un HD önerisinin (yaklaşık 3 Mbps) altında. Diğer yayınları kapatın veya daha hızlı bir bağlantı kullanın.
+326	Zoom önbelleğini yedekle ve yenile
+327	Yalnızca tanınan geçici önbellek klasörlerini özel bir kurtarma konumuna taşır. Kayıtlı kimlik bilgileri, kayıtlar, kişiler ve Zoom ayarlarına dokunulmaz. Zoom kapalı olmalıdır.
+328	Sistem DNS önbelleğini yenile
+329	İşletim sisteminden önbellekteki DNS sorgularını yenilemesini ister. DNS sunucularını, VPN'i, güvenlik duvarını veya proxy'yi değiştirmez. Bazı macOS sürümleri yönetici izni isteyebilir.
+330	Önbelleği yenilemeden önce Zoom'u tamamen kapatın.
+331	Güvenli ve uygun Zoom önbelleği bulunamadı.
+332	Önbellek bakımı sırasında Zoom başladı; değişiklikler geri alınıyor.
+333	Önbellek yedeği başarısız: {0}. Yeniden denemeden önce {1} konumunu inceleyin.
+334	Taşınacak uygun önbellek kalmadı.
+335	Zoom önbelleği yenileme
+336	Önbelleği geri yüklemeden önce Zoom'u kapatın.
+337	Kurtarma kaydı yol doğrulamasından geçemedi.
+338	Bir veya daha fazla yedek öğesi eksik; değişiklik yapılmadı.
+339	{0} konumunda yeni bir Zoom önbelleği zaten var; mevcut verilerin üzerine yazılmayacak.
+340	DNS yenileme yalnızca macOS ve Windows'ta kullanılabilir.
+341	DNS yenileme tamamlanmadı. Yönetici izinlerini kontrol edin veya elle yeniden deneyin; hiçbir ağ ayarı değiştirilmedi.
+342	Tanılama tamamlandı. Ölçülen kontrollerde bekleyen öğe bulunmadı.
+343	Tanılama tamamlandı; aşağıda incelenecek {0} öğe var.
+344	Ölçülmedi
+345	Henüz test edilmedi
+346	{0}/3 test başarılı
+347	Çalıştırma özeti
+348	{0} ({1} başarılı, {2} incelenecek)
+349	Sisteme genel bakış
+350	Zoom durumu
+351	Yüklü (v{0})
+352	Algılanmadı
+353	v{0} mevcut
+354	Doğrulanmadı
+355	Önce kapatıldı
+356	Sürüyor – açık bırakıldı
+357	Algılanmadı
+358	Zoom çalışmıyor
+359	Ağ ve medya
+360	Güvenli bağlantı
+361	zoom.us doğrulandı
+362	{0} ms (jitter {1} ms)
+363	Yukarıdaki ertelenen öğeleri inceleyin, ardından kurtarmayı yeniden çalıştırın.
+364	Bir şey yapmanız gerekmiyor. Zoom toplantınıza her zamanki gibi katılın.
+365	Hazır durumunu doğrulamak için her değişiklikten sonra tanılamayı yeniden çalıştırın.
+366	Zoom Destek isterse diye bu raporu saklayın.
+367	Tanılama raporu
+368	Yerel rapor | Çalıştırma {0} | Tam görev geçmişi TXT ve JSON dosyalarında
+369	OTURUM HAZIRLIĞI
+370	Yapılan işlemler
+371	SAAT (UTC)
+372	Kaydedilmiş işlem yok.
+373	+ TXT / JSON dosyalarında {0} görev daha (atlanan adımlar dahil).
+374	İlgilenilmesi gereken öğeler
+375	İlgilenilmesi gereken bir şey yok.
+376	Ölçülen tüm kontroller başarılı.
+377	+ TXT / JSON dosyalarında {0} tane daha.
+378	Önerilen sonraki adımlar
+379	İşletim sistemi uyumluluğu
+380	macOS sürümü otomatik olarak sınıflandırılamadı.
+381	Zoom ve MiPnP+ PRO'nun güncel sistem gereksinimlerini doğrulayın.
+382	Bu macOS sürümü, güncel Zoom Workplace için gereken en düşük sürümden eski.
+383	Güncel bir Zoom sürümünü yüklemeden önce macOS'u desteklenen bir sürüme güncelleyin.
+384	Bu işletim sistemi sürümü mevcut masaüstü aracı tarafından desteklenmiyor olabilir.
+385	Hem Zoom'un hem de platform aracının uyumluluk gereksinimlerini kontrol edin.
+386	macOS sürümü uygulamanın desteklenen en düşük sürümünü karşılıyor (macOS 13+).
+387	Güncel Zoom Workplace, daha eski bir Windows değil, Windows 10/11 gerektirir.
+388	Windows'u desteklenen bir masaüstü sürümüne yükseltin.
+389	Windows çekirdek sürümü Windows 10/11 ile uyumlu; sürüm ve S modu bağımsız olarak doğrulanmaz.
+390	Bu MiPnP+ PRO kurtarma derlemesi Windows ve macOS içindir.
+391	Bu işletim sistemi için resmî olarak desteklenen bir Zoom istemcisi kullanın.
+392	Zoom RAM önerisi
+393	RAM değerlendirilemedi.
+394	{0} GB yüklü; Zoom Workplace'in 4 GB'lık en düşük değerinin altında.
+395	En az 4 GB RAM'li bir cihaz kullanın (16 GB önerilir).
+396	{0} GB yüklü. Zoom, en iyi performans için 16 GB önerir.
+397	HD video veya ekran paylaşımından önce çok bellek kullanan uygulamaları kapatın.
+398	{0} GB yüklü; Zoom'un 16 GB önerisini karşılıyor.
+399	İşlemci önerisi
+400	CPU topolojisi kullanılamıyor.
+401	İkiden az mantıksal işlemci algılandı.
+402	Bu cihazda HD video ve ekran paylaşımı sınırlı olabilir.
+403	{0} mantıksal işlemci algılandı; Zoom dört çekirdek sınıfı donanım önerir.
+404	Toplantılar sırasında aynı anda yoğun CPU işlerinden kaçının.
+405	{0} mantıksal işlemci algılandı. Gerçek fiziksel çekirdek sayısı ve GHz belirlenmedi.
+406	Yerel kayıt payı
+407	Kayıt için boş depolama kontrol edilemedi.
+408	Yalnızca {0} GB boş; yerel kayıtlar ve Zoom güncellemeleri risk altında.
+409	Kayıt yapmadan veya güncelleme yüklemeden önce yer açın.
+410	{0} GB boş. Uzun yerel kayıtlar daha fazla alan gerektirebilir.
+411	Kayıt için yer bırakın; gereksinim kaliteye ve süreye bağlıdır.
+412	{0} GB boş; gerçek gereksinimi kaydın süresi ve kalitesi belirler.
+413	Pil ve güç
+414	Pil bildirilmedi: şebekeye bağlı masaüstü.
+415	Şebeke (AC) gücü; pil takılı değil.
+416	macOS pil durumu okunamadı.
+417	Pil %{0} ve AC gücü olmadan çalışıyor.
+418	Uzun bir Zoom oturumundan önce şarj aletini takın.
+419	AC gücü
+420	pil gücü
+421	Pil %{0} · {1}.
+422	Pil durumu kullanılamıyor.
+423	Pil %{0} ve boşalıyor.
+424	Uzun toplantılardan önce güce bağlanın.
+425	Pil %{0}; pil durumu: {1}.
+426	Bu platformda pil bilgisi kullanılamıyor.
+427	Geçici depolama
+428	Geçici depolamaya yazılabiliyor (küçük, özel bir test dosyasıyla doğrulandı).
+429	Geçici depolama yazma testi başarısız.
+430	Boş alanı, disk izinlerini, virüsten koruma yazılımını ve geçici klasör erişimini kontrol edin.
+431	Pil durumu kullanılamıyor; cihaz ayarı değiştirilmedi.
+432	{0} olası Zoom veya yardımcı işlem algılandı; hiçbir işlem sonlandırılmadı.
+433	Eşleşen Zoom yardımcı işlemi yok.
+434	Zoom yardımcı işlem envanteri doğrulanamadı; işlem sonlandırma denenmedi.
+435	VPN/tünel algılandı
+436	VPN/tünel arabirimi algılanmadı
+437	ortam proxy'si yapılandırılmış
+438	ortam proxy'si algılanmadı
+439	{0} etkin arabirim; {1}; {2}. Kimlik değişmedi.
+440	Windows İkincil Oturum Açma (seclogon) hizmeti durumu: {0}. Yönetici onayı yine de gerekebilir; yardımcı hesap oluşturulmadı.
+441	Windows İkincil Oturum Açma hizmeti durumu kullanılamıyor. Yardımcı hesap oluşturulmadı.
+442	Yükseltilmiş işlem algılandı; bakım yine de işlem başına onay gerektirir.
+443	Standart kullanıcı izinleri. Sistem değişikliklerinde işletim sistemi yönetici istemleri görünebilir.
+444	MAC adresi değişiklikleri güncel macOS sürümlerinde desteklenmez ve otomatik bakımın dışında tutulur.
+445	Ağ kimliği değişiklikleri otomatik olarak yapılmaz.
+446	Ağ kimliği değişiklikleri otomatik olarak yapılmaz ve hesap kısıtlamalarını atlatmak için kullanılmaz.
+447	İzin listesindeki {1} Zoom tercih, kayıtlı durum ve tanılama günlüğü konumundan {0} tanesi algılandı. macOS Application Support klasörünün tamamı önbelleğe alınmış oturum durumunu içerebilir; sıfırlamadan önce yedek alın.
+448	Standart dışı Zoom başlatması güncel Zoom derlemeleriyle doğrulanmadı. Doğrulanmış standart bir başlatma kullanılabilir; korumalı alan kimliğini atlatma girişiminde bulunulmaz.
+449	Platform iş akışı aşamalarının envanteri çıkarıldı. Desteklenmeyen veya doğrulanmamış işlemler tamamlanmış gibi gösterilmez.
+450	Zoom'dan kapanması istendi ve normal şekilde kapandı.
+451	Zoom zamanında kapanmadı ve kapatıldı.
+452	Zoom kapatılamadı. Zoom'dan elle çıkın ve yeniden çalıştırın.
+453	Otomatik Zoom güncelleme denetimleri macOS ve Windows'ta desteklenir.
+454	Zoom, güncelleme isteğini güvenilmeyen bir hedefe yönlendirdi.
+455	Geçerli bir Zoom sürümü okunamadı.
+456	Zoom güncelleme denetimi zaman aşımına uğradı.
+457	Zoom'un resmî güncelleme hizmeti, sürümlü bir yükleyici bağlantısı olmadan HTTP {0} döndürdü.
+458	Zoom'un güncelleme hizmeti çok fazla yönlendirme döndürdü.
+459	Zoom yüklü ancak sürümü okunamadı.
+460	Zoom yükleyici indirmesi yönlendirme sınırını aştı.
+461	Zoom yükleyici indirmesi HTTP {0} döndürdü.
+462	Zoom yükleyicisi izin verilen indirme boyutunu aştı.
+463	Zoom boş bir yükleyici dosyası döndürdü.
+464	Zoom yükleyici indirmesi zaman aşımına uğradı.
+465	İndirilen paket Zoom'un Geliştirici Kimliği ({0}) ile imzalanmamış.
+466	Gatekeeper indirilen Zoom paketini reddetti (onaylanmamış veya iptal edilmiş).
+467	Zoom ({0})
+468	İndirilen yürütülebilir dosya Zoom tarafından Authenticode ile imzalanmamış.
+469	Bu platformda yükleyici imzası doğrulaması desteklenmiyor.
+470	İndirmeye hazır doğrulanmış bir Zoom güncellemesi yok.
+471	Otomatik Zoom güncellemeleri macOS ve Windows'ta desteklenir.
+472	İndirilen Zoom yükleyicisi beklenmedik derecede küçük.
+473	Zoom'u kapat
+474	Toplantıyı bitir
+475	Zoom güncellemeleri
+476	Önbellek yenileme
+477	Gelişmiş durum sıfırlama
+478	Görev tamamlanmadı
+479	Ayar kaydedilemedi
+480	Kurtarma sürüyor...
+481	MOTOR ETKİN
+482	İŞ AKIŞI BİTTİ
+483	Tam kurtarma yapılıyor.
+484	Her adım izleniyor.
+485	Her görev konsolda bir kez görünür ve yerinde güncellenir. Toplantı güvenliği önceliklidir.
+486	Tam Zoom kurtarma.
+487	Tek, denetimli bir süreç.
+488	Bu filtreyle eşleşen görev yok.
+489	Her görev burada bir satır alır. Durum ve sonuç çalışırken yerinde güncellenir.
+490	{0} GÖREV
+491	Görevler: {0} · uyarılar: {1} · değişiklikler: {2}
+492	{0} — çalışıyor…
+493	Çalıştırılanlar:
+494	Hazır otomasyonlar:
+495	Yerel işlem
+496	İşlem yerel ayar geçmişine kaydedildi
+497	Zoom sürümü
+498	Ağ DNS'i
+499	Zoom ile güvenli bağlantı
+500	Zoom kapalı
+501	Depolama alanı
+502	Kurtarılabilir önbellek
+503	İşletim sistemi uyumluluğu
+504	Pil / güç
+505	Kayıt payı
+506	RAM hedefi
+507	İşlemci önerileri
+508	Bağlantı kararlılığı
+509	İndirme hızı
+510	MiPnP+ PRO {0} mevcut (sizdeki {1}).
+511	Bilinmeyen işletim sistemi
+512	Tam kurtarma dizisi başlatılıyor…
+513	Motor her işlemi kaydediyor ve sonunda otomatik olarak bir rapor oluşturacak.
+514	Tam kurtarma dizisi başlatılıyor
+515	İş akışı tamamlandı
+516	Tam değerlendirme.
+517	Kanıt sizin elinizde.
+518	İşlenen görevler: {0} · kaydedilen değişiklikler: {1}. Tamamlanan her çalıştırma PDF, metin ve JSON tanılama paketi kaydeder.
+519	Güncel
+520	{0} güncellemesi mevcut
+521	Güncelleme durumu doğrulanmadı
+522	{0} başarılı
+523	{0} atlandı
+524	{0} ertelendi
+525	{0} uyarı
+526	{0} başarısız
+527	Ölçülen kontrollerde bekleyen öğe yok. Hazırlık, sorunsuz bir toplantıyı garanti etmez.
+528	Aşağıdaki öğeleri inceleyin. Yalnızca doğrulanmış değişiklikler tamamlanmış sayılır.
+529	Onarım öncesi hazırlık {0}/100 → onarım sonrası {1}/100.
+530	Bitti: {0} · hazırlık {1}/100 · değişiklikler: {2}. Raporlar kaydedildi.
+531	Kurtarma çalıştırması başarısız
+532	Ayarlar kullanılamıyor
+533	MiPnP+ PRO tanılama özeti (Zoom Destek için)
+534	Sonuç: {0} · hazırlık {1}/100
+535	algılanmadı
+536	denetlenmedi
+537	Zoom'a ağ: gecikme {0} ms · jitter {1} ms · indirme {2} Mbps
+538	test edilmedi
+539	İlgilenilmesi gereken öğeler:
+540	Başarısız kontrol yok.
+541	1132 hatası notu: bu rapor yalnızca cihazı kapsar; hesap kısıtlamalarını yalnızca Zoom inceleyebilir.
+542	Devam etmeden önce yetkilendirme kutusunu işaretleyin.
+543	Sistem izinleri için yerel uygulama gerekir.
+544	Rapor dili güncellendi. Bir sonraki rapordan itibaren geçerli.
+545	Varsayılan güncellendi. Başlatma penceresinde yine de değiştirebilirsiniz.
+546	Kurtarma anlık görüntüleri yüklenemedi
+547	Anlık görüntü yok. Onaylanan onarımlar veriler değişmeden önce yedek oluşturur.
+548	Geri yükleme yerel masaüstü uygulamasını gerektirir.
+549	Kurtarma anlık görüntüsünü geri yükle
+550	Zoom kapalı olmalıdır. Daha yeni dosyaların üzerine asla yazılmaz.
+551	Anlık görüntü geri yüklenemedi
+552	Anlık görüntü geri yüklendi; bağımsız doğrulama için tüm iş akışını yeniden çalıştırın.
+553	Cihaz testi sonucu kaydedilemedi
+554	En yüksek seviye %{0}.
+555	Mikrofondan ses algılanmadı.
+556	Medya cihazları kapalı.
+557	Kamera önizlemesi yerel olarak etkin. Durdurmak için kameraya yeniden basın.
+558	{0}x{1} video alındı.
+559	Video alındı.
+560	Mikrofon seviye testi yerel olarak etkin. Durdurmak için mikrofona yeniden basın.
+561	Konsol panoya kopyalandı.
+562	Pano izni reddedildi. Rapor dışa aktarmayı kullanın.
+563	Durdurma istenemedi
+564	Güncelleme denetimi başarısız
+565	MiPnP+ PRO {0} güncel.
+566	Güncelleme denetimleri bu derleme için henüz yapılandırılmadı.
+567	Şu anda güncellemeler denetlenemedi.
+568	Bağlantı açılamadı
+569	Özet kopyalandı. Zoom Destek talebinize yapıştırın.
+570	Pano izni reddedildi. Bunun yerine Metin günlüğünü dışa aktar'ı kullanın.
+571	Test sesi duyuldu.
+572	Hoparlör testi kaydedildi.
+573	Test sesi duyulmadı.
+574	Hoparlör sorunu kaydedildi. Çıkış cihazını ve ses düzeyini kontrol edin.
+575	Güncelleme sayfası açılamadı
+576	Birlikte gelen uzantı masaüstü uygulamasından açılır.
+577	Uzantı klasörü açılamadı
+578	Statik önizleme
+579	Gerçek tanılamayı etkinleştirmek için masaüstü uygulamasını başlatın.
+580	Tanılama hizmetine erişilemedi
+581	Bu onarımı yetkilendiriyorum
+582	İstenen işlemi onaylayın: {0}.
+583	Bu işlemin Zoom tercihlerini değiştirebileceğini veya kurtarma gerektirebileceğini anlıyorum.
+584	Zoom güncelleyicisi zaten çalışıyor.
+585	Zoom kuruluşunuz tarafından yönetiliyor gibi görünüyor. Kuruluşun güncelleme politikasına uyulmalıdır.
+586	Zoom yüklü değil. Önce resmî indirme bağlantısını kullanın.
+587	Doğrulanmış güncelleme yok.
+588	İmzası doğrulanmış resmî Zoom {0} yükleyicisi hazırlandı
+589	Zoom güncellemesi güvenle ertelendi
+590	İmzalı yükleyici hazır. Bir yükleyicinin açılabilmesi için Zoom'un tamamen kapalı olması gerekir.
+591	Yükleyici açıldı
+592	İstenirse macOS/Windows yetkilendirmesini tamamlayın, ardından tanılamayı yeniden çalıştırın.
+593	Zoom güncellemesi ilgi bekliyor
+594	Önce bu çalıştırmanın otomasyonlarını seçin.
+595	Kurtarma seçilen otomasyonlarla başlatıldı
+596	Bu kurulumda uzantı klasörü eksik.
+597	Birlikte gelen Chromium uzantısı klasörü açıldı
+598	Açılacak güncelleme yok.
+599	Rapor dosyası kullanılamıyor.
+600	{0} raporunu dışa aktar
+601	{0} raporu
+602	{0} tanılama raporu kaydedildi
+603	Otonom iş akışı izinleri güncellendi
+604	Zoom etkin bir toplantıda olabilir. Onarımları kullanmadan önce Zoom'dan tamamen çıkın.
+605	{0} onarımı tamamlandı
+606	Onarım tamamlandı
+607	İşlem tamamlandı. Uygun olan yerlerde kurtarma verileri saklandı.
+608	Kurtarma anlık görüntüsü bulunamadı.
+609	Önceki anlık görüntüyü geri yükle
+610	Zoom kapalı olmalıdır. Mevcut dosyaların üzerine asla yazılmaz.
+611	{0} Zoom öğesi geri yüklendi
+612	Zoom algılanmadı.
+613	Zoom Workplace açıldı
+614	Zoom zaten çalışıyor.
+615	İmzalı/yüklü Zoom başlatması istendi; oturum açma sonucu bağımsız olarak doğrulanmadı.
+616	Zoom yükleyicisi açılamadı
+617	Hazırlanan Zoom {0} yükleyicisi Zoom kapandıktan sonra açıldı
+618	Zoom güncellemesi hazır
+619	Resmî yükleyici işlemini tamamlayın.
+620	MiPnP+ PRO güncellemesi mevcut
+621	{0} sürümü indirilmeye hazır.
+622	Arka plan taraması tamamlanamadı
+623	Sırada
+624	Uyarı
+625	Bilgi
+626	Algılandı
+627	{0} ile devam et
+628	İşleniyor
+629	Çalışıyor…
+630	ÇALIŞIYOR
+631	ÇALIŞTIRMA {0}
+632	Bilinmiyor
+633	Algılandı · v{0}
+634	Hazır
+635	Eksik
+636	Doğrulanmadı
+637	İptal edildi
+638	İşleniyor…
+639	DİKKAT
+640	DEĞİŞİKLİK
+641	ERTELENDİ
+642	başarılı
+643	başarısız
+644	uyarı
+645	ertelendi
+646	atlandı
+647	çalışıyor
+648	boşta
+649	Geri yükle
+650	Tamam
+651	sorun
+652	kamera
+653	mikrofon
+654	hoparlör
+655	{0}: {1} ({2})
+656	Sorun: {0}
+657	Sonuç
+658	Hazırlık
+659	Başlangıç
+660	Süre
+661	Kontroller
+662	Sistem
+663	İşlemci
+664	Bellek
+665	Depolama
+666	Güç
+667	İstemci
+668	Güncellemeler
+669	Toplantı
+670	Önbellek
+671	DNS
+672	Gecikme
+673	İndirme
+674	Cihazlar
+675	Özet
+676	PUAN
+677	GÖREV
+678	SONUÇ
+679	Çözümleniyor
+680	Güncel
+681	Yüklü
+682	Çalıştırma tamamlanmadı: {0}
+683	Çalıştırma kesildi: {0}
+684	Görev başarısız: {0}
+685	Rapor kimliği: {0} | Oluşturulma: {1} | Cihaz: {2}
+686	Kamera izni veya testi başarısız: {0}
+687	Mikrofon izni veya testi başarısız: {0}
+688	Ses testi kullanılamıyor: {0}
+689	Kamera kullanılamıyor: {0}
+690	Mikrofon kullanılamıyor: {0}
+691	Çalıştırma: {0} · {1}
+692	Sistem: {0} · {1}
+693	Zoom: {0} · güncelleme {1}
+694	yüklü v{0}
+695	Cihazlar: {0}
+696	bilinmiyor
+697	güncel
+698	güncelleme mevcut
+699	yüklü değil
+700	Zoom algılandı · sürüm {0}.
+701	Güvenli bağlantı başarısız: {0}
+702	Destek bağlantısı başarısız: {0}
+703	İspanyolca
+704	Fransızca
+705	Almanca
+706	İtalyanca
+707	Portekizce
+708	Felemenkçe
+709	Lehçe
+710	Türkçe
+711	Arapça
+712	Hintçe
+713	Çince
+714	Japonca
+715	Korece
+716	İngilizce
+717	Durum: {0}
+718	BAŞARILI: {0}
+719	UYARI: {0}
+720	HATA: {0}
+721	BİLGİ: {0}
+722	{0} Öneri: {1}

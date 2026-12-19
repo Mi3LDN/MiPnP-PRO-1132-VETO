@@ -717,6 +717,12 @@
   "Chinese": "Chinois",
   "Japanese": "Japonais",
   "Korean": "Coréen",
-  "English": "Anglais"
+  "English": "Anglais",
+  "Health: {0}": "État : {0}",
+  "PASS: {0}": "RÉUSSI : {0}",
+  "WARN: {0}": "ALERTE : {0}",
+  "FAIL: {0}": "ÉCHEC : {0}",
+  "INFO: {0}": "INFO : {0}",
+  "{0} Recommendation: {1}": "{0} Recommandation : {1}"
  }
 });

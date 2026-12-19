@@ -714,3 +714,9 @@
 714	Japonés
 715	Coreano
 716	Inglés
+717	Estado: {0}
+718	CORRECTO: {0}
+719	AVISO: {0}
+720	FALLO: {0}
+721	INFO: {0}
+722	{0} Recomendación: {1}

@@ -51,7 +51,7 @@
         const parts = en.split(/\{(\d+)\}/);
         let re = '^', order = [], literal = 0;
         parts.forEach((p, i) => { if (i % 2) { re += '(.+?)'; order.push(Number(p)); } else { re += escapeRe(p); literal += p.length; } });
-        templates.push({ re: new RegExp(re + '$', 's'), order, tx, literal });
+        templates.push({ re: new RegExp(re + '$', 's'), order, tx, literal, dot: en.includes(' · ') });
       } else exact.set(en, tx);
     }
     // Most specific templates first (more fixed text wins).
@@ -68,17 +68,22 @@
         const lead = s.match(/^\s*/)[0], trail = s.match(/\s*$/)[0], core = s.trim();
         if (core !== s) out = exact.has(core) ? lead + exact.get(core) + trail : undefined;
       }
-      if (out === undefined) {
-        for (const t of templates) {
+      const apply = list => {
+        for (const t of list) {
           const m = s.match(t.re);
           if (!m) continue;
           const args = [];
           t.order.forEach((slot, i) => { const v = m[i + 1]; args[slot] = /[A-Za-z]{3}/.test(v) ? tr(v) : v; });
-          out = fill(t.tx, args); break;
+          return fill(t.tx, args);
         }
+        return undefined;
+      };
+      if (out === undefined && s.includes(' · ')) {
+        // A pattern that itself contains " · " wins; otherwise treat it as a list and translate each part.
+        out = apply(templates.filter(t => t.dot));
+        if (out === undefined) { const parts = s.split(' · '), tx = parts.map(p => tr(p)); if (tx.some((p, i) => p !== parts[i])) out = tx.join(' · '); }
       }
-      // Lists joined with " · " (e.g. device test results): translate each part.
-      if (out === undefined && s.includes(' · ')) { const parts = s.split(' · '), tx = parts.map(p => tr(p)); if (tx.some((p, i) => p !== parts[i])) out = tx.join(' · '); }
+      if (out === undefined) out = apply(templates);
       if (out === undefined) out = s;
       if (cache.size < 5000) cache.set(s, out);
       return out;

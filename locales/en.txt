@@ -714,3 +714,9 @@
 714	Japanese
 715	Korean
 716	English
+717	Health: {0}
+718	PASS: {0}
+719	WARN: {0}
+720	FAIL: {0}
+721	INFO: {0}
+722	{0} Recommendation: {1}
