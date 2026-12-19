@@ -12,6 +12,17 @@ let L = I18N.translator(null);                       // current interface langua
 const EN = I18N.translator(null);                    // English, for reports when the user keeps them in English
 const t = (s, ...a) => L.t(s, ...a);                 // English template -> current language
 const tr = s => L.tr(s);                             // whole English message (from the engine) -> current language
+// Single source of appearance truth. Removing data-theme means following OS automatically.
+const THEME_MODES = ['system','light','dark'];
+let themePref = 'system';
+function applyTheme(next){
+  const theme = THEME_MODES.includes(next) ? next : 'system';
+  themePref = theme;
+  if(theme === 'system') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme',theme);
+  const selector = $('pref-theme');
+  if(selector) selector.value = theme;
+}
 const AUTOMATION_NAMES = { closeZoom:'Close Zoom', endMeeting:'End meeting', updates:'Zoom updates', cache:'Cache refresh', deep:'Advanced state refresh', launch:'Start Zoom when finished' };
 const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, x => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 // One colour rule everywhere: 100 green, 75-99 amber, below 75 red.
@@ -248,7 +259,7 @@ async function confirmWithinApp(title,detail){
  return new Promise(resolve=>{const accept=()=>{$('consent-checkbox').checked?close(true):notify(t('Tick the authorisation checkbox before continuing.'));};const decline=()=>close(false);const close=decision=>{modal.close();$('consent-accept').removeEventListener('click',accept);$('consent-decline').removeEventListener('click',decline);resolve(decision);};$('consent-accept').addEventListener('click',accept);$('consent-decline').addEventListener('click',decline);modal.showModal();});
 }
 const preferenceKeys={'pref-close':'closeZoomFirst','pref-updates':'automaticZoomUpdates','pref-cache':'automaticSafeMaintenance','pref-deep':'advancedResetEnabled','pref-launch':'startZoomAfterCare','pref-autostart':'diagnosticsAtLaunch','pref-background':'backgroundMonitoring','pref-reduced':'reduceMotion','pref-report-en':'reportsInEnglish'};
-function populatePreferences(){if(!busy)setTimeout(()=>showAutomations(defaultChoices()),0);for(const [id,key] of Object.entries(preferenceKeys))$(id).checked=!!prefs[key];document.body.classList.toggle('reduced-motion',!!prefs.reduceMotion);
+function populatePreferences(){applyTheme(prefs.theme||'system');if(!busy)setTimeout(()=>showAutomations(defaultChoices()),0);for(const [id,key] of Object.entries(preferenceKeys))$(id).checked=!!prefs[key];document.body.classList.toggle('reduced-motion',!!prefs.reduceMotion);
  const sel=$('pref-language');sel.innerHTML=I18N.LANGS.map(l=>`<option value="${l.code}"${l.code===L.code?' selected':''}>${escapeHTML(l.name)}${l.code===L.code?'':' · '+escapeHTML(t(l.english))}</option>`).join('');
  if(browserMode){for(const id of Object.keys(preferenceKeys))if(id!=='pref-reduced')$(id).disabled=true;}}
 async function savePreference(id,checked){
