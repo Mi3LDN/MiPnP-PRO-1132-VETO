@@ -1,0 +1,722 @@
+1	Detectando o dispositivo…
+2	Sistema operacional e processador detectados
+3	Ajuda
+4	Configurações
+5	Mostrar ou ocultar configurações
+6	<strong>Modo monitor do navegador: somente leitura.</strong> Os reparos nativos do Zoom e a autorização do sistema operacional exigem o aplicativo para computador instalado. Este site não pode executar com segurança todas as etapas de reparo.
+7	Central de controle da recuperação
+8	SISTEMA EM ESPERA
+9	NÃO INICIADO
+10	O MiPnP+ PRO fecha o Zoom, faz uma verificação prévia completa, aplica os reparos que você aprovar e gera um relatório completo. Cada ação é registrada.
+11	Iniciar recuperação completa
+12	Parar com segurança
+13	Pronto. Pressione Iniciar recuperação completa para escolher as automações desta execução.
+14	PRONTIDÃO
+15	Aguardando a verificação prévia
+16	Nenhuma tarefa em andamento
+17	Progresso do processo
+18	Verificação prévia do sistema
+19	Verificação prévia ao vivo
+20	CONDIÇÕES DETECTADAS
+21	Console de execução integrado
+22	ATIVIDADE AO VIVO
+23	Console de processos integrado
+24	Pesquisar tarefas
+25	Filtrar tarefas
+26	Todos os status
+27	Aprovado
+28	Avisos
+29	Adiado
+30	Ignorado
+31	Falhou
+32	Em execução
+33	Copiar console
+34	INÍCIO
+35	STATUS
+36	TAREFA E RESULTADO
+37	DURAÇÃO
+38	AUDITORIA LOCAL · CADA TAREFA REGISTRADA
+39	Resumo de diagnóstico ao final da execução
+40	Resumo final do diagnóstico
+41	AGUARDANDO EXECUÇÃO
+42	Ainda não avaliado
+43	O resultado final aparecerá aqui, com cada configuração alterada, cada verificação, cada etapa adiada e cada referência de backup.
+44	SISTEMA
+45	ZOOM
+46	EXECUÇÃO
+47	Abrir o relatório resumido em PDF
+48	Copiar para o suporte do Zoom
+49	Exportar JSON
+50	Exportar registro em texto
+51	Exportar registro ANSI
+52	Controles avançados, recuperação e testes de dispositivos
+53	Automações padrão
+54	Todas vêm marcadas por padrão. Antes de cada execução você as verá de novo e poderá desmarcar qualquer uma para aquela execução.
+55	Fechar o Zoom antes de começar
+56	O Zoom é solicitado a fechar primeiro. Uma reunião em andamento será encerrada.
+57	Instalar atualizações oficiais do Zoom
+58	Apenas instaladores assinados pelo Zoom são abertos. As políticas de sistemas gerenciados são respeitadas.
+59	Atualização reversível do cache
+60	O cache temporário é movido para um snapshot de recuperação. Gravações e dados de login ficam de fora.
+61	Redefinição avançada do estado do Zoom
+62	Redefine as configurações locais do Zoom. Desconecta você do Zoom; um backup completo é mantido.
+63	Abrir o Zoom ao terminar
+64	Abertura normal do Zoom; nunca um contorno nem um reinício forçado da sessão.
+65	Snapshots de recuperação
+66	Extensão para Chromium
+67	Incluída no MiPnP+ PRO para Chrome, Edge e Brave. Ao ser acionada, ela limpa apenas os cookies e o armazenamento dos sites do Zoom.
+68	Abrir a pasta da extensão
+69	No navegador, abra <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>).
+70	Ative o <strong>Modo do desenvolvedor</strong>.
+71	Escolha <strong>Carregar sem compactação</strong> e selecione a pasta que foi aberta.
+72	Testes de dispositivos
+73	A câmera e o microfone só ligam quando você os aciona. Pressione de novo para parar.
+74	Câmera
+75	Testar a câmera
+76	Microfone
+77	Testar o microfone
+78	Alto-falante
+79	Tocar o som de teste do alto-falante
+80	Você ouviu o som de teste?
+81	Sim
+82	Não
+83	Os dispositivos de mídia estão fechados. Os resultados são salvos e adicionados ao seu próximo relatório.
+84	UTILITÁRIO INDEPENDENTE DE PRONTIDÃO PARA O ZOOM
+85	LOCAL EM PRIMEIRO LUGAR
+86	SEM CONTORNAR RESTRIÇÕES DE CONTA
+87	Configurações do aplicativo
+88	Fechar configurações
+89	Idioma
+90	Aplica-se na hora a todo o aplicativo.
+91	Relatórios em inglês
+92	Manter o relatório PDF e “Copiar para o suporte do Zoom” em inglês, para que o suporte do Zoom possa lê-los.
+93	Executar o diagnóstico ao abrir
+94	Mostra o aviso de início quando o aplicativo abre.
+95	Verificações de integridade em segundo plano
+96	Somente leitura. Nunca fecha o Zoom nem altera nada.
+97	Movimento reduzido
+98	Desativa animações de luz não essenciais.
+99	O aplicativo completo exige uma instalação nativa. A autenticação elevada do sistema operacional não pode ser substituída por uma imitação dentro do aplicativo.
+100	Há uma nova versão do MiPnP+ PRO disponível.
+101	Baixar atualização
+102	Mais tarde
+103	Escolha seu idioma
+104	Escolhemos o idioma do seu computador. Você pode mudá-lo a qualquer momento em Configurações.
+105	Pronto para iniciar a recuperação
+106	O MiPnP+ PRO executará estas etapas em ordem. Desmarque o que não quiser desta vez.
+107	<strong>Parece haver uma reunião do Zoom em andamento.</strong> O Zoom ficará aberto, a menos que você marque “Encerrar a reunião e fechar o Zoom”.
+108	Fechar o Zoom primeiro
+109	O Zoom é solicitado a fechar normalmente. Se desmarcado, os reparos que exigem o Zoom fechado são ignorados.
+110	Encerrar a reunião e fechar o Zoom
+111	Só é necessário se você estiver em uma chamada. Deixe desmarcado para manter a reunião.
+112	Abre o instalador assinado do Zoom se houver uma versão mais recente.
+113	Move o cache temporário para um snapshot que você pode restaurar.
+114	Redefine as configurações locais do Zoom e desconecta você. Um backup completo é mantido.
+115	Abre o Zoom normalmente no final.
+116	Cancelar
+117	Iniciar recuperação
+118	Como o MiPnP+ PRO funciona
+119	<strong>Iniciar recuperação completa.</strong> Um aviso lista todas as automações, todas marcadas. Desmarque o que não quiser e inicie.
+120	<strong>O Zoom é fechado primeiro,</strong> para que os reparos nunca mexam em arquivos que o Zoom está usando. Se parecer haver uma reunião em andamento, o Zoom fica aberto, a menos que você decida encerrá-la.
+121	<strong>A qualidade da rede</strong> é medida até o Zoom: latência, jitter e velocidade de download.
+122	<strong>A verificação prévia ao vivo</strong> mostra um visto verde para cada verificação aprovada e um X vermelho para o que precisa de atenção. Passe o mouse sobre uma verificação para ver os detalhes.
+123	<strong>O console</strong> tem uma linha por tarefa. O status e o resultado são atualizados no mesmo lugar.
+124	<strong>A prontidão</strong> fica verde apenas em 100, âmbar de 75 a 99 e vermelha abaixo de 75. A barra de progresso usa as mesmas cores.
+125	<strong>Os relatórios</strong> (PDF, texto, ANSI e JSON) são salvos neste dispositivo após cada execução. <strong>Copiar para o suporte do Zoom</strong> copia um resumo curto e anonimizado. Os snapshots em Controles avançados desfazem qualquer alteração.
+126	<strong>Os testes de dispositivos</strong> (câmera, microfone, alto-falante) são salvos e incluídos no seu próximo relatório.
+127	O erro 1132 costuma ser uma restrição no nível da conta que só o Zoom pode remover. O MiPnP+ PRO verifica e repara o seu dispositivo; ele não pode remover uma restrição de conta.
+128	Verificar atualizações do MiPnP+ PRO
+129	Artigo do Zoom sobre o erro 1132
+130	Suporte do Zoom
+131	Fechar
+132	Autorizar operação
+133	Entendo e autorizo esta alteração.
+134	Autorizar
+135	Redefinição avançada das configurações e registros do Zoom
+136	No macOS, isso inclui os dados de Application Support do Zoom, o cache, as preferências, o estado salvo e os registros correspondentes. Pode desconectar você e redefinir as configurações locais. Os dados existentes são movidos para um backup local com acesso restrito, não apagados de forma segura. Não altera restrições da conta do Zoom. Exige confirmação nativa e o Zoom precisa estar totalmente fechado.
+137	O Zoom está em execução; não redefina o estado do aplicativo durante uma reunião ou logo antes dela.
+138	Nenhum arquivo de estado avançado elegível encontrado. Nada foi alterado.
+139	O Zoom foi aberto durante a manutenção; desfazendo as alterações.
+140	O arquivo selecionado mudou ou virou um link simbólico; cancelando.
+141	A reversão precisa de inspeção em {0}.
+142	Reversão concluída.
+143	Redefinição avançada do estado local do Zoom
+144	Feche o Zoom antes de restaurar as configurações.
+145	Este snapshot não contém itens restauráveis.
+146	O registro de recuperação não passou na validação.
+147	Link simbólico inseguro em um local de recuperação.
+148	Já existem novas preferências do Zoom. A restauração não substituirá dados mais recentes.
+149	O Zoom foi reaberto durante a recuperação.
+150	Reversão parcial; verifique {0}.
+151	Reversão concluída; snapshot mantido.
+152	Conexão TLS segura estabelecida.
+153	Não foi possível verificar o certificado.
+154	A conexão expirou.
+155	A conexão falhou.
+156	{0} (build {1})
+157	Processador desconhecido
+158	{0}, {1}, {2} núcleos
+159	CPU desconhecida
+160	Instalação do Zoom
+161	Zoom detectado{0}.
+162	Nenhuma instalação compatível do Zoom para computador foi encontrada.
+163	O MiPnP+ PRO verifica automaticamente a versão pública atual do Zoom.
+164	Instale o cliente oficial do Zoom Workplace.
+165	O Zoom {0} está atualizado em relação à versão pública {1} do Zoom.
+166	O Zoom {0} está atrás da versão pública {1}.
+167	Nenhuma instalação do Zoom encontrada para verificar.
+168	Não foi possível verificar a versão pública do Zoom. Nenhuma versão foi presumida.
+169	Versão e atualizações do Zoom
+170	O instalador oficial do Zoom pode ser preparado automaticamente.
+171	Processo do Zoom
+172	O Zoom ainda está em execução; os reparos que exigem o Zoom fechado foram ignorados.
+173	O Zoom está fechado; os reparos podem ser executados com segurança.
+174	Feche o Zoom e execute novamente.
+175	Cache do aplicativo reparável
+176	{0} locais de cache conhecidos encontrados. Nenhum dado de login ou gravação selecionado.
+177	Nenhuma pasta de cache do Zoom elegível detectada.
+178	Opcional: use Backup e atualização do cache se o Zoom estiver fechado.
+179	Memória disponível
+180	{0} GB livres de {1} GB instalados.
+181	Feche aplicativos pesados em segundo plano antes da reunião.
+182	Armazenamento livre
+183	{0} GB disponíveis.
+184	As informações de armazenamento não estavam disponíveis.
+185	Libere pelo menos 2 GB antes de atualizar ou gravar.
+186	Capacidade do processador
+187	{0} processadores lógicos disponíveis.
+188	Considere um dispositivo com mais capacidade de processamento para videochamadas.
+189	Resolução de DNS do Zoom
+190	zoom.us resolvido pelo resolvedor DNS do sistema.
+191	Não foi possível resolver zoom.us.
+192	Verifique o DNS, a VPN, portais cativos e as configurações de rede.
+193	Conectividade HTTPS/TLS
+194	Conexão HTTPS/TLS verificada com zoom.us.
+195	Verifique o firewall, o proxy, o relógio do sistema ou a VPN.
+196	Acesso ao suporte do Zoom
+197	Conexão HTTPS/TLS verificada com o suporte do Zoom.
+198	Talvez você precise de outra rede para enviar um relatório ao suporte do Zoom.
+199	Latência até o Zoom
+200	Estabilidade da conexão (jitter)
+201	Velocidade de download do Zoom
+202	Não medido: a conexão segura com zoom.us falhou.
+203	Atualize o aplicativo para computador Zoom Workplace.
+204	Tente entrar novamente para reproduzir o erro 1132.
+205	Selecione “Report to Zoom” ao lado do erro e informe os dados solicitados.
+206	Confirme o relatório enviado pelo Zoom por e-mail e siga a resposta do Zoom.
+207	Atualize o Zoom e repita o diagnóstico.
+208	Se o problema continuar, entre em contato com o suporte do Zoom com o relatório de diagnóstico.
+209	O mecanismo autônomo já está em execução.
+210	Cancelado em um ponto de controle seguro.
+211	Iniciando tarefa...
+212	Sistema e arquitetura
+213	Fechar o Zoom antes da recuperação
+214	Verificação em segundo plano: o Zoom nunca é fechado sem supervisão; apenas verificações de leitura.
+215	Execução somente leitura: o Zoom fica como está.
+216	Você escolheu manter o Zoom aberto; os reparos que exigem o Zoom fechado serão ignorados.
+217	O Zoom não estava em execução.
+218	Parece haver uma reunião do Zoom em andamento, então o Zoom ficou aberto. Execute novamente após a reunião.
+219	Parece haver uma reunião do Zoom em andamento; o Zoom ficou aberto e os reparos que o exigem fechado foram ignorados.
+220	Zoom fechado para a recuperação
+221	Não foi possível fechar o Zoom; os reparos que exigem o Zoom fechado foram ignorados.
+222	Verificação prévia de permissões de administrador
+223	Interface ativa, Wi-Fi, Ethernet e VPN
+224	Compatibilidade da interface de rede
+225	Detecção da instalação do Zoom
+226	Zoom encontrado. Versão {0}.
+227	Zoom não encontrado nos locais de instalação conhecidos.
+228	Verificação do caminho de instalação do Zoom
+229	Local de instalação do Zoom validado ({0} candidatos detectados).
+230	Nenhum local padrão do Zoom detectado. Instalações personalizadas podem exigir detecção no nível do sistema.
+231	Inventário dos processos e do atualizador do Zoom
+232	Preferências, registros e estado salvo do Zoom
+233	Diagnóstico completo do sistema
+234	{0} verificações concluídas · prontidão {1}/100.
+235	Verificação prévia de rede e interface
+236	Rede verificada por diagnósticos de DNS/TLS.
+237	Permissões de mídia e prontidão
+238	O acesso à mídia continua sob seu controle; nenhuma câmera ou microfone foi ativado.
+239	Testes de câmera, microfone e alto-falante
+240	Ainda não testado. Use os botões de câmera, microfone e alto-falante; os resultados entram no próximo relatório.
+241	Plano de reparo / revisão de segurança em simulação
+242	Confirmado: primeiro verificações de leitura; backups antes de alterações locais; a redefinição profunda exige aprovação; nenhuma interrupção durante reuniões.
+243	Proteção da sessão ativa
+244	Processo do Zoom detectado. Toda manutenção que cause interrupção foi adiada; o estado da chamada não pode ser deduzido com confiança.
+245	Processo do Zoom não detectado. As ações em ociosidade continuam dependendo de consentimento.
+246	Avaliação de atualizações do Zoom
+247	Verificação de atualizações indisponível.
+248	O Zoom {0} corresponde à versão pública verificada {1}.
+249	Atualização do Zoom disponível: {0} -> {1}; abra o aplicativo para instalá-la.
+250	Zoom {0} disponível; as verificações em segundo plano nunca abrem instaladores.
+251	Instalador oficial verificado do Zoom aberto
+252	Instalador v{0} iniciado; a instalação final exige aprovação do sistema operacional.
+253	Instalador do Zoom aberto; conclua a autorização do sistema operacional e execute o diagnóstico novamente para verificar a nova versão.
+254	Instalador do Zoom {0} com assinatura verificada aberto; instalação final não verificada.
+255	Instalador do Zoom {0} preparado. Aguardando o Zoom fechar ou a autorização do sistema operacional.
+256	Instalador do Zoom {0} preparado, mas não instalado. O estado de execução do Zoom está protegido.
+257	Atualização do Zoom disponível: {0} -> {1}; é necessário o instalador oficial assinado.
+258	Zoom {0} disponível; a preparação automática de atualizações está desativada ou indisponível.
+259	Estado da atualização do Zoom: {0}.
+260	Pasta de recuperação e segurança de caminhos
+261	{0} pastas de cache temporário elegíveis encontradas. Credenciais e gravações ficam de fora.
+262	Disponível como etapa de reparo avançado com backup prévio; a redefinição avançada não está autorizada.
+263	Verificação em segundo plano: a redefinição avançada precisa da sua presença para ser autorizada; nada foi alterado.
+264	O Zoom está em execução ou seu estado é incerto; nenhuma preferência ou registro local foi alterado.
+265	Nenhum arquivo local de configurações ou registro permitido precisa ser redefinido.
+266	Autorização explícita não concedida; nada foi alterado.
+267	Atualização autorizada do estado local do Zoom
+268	{0} arquivos movidos para a recuperação protegida.
+269	{0} itens de estado local permitidos movidos para o snapshot de recuperação.
+270	Manutenção autônoma reversível
+271	Verificação em segundo plano: a manutenção só é executada quando você inicia uma recuperação.
+272	Não selecionado para esta execução.
+273	Manutenção do cache adiada porque o Zoom pode estar em uma reunião.
+274	O Zoom está em execução; nenhum dado do cache foi alterado.
+275	Nenhum cache elegível para atualizar.
+276	Atualização do cache temporário do Zoom
+277	{0} pastas de cache movidas com segurança para a recuperação.
+278	{0} pastas de cache temporário atualizadas com segurança. Snapshot de recuperação {1} disponível.
+279	Recuperação de DNS direcionada
+280	A resolução de DNS do sistema funcionou; nenhuma atualização necessária.
+281	A resolução de DNS falhou; a manutenção exige aprovação manual.
+282	Atualização de DNS adiada enquanto o Zoom está em execução.
+283	Atualização do resolvedor DNS
+284	{0} comandos de sistema aprovados concluídos.
+285	Resolvedor DNS atualizado; em seguida é feita automaticamente uma verificação completa e independente.
+286	Compatibilidade da abertura do Zoom
+287	Verificação de diagnóstico independente após o reparo
+288	A verificação após o reparo encontrou {0} verificações com falha. Revise o relatório final.
+289	Prontidão de {0} para {1}/100. {2} verificações confirmadas após a manutenção.
+290	Verificação após as ações
+291	Zoom {0}. Restam {1} pastas de cache elegíveis.
+292	Entrega verificada para a abertura do Zoom
+293	A abertura automática do Zoom está desativada; nenhuma nova janela do Zoom foi aberta.
+294	Verificação em segundo plano: o Zoom nunca é aberto sem supervisão.
+295	Não há instalação ou inicializador do Zoom compatível disponível.
+296	O Zoom já está em execução; nenhuma instância duplicada foi aberta.
+297	Abertura padrão do Zoom solicitada. Login e resultado não verificados de forma independente.
+298	Revisão da cobertura do fluxo da plataforma
+299	{0} etapas documentadas; as etapas específicas da plataforma que não se aplicam são registradas como ignoradas, nunca como aprovadas.
+300	Classificação do erro 1132 para o suporte
+301	Prontidão local avaliada. Uma restrição de conta 1132 real não pode ser verificada nem removida por este aplicativo.
+302	Resultado {0}. PDF, TXT e JSON locais gerados.
+303	{0} · {1} etapas registradas
+304	Precisa de atenção
+305	Ethernet / Wi-Fi
+306	Túnel / VPN
+307	Adaptador de rede
+308	Interface VPN/túnel detectada
+309	Proxy de ambiente configurado
+310	{0} interfaces ativas
+311	A câmera e o microfone nunca são abertos automaticamente. Use os botões de teste de dispositivos para verificá-los.
+312	Verificação do arquivo de preferências gerenciadas do macOS
+313	Registro de políticas do Windows
+314	Registro de políticas do Windows (não detectado)
+315	Não compatível com este sistema operacional
+316	Não foi possível alcançar zoom.us para o teste de latência.
+317	Verifique a conexão, o firewall, o proxy ou a VPN.
+318	Não medido: zoom.us inacessível.
+319	{0} ms de tempo mediano de conexão com zoom.us ({1} amostras).
+320	Use uma conexão cabeada ou aproxime-se do roteador Wi-Fi; pause downloads grandes.
+321	{0} ms de variação média entre as amostras.
+322	Conexão instável: tente Ethernet, outra rede ou desative a VPN.
+323	{0} Mbps de download dos servidores do Zoom.
+324	Não foi possível medir a velocidade de download.
+325	Abaixo da orientação HD do Zoom (cerca de 3 Mbps). Feche outros streamings ou use uma conexão mais rápida.
+326	Backup e atualização do cache do Zoom
+327	Move apenas as pastas de cache temporário reconhecidas para um local de recuperação privado. Credenciais salvas, gravações, contatos e configurações do Zoom não são tocados. O Zoom precisa estar fechado.
+328	Atualizar o cache DNS do sistema
+329	Pede ao sistema operacional para atualizar as consultas DNS em cache. Não altera servidores DNS, VPN, firewall nem proxy. Algumas versões do macOS podem pedir permissão de administrador.
+330	Feche o Zoom completamente antes de atualizar o cache.
+331	Nenhum cache do Zoom seguro e elegível encontrado.
+332	O Zoom foi aberto durante a manutenção do cache; desfazendo as alterações.
+333	O backup do cache falhou: {0}. Verifique {1} antes de tentar de novo.
+334	Não restou cache elegível para mover.
+335	Atualização do cache do Zoom
+336	Feche o Zoom antes de restaurar o cache.
+337	O registro de recuperação não passou na validação de caminhos.
+338	Um ou mais itens do backup estão faltando; nenhuma alteração foi feita.
+339	Já existe um novo cache do Zoom em {0}; nenhum dado existente será substituído.
+340	A atualização de DNS só está disponível no macOS e no Windows.
+341	A atualização de DNS ficou incompleta. Verifique as permissões de administrador ou tente de novo manualmente; nenhuma configuração de rede foi alterada.
+342	Diagnóstico concluído. Nenhum item pendente nas verificações medidas.
+343	Diagnóstico concluído com {0} itens para revisar abaixo.
+344	Não medido
+345	Ainda não testado
+346	{0}/3 testados OK
+347	Resumo da execução
+348	{0} ({1} aprovadas, {2} para revisar)
+349	Visão geral do sistema
+350	Status do Zoom
+351	Instalado (v{0})
+352	Não detectado
+353	v{0} disponível
+354	Não verificado
+355	Fechado primeiro
+356	Em andamento: deixado aberto
+357	Nenhuma detectada
+358	Zoom não está em execução
+359	Rede e mídia
+360	Conexão segura
+361	zoom.us verificado
+362	{0} ms (jitter {1} ms)
+363	Revise os itens adiados acima e execute a recuperação novamente.
+364	Nenhuma ação necessária. Entre na sua reunião do Zoom normalmente.
+365	Execute o diagnóstico novamente após qualquer alteração para confirmar o status Pronto.
+366	Guarde este relatório caso o suporte do Zoom o solicite.
+367	Relatório de diagnóstico
+368	Relatório local | Execução {0} | Histórico completo das tarefas nos arquivos TXT e JSON
+369	PRONTIDÃO DA SESSÃO
+370	Ações executadas
+371	HORA (UTC)
+372	Nenhuma ação registrada.
+373	+ {0} tarefa(s) a mais (incluindo etapas ignoradas) nos arquivos TXT / JSON.
+374	Itens que exigem atenção
+375	Nada precisa de atenção.
+376	Todas as verificações medidas foram aprovadas.
+377	+ {0} a mais nos arquivos TXT / JSON.
+378	Próximos passos recomendados
+379	Compatibilidade do sistema operacional
+380	Não foi possível classificar automaticamente a versão do macOS.
+381	Verifique os requisitos de sistema atuais do Zoom e do MiPnP+ PRO.
+382	Esta versão do macOS é anterior ao mínimo do Zoom Workplace atual.
+383	Atualize o macOS para uma versão compatível antes de instalar uma versão atual do Zoom.
+384	Esta versão do sistema operacional pode não ser compatível com o utilitário atual para computador.
+385	Verifique os requisitos de compatibilidade do Zoom e da ferramenta para a plataforma.
+386	A versão do macOS atende ao mínimo compatível do aplicativo (macOS 13+).
+387	O Zoom Workplace atual exige Windows 10/11, não uma versão anterior do Windows.
+388	Atualize o Windows para uma edição para computador compatível.
+389	A versão do kernel do Windows é compatível com Windows 10/11; a edição e o modo S não são verificados de forma independente.
+390	Esta versão de recuperação do MiPnP+ PRO é destinada ao Windows e ao macOS.
+391	Use um cliente do Zoom oficialmente compatível com este sistema operacional.
+392	Recomendação de RAM do Zoom
+393	Não foi possível avaliar a RAM.
+394	{0} GB instalados; abaixo do mínimo de 4 GB do Zoom Workplace.
+395	Use um dispositivo com pelo menos 4 GB de RAM (16 GB recomendados).
+396	{0} GB instalados. O Zoom recomenda 16 GB para o melhor desempenho.
+397	Feche aplicativos que consomem muita memória antes de vídeo HD ou compartilhamento de tela.
+398	{0} GB instalados; atende à recomendação de 16 GB do Zoom.
+399	Recomendação de processador
+400	Topologia da CPU indisponível.
+401	Menos de dois processadores lógicos detectados.
+402	Vídeo HD e compartilhamento de tela podem ficar limitados neste dispositivo.
+403	{0} processadores lógicos detectados; o Zoom recomenda hardware de classe quad-core.
+404	Evite cargas pesadas de CPU simultâneas durante as reuniões.
+405	{0} processadores lógicos detectados. O número real de núcleos físicos e os GHz não foram determinados.
+406	Margem para gravação local
+407	Não foi possível verificar o armazenamento livre para gravação.
+408	Apenas {0} GB livres; gravações locais e atualizações do Zoom estão em risco.
+409	Libere armazenamento antes de gravar ou instalar atualizações.
+410	{0} GB livres. Gravações locais longas podem precisar de mais espaço.
+411	Mantenha espaço disponível para gravar; os requisitos dependem da qualidade e da duração.
+412	{0} GB livres; a duração e a qualidade da gravação determinam os requisitos reais.
+413	Bateria e energia
+414	Nenhuma bateria informada: computador de mesa ligado à tomada.
+415	Energia da tomada (CA); nenhuma bateria instalada.
+416	Não foi possível interpretar o status da bateria do macOS.
+417	Bateria em {0}% e sem energia da tomada.
+418	Conecte o carregador antes de uma sessão longa do Zoom.
+419	Energia da tomada
+420	bateria
+421	Bateria em {0}% · {1}.
+422	Status da bateria indisponível.
+423	Bateria em {0}% e descarregando.
+424	Conecte-se à energia antes de reuniões longas.
+425	Bateria em {0}%; status da bateria: {1}.
+426	Informações de bateria indisponíveis nesta plataforma.
+427	Armazenamento temporário
+428	O armazenamento temporário permite gravação (verificado com um pequeno arquivo de teste privado).
+429	O teste de gravação no armazenamento temporário falhou.
+430	Verifique o espaço disponível, as permissões do disco, o antivírus e o acesso à pasta temporária.
+431	Estado da bateria indisponível; nenhuma configuração do dispositivo foi alterada.
+432	{0} possíveis processos do Zoom ou auxiliares detectados; nenhum processo foi encerrado.
+433	Nenhum processo auxiliar do Zoom correspondente.
+434	Não foi possível verificar o inventário de processos auxiliares do Zoom; nenhum encerramento de processo foi tentado.
+435	VPN/túnel detectado
+436	nenhuma interface VPN/túnel detectada
+437	proxy de ambiente configurado
+438	nenhum proxy de ambiente detectado
+439	{0} interfaces ativas; {1}; {2}. Identidade inalterada.
+440	Estado do serviço Logon Secundário do Windows (seclogon): {0}. A aprovação do administrador ainda pode ser necessária; nenhuma conta auxiliar foi criada.
+441	Estado do serviço Logon Secundário do Windows indisponível. Nenhuma conta auxiliar foi criada.
+442	Processo com privilégios elevados detectado; a manutenção ainda exige consentimento para cada ação.
+443	Permissões de usuário padrão. Avisos de administrador do sistema operacional podem aparecer para alterações no sistema.
+444	Alterações de endereço MAC não são compatíveis com as versões atuais do macOS e ficam fora da manutenção automática.
+445	Alterações de identidade de rede não são executadas automaticamente.
+446	Alterações de identidade de rede não são executadas automaticamente nem usadas para contornar restrições de conta.
+447	{0} de {1} locais permitidos de preferências, estado salvo e registros de diagnóstico do Zoom detectados. A pasta Application Support completa do macOS pode conter o estado de login em cache; faça backup antes de redefinir.
+448	A abertura não padrão do Zoom não foi validada com as versões atuais do Zoom. Uma abertura padrão verificada está disponível; não há tentativa de burlar a identidade da sandbox.
+449	Etapas do fluxo da plataforma inventariadas. Operações não compatíveis ou não verificadas não são apresentadas como concluídas.
+450	O Zoom foi solicitado a fechar e fechou normalmente.
+451	O Zoom não fechou a tempo e foi encerrado.
+452	Não foi possível fechar o Zoom. Feche-o manualmente e execute novamente.
+453	As verificações automáticas de atualizações do Zoom são compatíveis com macOS e Windows.
+454	O Zoom redirecionou a solicitação de atualização para um destino não confiável.
+455	Não foi possível ler uma versão válida do Zoom.
+456	A verificação de atualizações do Zoom expirou.
+457	O serviço oficial de atualizações do Zoom retornou HTTP {0} sem um link de instalador com versão.
+458	O serviço de atualizações do Zoom retornou redirecionamentos demais.
+459	O Zoom está instalado, mas não foi possível ler sua versão.
+460	O download do instalador do Zoom excedeu o limite de redirecionamentos.
+461	O download do instalador do Zoom retornou HTTP {0}.
+462	O instalador do Zoom excedeu o tamanho de download permitido.
+463	O Zoom retornou um arquivo de instalador vazio.
+464	O download do instalador do Zoom expirou.
+465	O pacote baixado não está assinado com o Developer ID do Zoom ({0}).
+466	O Gatekeeper rejeitou o pacote do Zoom baixado (não notarizado ou revogado).
+467	Zoom ({0})
+468	O executável baixado não tem assinatura Authenticode do Zoom.
+469	A verificação da assinatura do instalador não é compatível com esta plataforma.
+470	Não há atualização verificada do Zoom pronta para download.
+471	As atualizações automáticas do Zoom são compatíveis com macOS e Windows.
+472	O instalador do Zoom baixado é pequeno demais.
+473	Fechar o Zoom
+474	Encerrar a reunião
+475	Atualizações do Zoom
+476	Atualização do cache
+477	Redefinição avançada do estado
+478	A tarefa não foi concluída
+479	Não foi possível salvar a configuração
+480	Recuperação em andamento...
+481	MECANISMO ATIVO
+482	PROCESSO CONCLUÍDO
+483	Executando a recuperação completa.
+484	Acompanhando cada etapa.
+485	Cada tarefa aparece uma vez no console e é atualizada no mesmo lugar. A segurança das reuniões tem prioridade.
+486	Recuperação completa do Zoom.
+487	Um único processo controlado.
+488	Nenhuma tarefa corresponde a este filtro.
+489	Cada tarefa tem uma linha aqui. O status e o resultado são atualizados no mesmo lugar durante a execução.
+490	{0} TAREFAS
+491	Tarefas: {0} · avisos: {1} · alterações: {2}
+492	{0}: em execução…
+493	Executando com:
+494	Automações prontas:
+495	Operação nativa
+496	Ação registrada no histórico local de configurações
+497	Versão do Zoom
+498	DNS da rede
+499	Conectividade segura com o Zoom
+500	Zoom fechado
+501	Espaço de armazenamento
+502	Cache recuperável
+503	Compatibilidade do sistema
+504	Bateria / energia
+505	Margem para gravação
+506	Meta de RAM
+507	Orientação de processador
+508	Estabilidade da conexão
+509	Velocidade de download
+510	O MiPnP+ PRO {0} está disponível (você tem a {1}).
+511	Sistema operacional desconhecido
+512	Iniciando a sequência de recuperação completa…
+513	O mecanismo está registrando cada operação e gerará automaticamente um relatório ao final.
+514	Iniciando a sequência de recuperação completa
+515	Processo concluído
+516	Avaliação completa.
+517	As evidências nas suas mãos.
+518	Tarefas processadas: {0} · alterações registradas: {1}. Cada execução concluída salva um pacote de diagnóstico em PDF, texto e JSON.
+519	Atualizado
+520	Atualização {0} disponível
+521	Status da atualização não verificado
+522	{0} aprovadas
+523	{0} ignoradas
+524	{0} adiadas
+525	{0} avisos
+526	{0} com falha
+527	Nenhum item pendente nas verificações medidas. A prontidão não garante uma reunião sem problemas.
+528	Revise os itens abaixo. Só as alterações verificadas contam como concluídas.
+529	Prontidão antes dos reparos {0}/100 → depois dos reparos {1}/100.
+530	Concluído: {0} · prontidão {1}/100 · alterações: {2}. Relatórios salvos.
+531	A execução da recuperação falhou
+532	Configurações indisponíveis
+533	Resumo de diagnóstico do MiPnP+ PRO (para o suporte do Zoom)
+534	Resultado: {0} · prontidão {1}/100
+535	não detectado
+536	não verificado
+537	Rede até o Zoom: latência {0} ms · jitter {1} ms · download {2} Mbps
+538	não testado
+539	Itens que precisam de atenção:
+540	Nenhuma verificação com falha.
+541	Observação sobre o erro 1132: este relatório abrange apenas o dispositivo; só o Zoom pode analisar restrições de conta.
+542	Marque a caixa de autorização antes de continuar.
+543	O aplicativo nativo é necessário para as permissões do sistema.
+544	Idioma dos relatórios atualizado. Vale a partir do próximo relatório.
+545	Padrão atualizado. Você ainda pode alterá-lo no aviso de início.
+546	Não foi possível carregar os snapshots de recuperação
+547	Nenhum snapshot. Os reparos aprovados criam backups antes de alterar dados.
+548	A restauração exige o aplicativo nativo para computador.
+549	Restaurar snapshot de recuperação
+550	O Zoom precisa estar fechado. Arquivos mais recentes nunca são substituídos.
+551	A restauração do snapshot falhou
+552	Snapshot restaurado; execute o processo completo novamente para uma verificação independente.
+553	Não foi possível salvar o resultado do teste do dispositivo
+554	Nível máximo {0}%.
+555	Nenhum som detectado no microfone.
+556	Os dispositivos de mídia estão fechados.
+557	Prévia da câmera ativa localmente. Pressione a câmera de novo para parar.
+558	Vídeo {0}x{1} recebido.
+559	Vídeo recebido.
+560	Teste de nível do microfone ativo localmente. Pressione o microfone de novo para parar.
+561	Console copiado para a área de transferência.
+562	Permissão da área de transferência negada. Use a exportação do relatório.
+563	Não foi possível solicitar a parada
+564	A verificação de atualizações falhou
+565	O MiPnP+ PRO {0} está atualizado.
+566	As verificações de atualização ainda não estão configuradas nesta versão.
+567	Não foi possível verificar atualizações agora.
+568	Não foi possível abrir o link
+569	Resumo copiado. Cole-o na sua solicitação ao suporte do Zoom.
+570	Permissão da área de transferência negada. Use Exportar registro em texto.
+571	Som de teste ouvido.
+572	Teste do alto-falante salvo.
+573	Som de teste não ouvido.
+574	Problema no alto-falante salvo. Verifique o dispositivo de saída e o volume.
+575	Não foi possível abrir a página de atualização
+576	A extensão incluída é aberta pelo aplicativo para computador.
+577	Não foi possível abrir a pasta da extensão
+578	Prévia estática
+579	Abra o aplicativo para computador para ativar o diagnóstico real.
+580	Não foi possível acessar o serviço de diagnóstico
+581	Autorizo este reparo
+582	Confirme a operação solicitada: {0}.
+583	Entendo que esta ação pode alterar as preferências do Zoom ou exigir recuperação.
+584	O atualizador do Zoom já está trabalhando.
+585	Parece que o Zoom é gerenciado pela sua organização. A política de atualização dela deve ser respeitada.
+586	O Zoom não está instalado. Use primeiro o link de download oficial.
+587	Nenhuma atualização verificada disponível.
+588	Instalador oficial do Zoom {0} com assinatura verificada preparado
+589	Atualização do Zoom adiada com segurança
+590	O instalador assinado está pronto. O Zoom precisa estar totalmente fechado para que um instalador possa abrir.
+591	Instalador aberto
+592	Conclua a autorização do macOS/Windows se solicitado e execute o diagnóstico novamente.
+593	A atualização do Zoom precisa de atenção
+594	Escolha primeiro as automações desta execução.
+595	Recuperação iniciada com as automações selecionadas
+596	A pasta da extensão está faltando nesta instalação.
+597	Pasta da extensão para Chromium incluída aberta
+598	Nenhuma atualização para abrir.
+599	O arquivo do relatório não está disponível.
+600	Exportar relatório {0}
+601	Relatório {0}
+602	Relatório de diagnóstico {0} salvo
+603	Permissões do processo autônomo atualizadas
+604	O Zoom pode estar em uma reunião ativa. Feche o Zoom completamente antes de usar os reparos.
+605	Reparo {0} concluído
+606	Reparo concluído
+607	A ação foi concluída. Quando aplicável, os dados de recuperação foram mantidos.
+608	Snapshot de recuperação não encontrado.
+609	Restaurar snapshot anterior
+610	O Zoom precisa estar fechado. Os arquivos existentes nunca serão substituídos.
+611	{0} item(ns) do Zoom restaurado(s)
+612	Zoom não detectado.
+613	Zoom Workplace aberto
+614	O Zoom já está em execução.
+615	Abertura do Zoom assinado/instalado solicitada; resultado do login não verificado de forma independente.
+616	Não foi possível abrir o instalador do Zoom
+617	Instalador do Zoom {0} preparado aberto após o Zoom fechar
+618	Atualização do Zoom pronta
+619	Conclua o processo do instalador oficial.
+620	Atualização do MiPnP+ PRO disponível
+621	A versão {0} está pronta para download.
+622	A verificação em segundo plano não pôde ser concluída
+623	Na fila
+624	Aviso
+625	Informação
+626	Detectado
+627	Continuar em {0}
+628	Processando
+629	Em execução…
+630	EM EXECUÇÃO
+631	EXECUÇÃO {0}
+632	Desconhecido
+633	Detectado · v{0}
+634	Pronto
+635	Incompleto
+636	Não verificado
+637	Cancelado
+638	Processando…
+639	ATENÇÃO
+640	ALTERAÇÃO
+641	ADIADO
+642	aprovado
+643	falhou
+644	aviso
+645	adiado
+646	ignorado
+647	em execução
+648	inativo
+649	Restaurar
+650	OK
+651	problema
+652	câmera
+653	microfone
+654	alto-falante
+655	{0}: {1} ({2})
+656	Problema: {0}
+657	Resultado
+658	Prontidão
+659	Início
+660	Duração
+661	Verificações
+662	Sistema
+663	Processador
+664	Memória
+665	Armazenamento
+666	Energia
+667	Cliente
+668	Atualizações
+669	Reunião
+670	Cache
+671	DNS
+672	Latência
+673	Download
+674	Dispositivos
+675	Resumo
+676	PONTUAÇÃO
+677	TAREFA
+678	RESULTADO
+679	Resolvendo
+680	Atualizado
+681	Instalado
+682	Execução incompleta: {0}
+683	Execução interrompida: {0}
+684	A tarefa falhou: {0}
+685	ID do relatório: {0} | Gerado: {1} | Dispositivo: {2}
+686	Falha na permissão ou no teste da câmera: {0}
+687	Falha na permissão ou no teste do microfone: {0}
+688	Teste de áudio indisponível: {0}
+689	Câmera indisponível: {0}
+690	Microfone indisponível: {0}
+691	Execução: {0} · {1}
+692	Sistema: {0} · {1}
+693	Zoom: {0} · atualização {1}
+694	instalado v{0}
+695	Dispositivos: {0}
+696	desconhecido
+697	atualizado
+698	atualização disponível
+699	não instalado
+700	Zoom detectado · versão {0}.
+701	A conexão segura falhou: {0}
+702	A conexão com o suporte falhou: {0}
+703	Espanhol
+704	Francês
+705	Alemão
+706	Italiano
+707	Português
+708	Holandês
+709	Polonês
+710	Turco
+711	Árabe
+712	Hindi
+713	Chinês
+714	Japonês
+715	Coreano
+716	Inglês
+717	Integridade: {0}
+718	OK: {0}
+719	AVISO: {0}
+720	FALHA: {0}
+721	INFO: {0}
+722	{0} Recomendação: {1}

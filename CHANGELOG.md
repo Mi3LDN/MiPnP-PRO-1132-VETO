@@ -2,7 +2,28 @@
 
 All notable changes to MiPnP+ PRO - 1132 VETO.
 
-## 2.7.2
+## 2.8.0
+
+### Flat matte grey look
+- All previous styling was removed and the stylesheets rewritten from scratch: flat matte grey panels on a charcoal background, with no shadows or sheen, accented in cyan, purple, pink and pastel green, used on their own and blended as one gradient.
+- Main buttons and the 1132 VETO plate are pastel green. Selected items (language tiles, the recommended download, the start button during a run) get a border in the four-colour gradient.
+- The summary PDF (English and translated) now uses the app theme: charcoal page, grey panels and the app's status colours.
+- A faint "1132" code pattern runs behind the app window and the website.
+- New AI lines drawn like a circuit board, with dot terminals; every line carries all four accents as its own gradient.
+- **ANSI logo:** the command-line run and the ANSI report export now open with the logo as 24-bit ANSI block art beside the wordmark in the "ANSI Shadow" terminal font, in the four accents. Narrow terminals get the lettering only; `NO_COLOR` gets plain text. ANSI colours now match the app theme.
+- Fixed: the AI-lines artwork was missing from the packaged app, so the installed app showed plain headers.
+
+### Languages
+- **14 languages:** English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Arabic, Hindi, Chinese (Simplified), Japanese and Korean. The whole app is translated: every screen and dialog, the live console, preflight checks, engine messages and the summary.
+- **First-launch language prompt** with the computer's language preselected; tapping a language switches the app straight away. Change it any time under Settings → Language.
+- **Arabic** runs right to left (the brand wordmark stays left to right).
+- **Reports in your language:** the summary PDF and "Copy for Zoom Support" follow the app language. Translated PDFs are printed by Chromium from an HTML copy of the same one-page layout so every script is drawn correctly; the English PDF is kept next to it as `summary.en.pdf`. Settings → **Reports in English** keeps reports in English for Zoom Support. The TXT, ANSI and JSON logs stay in English as technical records.
+- Translations live in `locales/<code>.txt` (numbered lines) and are built into `locales/<code>.js` by `scripts/build-locales.js`, which checks placeholders and markup. Anything without a translation is shown in English. The translations were written without native-speaker review; please have each language checked before a public release.
+
+### New look
+- **AI lines:** faint circuit traces run from the logo across every header that carries it (app header, website header and hero, PDF report header).
+- **New logo** from the supplied artwork: app icon (macOS ICNS, Windows ICO, PNG sizes), report logo, website logo and favicon, and Chromium extension icons.
+
 
 ### Fixes from the pull-request review
 - **Zoom is never closed on a guess.** If the meeting check fails (a timeout, or `pgrep` erroring rather than finding nothing), Zoom is left open unless you ticked "End the meeting". Only `pgrep` exit code 1 means "not running".

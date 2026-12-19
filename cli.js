@@ -17,8 +17,9 @@ function stateRoot() {
 function statusLabel(status) { return ({ running:'WORK', passed:'PASS', warning:'WARN', failed:'FAIL', skipped:'SKIP', deferred:'HOLD' })[status] || status.toUpperCase(); }
 // ANSI colours (only when writing to a terminal and NO_COLOR is unset). Same palette as the app and PDF.
 const useColour = process.stdout.isTTY && !process.env.NO_COLOR;
+const { ansiBanner } = require('./core/ansi-logo');
 const ansi = (code, s) => useColour ? `\x1b[${code}m${s}\x1b[0m` : s;
-const C = { silver: s => ansi('1;38;2;227;232;237', s), gold: s => ansi('1;38;2;245;184;61', s), green: s => ansi('1;38;2;34;197;94', s), amber: s => ansi('1;38;2;245;158;11', s), red: s => ansi('1;38;2;239;68;68', s), dim: s => ansi('2', s) };
+const C = { silver: s => ansi('1;38;2;236;238;242', s), gold: s => ansi('1;38;2;157;242;203', s), green: s => ansi('1;38;2;157;242;203', s), amber: s => ansi('1;38;2;255;194;102', s), red: s => ansi('1;38;2;255;92;124', s), dim: s => ansi('2', s) };
 const statusColour = st => ({ passed: C.green, warning: C.amber, deferred: C.amber, failed: C.red, skipped: C.dim })[st] || (s => s);
 const readinessColour = n => n === 100 ? C.green : n >= 75 ? C.amber : C.red;
 async function run() {
@@ -27,9 +28,9 @@ async function run() {
   // CLI intentionally runs diagnostics without making system changes, regardless of GUI consent state.
   const safeStore = { get: () => ({ ...store.get(), maintenanceConsent:false, automaticSafeMaintenance:false, automaticZoomUpdates:false, advancedResetEnabled:false, startZoomAfterCare:false, closeZoomFirst:false }), record: item => store.record(item) };
   const engine = new AutonomousEngine(root, safeStore, { networkPreflight, mediaPermissions });
-  console.log('\n==============================================');
-  console.log(' '+C.silver('MiPnP+')+' '+C.gold('PRO')+'  |  '+C.gold('1132 VETO')+'  |  ENGINE v'+require('./package.json').version);
-  console.log('  AUTONOMOUS READ-ONLY DIAGNOSTIC RUN');
+  // The logo and wordmark in ANSI (block-art logo + "ANSI Shadow" lettering in the four accents).
+  console.log('\n' + ansiBanner({ colour: useColour, columns: process.stdout.columns || 80, version: require('./package.json').version }));
+  console.log('\n  ' + C.silver('READ-ONLY DIAGNOSTIC RUN'));
   console.log('==============================================\n');
   engine.on('event', e => {
     if (e.status === 'running') return;

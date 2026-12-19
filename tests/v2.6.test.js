@@ -75,7 +75,7 @@ test('device test results are stored and appear in the next report', async () =>
     assert.match(fs.readFileSync(path.join(folder, 'summary.txt'), 'utf8'), /Device tests: camera OK \| microphone not tested \| speaker problem/);
     assert.match(fs.readFileSync(path.join(folder, 'summary.txt'), 'utf8'), /Network to Zoom: latency 40 ms \| jitter 5 ms \| download 50 Mbps/);
     const ansi = fs.readFileSync(path.join(folder, 'summary.ansi'), 'utf8');
-    assert.match(ansi, /\x1b\[1;38;2;216;220;224mMiPnP\+ \x1b\[1;38;2;216;183;101mPRO/); assert.match(ansi, /\x1b\[38;2;34;197;94mPASSED/);
+    assert.match(ansi, /\x1b\[1;38;2;236;238;242mMiPnP\+ \x1b\[1;38;2;162;107;255mPRO/); assert.match(ansi, /\x1b\[38;2;157;242;203mPASSED/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
@@ -88,15 +88,16 @@ test('app update check compares versions, is off until configured, and only link
   assert.equal(bad.status, 'unavailable');
 });
 
-test('UI: single-colour glowing start buttons, spinner state, live feed, ANSI console, blue help and grey settings', () => {
+test('UI: industrial controls, spinner state, live feed, ANSI console and help/settings', () => {
   const html = fs.readFileSync(path.join(root, 'renderer', 'index.html'), 'utf8');
   const css = fs.readFileSync(path.join(root, 'renderer', 'styles.css'), 'utf8');
   const js = fs.readFileSync(path.join(root, 'renderer', 'app.js'), 'utf8');
   assert.match(html, /id="run-button"[^>]*/); assert.match(html, /class="primary start-btn glow" id="run-button"/); assert.match(html, /class="primary start-btn glow" value="start" id="run-confirm"/);
   assert.match(html, /<symbol id="play"[^>]*><path[^>]*fill="currentColor"/); assert.match(html, /<symbol id="spinner"/);
   assert.match(js, /Recovery in Progress\.\.\./); assert.match(js, /liveFeed\(/);
-  assert.match(css, /\.round-btn\.help-btn\{background:#2563eb/); assert.match(css, /\.round-btn\.settings-btn\{background:#6b7280/);
-  assert.match(css, /@keyframes start-glow/); assert.match(css, /@keyframes pf-text-glow/);
+  // Industrial theme: yellow-accented help and neutral settings; loading checks still pulse.
+  assert.match(css, /\.help-btn\{background:var\(--surface-2\);color:var\(--accent\)/); assert.match(css, /\.settings-btn\{background:var\(--surface-2\)/);
+  assert.match(css, /@keyframes loading/); assert.doesNotMatch(css, /@keyframes start-glow/);
   assert.match(js, /\[ \$\{tag\} \]/, 'console uses terminal-style status tags');
   assert.doesNotMatch(html, /class="sep">\//, 'no slash before AUTONOMOUS RECOVERY ENGINE');
   assert.doesNotMatch(html, /\sstyle="/);

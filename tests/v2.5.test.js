@@ -121,7 +121,7 @@ test('existing installs are migrated so every automation starts ticked', () => {
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('summary PDF is one landscape ANSI A page with a transparent logo, flat white/orange heading and colour-coded content', () => {
+test('summary PDF is one landscape ANSI A page with a transparent logo, flat white/pink heading and colour-coded content', () => {
   const p = pdfSummary({ run_id: 'abc', outcome: 'Ready', readiness_score: 100, started_at: '2026-12-17T10:00:00Z', finished_at: '2026-12-17T10:01:00Z', system: { os: 'macOS 15.6' },
     tasks: [{ id: 'close-zoom', label: 'Close Zoom', status: 'passed', started_at: '2026-12-17T10:00:01Z' }], checks: [check('dns', 'DNS', 'pass', 'ok')] });
   const s = p.toString('latin1');
@@ -129,9 +129,9 @@ test('summary PDF is one landscape ANSI A page with a transparent logo, flat whi
   const content = s.match(/<< \/Filter \/FlateDecode \/Length (\d+) >>\nstream\n/);
   const start = s.indexOf(content[0]) + content[0].length;
   const ops = zlib.inflateSync(p.subarray(start, start + Number(content[1]))).toString('latin1');
-  assert.match(ops, /1\.000 1\.000 1\.000 rg\nBT \/FB 26 Tf [^\n]*\(Summary\) Tj/); assert.match(ops, /0\.969 0\.576 0\.118 rg\nBT \/FB 26 Tf [^\n]*\(Diagnostics Report\) Tj/, 'flat orange heading'); assert.doesNotMatch(ops, /7 Tr \/FB 26 Tf/, 'no metallic effect on the heading'); assert.doesNotMatch(ops, /SUMMARY DIAGNOSTICS REPORT/);
+  assert.match(ops, /1\.000 1\.000 1\.000 rg\nBT \/FB 26 Tf [^\n]*\(Summary\) Tj/); assert.match(ops, /1\.000 0\.373 0\.796 rg\nBT \/FB 26 Tf [^\n]*\(Diagnostics Report\) Tj/, 'flat pink heading'); assert.doesNotMatch(ops, /7 Tr \/FB 26 Tf/, 'no metallic effect on the heading'); assert.doesNotMatch(ops, /SUMMARY DIAGNOSTICS REPORT/);
   assert.doesNotMatch(ops, /\(MiPnP\+\) Tj ET q BT 7 Tr/, 'brand title is no longer repeated in the header');
-  assert.match(ops, /0\.090 0\.640 0\.290 rg/, 'green used for passed items');
+  assert.match(ops, /0\.616 0\.949 0\.796 rg/, 'pastel green used for passed items');
 });
 
 test('logo assets are built from the approved artwork, with transparent corners', () => {

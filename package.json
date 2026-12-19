@@ -1,7 +1,7 @@
 {
   "name": "mipnp-pro-1132-veto",
-  "productName": "MiPnP+ PRO - 1132 VETO",
-  "version": "2.7.2",
+  "productName": "1132 VETO",
+  "version": "2.8.0",
   "private": true,
   "description": "Autonomous Zoom meeting-readiness, diagnostics, audited recovery and report suite for macOS and Windows",
   "main": "main.js",
@@ -17,7 +17,12 @@
     "dist:win": "electron-builder --win nsis portable --x64 --arm64",
     "dist:linux": "electron-builder --linux AppImage --x64",
     "install:electron": "install-electron --no",
-    "start:local": "node browser-server.js"
+    "start:local": "node browser-server.js",
+    "prepare:font": "node scripts/prepare-jetbrains-font.js",
+    "predist:mac": "npm run prepare:font && npm run prepare:icons",
+    "predist:win": "npm run prepare:font && npm run prepare:icons",
+    "predist:linux": "npm run prepare:font && npm run prepare:icons",
+    "prepare:icons": "python scripts/prepare-brand-icons.py"
   },
   "devDependencies": {
     "electron": "45.8.0",
@@ -25,7 +30,7 @@
   },
   "build": {
     "appId": "app.mipnp.pro.1132veto",
-    "productName": "MiPnP+ PRO - 1132 VETO",
+    "productName": "1132 VETO",
     "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "release"
@@ -37,11 +42,14 @@
       "package.json",
       "core/**/*",
       "renderer/**/*",
+      "locales/*.js",
       "assets/app-icon.png",
       "assets/report-logo.png",
       "assets/fonts/**/*",
       "assets/brands/**/*",
-      "!**/*.map"
+      "!**/*.map",
+      "assets/theme-logo-dark.webp",
+      "assets/theme-logo-light.webp"
     ],
     "asar": true,
     "compression": "normal",
@@ -81,7 +89,7 @@
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
-      "shortcutName": "MiPnP+ PRO - 1132 VETO",
+      "shortcutName": "1132 VETO",
       "runAfterFinish": true,
       "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}-Setup.${ext}"
     },

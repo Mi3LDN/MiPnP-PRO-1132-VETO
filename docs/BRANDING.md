@@ -1,11 +1,42 @@
-# MiPnP+ PRO — 1132 VETO visual identity (v2.7)
+# MiPnP+ PRO — 1132 VETO · Industrial appearance
 
-- **Master logo:** the approved artwork `assets/brand-source/MiPnP-PRO-reference.png`. Every logo file (icons, ICO/ICNS, extension icons, PDF logo, wordmark, lockup, website logo and favicon) is cut from it by `scripts/brand/build_from_reference.py`, with transparent corners. To update the brand, replace that file with a higher-resolution export of the same layout and re-run the script.
-- **Wordmark (v2.7.2):** flat text, no metallic effects. `MiPnP+` in white and `PRO` in the logo gold, set in **Montserrat ExtraBold** (`assets/fonts/`, SIL OFL) with tight tracking. Used in the app header, the website and every policy page. The badge logo keeps its artwork finish (polished chrome and glossy gold), because it is cut from the approved artwork rather than redrawn.
-  - Gold: `#F2B630`; ANSI/CLI flat equivalents: silver `#D8DCE0`, gold `#D8B765`
-- **Product name:** always written in full as **MiPnP+ PRO**.
-- **1132 VETO plate:** black **Montserrat Black** lettering on a gold plate (`#F2B630`) with **chamfered corners** (a clipped octagon, 4–5 px cuts; `.veto-plate` / `.wm-plate` in the app and website styles), in the logo and every header.
-- **Tagline:** "AUTONOMOUS RECOVERY ENGINE" spans exactly the width of the wordmark above it.
-- **Buttons:** start buttons are flat `#E7B43A` with dark text and symbol; FREE DOWNLOAD buttons are green `#16A34A`; help is blue `#2563EB`; settings is grey `#6B7280`.
-- **Status colours (app, PDF, CLI):** green `#22C55E` = passed / 100; amber `#F59E0B` = 75–99 / warning / deferred; red `#EF4444` = below 75 / failed. Live preflight shows only a green tick or a red cross.
-- **Platform logos:** white Apple, Windows and Chromium logos supplied by the owner (`assets/brands/`, `website/assets/brands/`, SVG or PNG), used only next to the matching platform and under those companies' brand guidelines.
+The desktop app has one **replaced** source stylesheet, `renderer/styles.css`.
+It does **not** load any former theme skin or layering overrides.
+
+## Theme behaviour
+
+- **System (Auto)** — default. Follows macOS/Windows light/dark setting, including live changes.
+- **Light** — bead-blasted silver aluminium (`#E3E6EA`, panels `#EFF1F4`).
+- **Dark** — anodised gunmetal (`#16181D`, panels `#20232A`).
+- Both use precise edges, restrained metallic surface gradients, 3–4 px radii and safety yellow `#FACC15`.
+- State colours remain meaningful (green success, yellow warning, red error); status is never colour-only.
+- Choose **Settings → Appearance**. Selection persists in `state.json` as `theme`.
+
+## Typography
+
+**JetBrains Mono** is the only named UI font family in the desktop stylesheet.
+Regular and Bold are fetched from the official JetBrains release **v2.304** at build-time by
+`scripts/prepare-jetbrains-font.js`, with the distribution SHA-256 checked before
+extraction and the OFL licence copied to the package. No ad hoc font substitutes are
+declared in app styles. Native fallback for glyphs outside JetBrains Mono's coverage may
+be provided by the operating system, notably in some of the fourteen translations.
+
+The ANSI terminal logo and ANSI export remain separate and unchanged.
+
+## Scope
+
+This migration replaces the **desktop renderer's** theme and removes its previous spectrum
+palette, circuit-line and code-background references. The application still uses its own
+existing recovery, diagnostics, console, translated screens, extension and report services.
+
+The **website** and **generated PDF** are separate renderers and remain unchanged by this
+app UI pull request; matching them requires separate source-level replacements, not CSS
+overlays. Do not represent this PR as a redesign of those surfaces.
+
+## Review gates
+
+- Run the full Node suite and lint/syntax checks.
+- Run unsigned macOS and Windows build jobs, including verified font acquisition.
+- Inspect light, dark and system-following modes on real devices; test Arabic RTL and long
+  strings, native permission dialogs, all 17 preflight cells and the console.
+- Do not merge or publish an installer solely on the basis of these source assertions.

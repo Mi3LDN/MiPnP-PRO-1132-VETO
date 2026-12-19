@@ -1,0 +1,722 @@
+1	Apparaat wordt herkend…
+2	Herkend besturingssysteem en processor
+3	Help
+4	Instellingen
+5	Instellingen tonen of verbergen
+6	<strong>Browsermonitormodus: alleen-lezen.</strong> Native Zoom-reparaties en autorisatie door het besturingssysteem vereisen de geïnstalleerde desktop-app. Deze website kan niet elke reparatiestap veilig uitvoeren.
+7	Bedieningscentrum voor herstel
+8	SYSTEEM STAND-BY
+9	NIET GESTART
+10	MiPnP+ PRO sluit Zoom, voert een volledige voorcontrole uit, past de reparaties toe die je goedkeurt en schrijft een volledig rapport. Elke actie wordt vastgelegd.
+11	Volledig herstel starten
+12	Veilig stoppen
+13	Klaar. Druk op Volledig herstel starten om de automatiseringen voor deze run te kiezen.
+14	GEREEDHEID
+15	Wachten op voorcontrole
+16	Geen taak bezig
+17	Voortgang van het proces
+18	Systeemvoorcontrole
+19	Live voorcontrole
+20	GEDETECTEERDE OMSTANDIGHEDEN
+21	Geïntegreerde uitvoeringsconsole
+22	LIVE ACTIVITEIT
+23	Ingebouwde procesconsole
+24	Taken zoeken
+25	Taken filteren
+26	Alle statussen
+27	Geslaagd
+28	Waarschuwingen
+29	Uitgesteld
+30	Overgeslagen
+31	Mislukt
+32	Bezig
+33	Console kopiëren
+34	GESTART
+35	STATUS
+36	TAAK & RESULTAAT
+37	DUUR
+38	LOKALE AUDIT · ELKE TAAK VASTGELEGD
+39	Diagnostisch overzicht aan het eind van de run
+40	Definitief diagnostisch overzicht
+41	WACHT OP RUN
+42	Nog niet beoordeeld
+43	Het eindresultaat verschijnt hier, met elke gewijzigde instelling, elke verificatie, elke uitgestelde stap en elke back-upverwijzing.
+44	SYSTEEM
+45	ZOOM
+46	UITVOERING
+47	Pdf-overzichtsrapport openen
+48	Kopiëren voor Zoom Support
+49	JSON exporteren
+50	Tekstlogboek exporteren
+51	ANSI-logboek exporteren
+52	Geavanceerde bediening, herstel & apparaattests
+53	Standaardautomatiseringen
+54	Standaard zijn ze allemaal aangevinkt. Voor elke run zie je ze opnieuw en kun je er voor die run een paar uitvinken.
+55	Zoom sluiten voor het starten
+56	Zoom wordt eerst gevraagd te stoppen. Een lopende vergadering wordt beëindigd.
+57	Officiële Zoom-updates installeren
+58	Alleen installatieprogramma's die door Zoom zijn ondertekend worden geopend. Beleid voor beheerde systemen wordt gerespecteerd.
+59	Omkeerbare cachevernieuwing
+60	Tijdelijke cache wordt verplaatst naar een herstelsnapshot. Opnamen en aanmeldgegevens worden uitgesloten.
+61	Geavanceerde reset van de Zoom-status
+62	Zet de lokale Zoom-instellingen terug. Meldt je af bij Zoom; er blijft een volledige back-up bewaard.
+63	Zoom starten na afloop
+64	Normale start van Zoom; nooit een omzeiling of geforceerde herstart van de sessie.
+65	Herstelsnapshots
+66	Chromium-extensie
+67	Meegeleverd met MiPnP+ PRO voor Chrome, Edge en Brave. Wist alleen Zoom-cookies en de site-opslag van Zoom wanneer je erop drukt.
+68	Extensiemap openen
+69	Open in je browser <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>).
+70	Zet de <strong>Ontwikkelaarsmodus</strong> aan.
+71	Kies <strong>Uitgepakte extensie laden</strong> en selecteer de map die is geopend.
+72	Apparaattests
+73	Camera en microfoon gaan alleen aan als je erop drukt. Druk opnieuw om te stoppen.
+74	Camera
+75	Camera testen
+76	Microfoon
+77	Microfoon testen
+78	Luidspreker
+79	Testtoon van de luidspreker afspelen
+80	Heb je de testtoon gehoord?
+81	Ja
+82	Nee
+83	Mediaapparaten zijn gesloten. Resultaten worden opgeslagen en toegevoegd aan je volgende rapport.
+84	ONAFHANKELIJK HULPMIDDEL VOOR ZOOM-GEREEDHEID
+85	LOKAAL EERST
+86	GEEN OMZEILING VAN ACCOUNTBEPERKINGEN
+87	App-instellingen
+88	Instellingen sluiten
+89	Taal
+90	Geldt meteen voor de hele app.
+91	Rapporten in het Engels
+92	Het pdf-rapport en ‘Kopiëren voor Zoom Support’ in het Engels houden, zodat Zoom Support ze kan lezen.
+93	Diagnose uitvoeren bij openen
+94	Toont de startvraag wanneer de app opent.
+95	Statuscontroles op de achtergrond
+96	Alleen-lezen. Sluit Zoom nooit en wijzigt niets.
+97	Minder beweging
+98	Schakelt niet-essentiële lichtanimaties uit.
+99	De volledige app vereist een native installatie. Verhoogde verificatie door het besturingssysteem kan niet worden vervangen door een nabootsing in de app.
+100	Er is een nieuwe versie van MiPnP+ PRO beschikbaar.
+101	Update downloaden
+102	Later
+103	Kies je taal
+104	We hebben de taal van je computer gekozen. Je kunt die altijd wijzigen in Instellingen.
+105	Klaar om het herstel te starten
+106	MiPnP+ PRO voert deze stappen in volgorde uit. Vink uit wat je deze keer niet wilt.
+107	<strong>Er lijkt een Zoom-vergadering bezig te zijn.</strong> Zoom blijft open, tenzij je ‘Vergadering beëindigen en Zoom sluiten’ aanvinkt.
+108	Eerst Zoom sluiten
+109	Zoom wordt gevraagd normaal te stoppen. Als dit niet is aangevinkt, worden reparaties overgeslagen waarvoor Zoom gesloten moet zijn.
+110	Vergadering beëindigen en Zoom sluiten
+111	Alleen nodig als je in een gesprek zit. Laat dit uit om je vergadering door te laten gaan.
+112	Opent het ondertekende installatieprogramma van Zoom als er een nieuwere versie is.
+113	Verplaatst tijdelijke cache naar een snapshot die je kunt terugzetten.
+114	Zet de lokale Zoom-instellingen terug en meldt je af. Er blijft een volledige back-up bewaard.
+115	Opent Zoom aan het eind gewoon.
+116	Annuleren
+117	Herstel starten
+118	Zo werkt MiPnP+ PRO
+119	<strong>Volledig herstel starten.</strong> Een venster toont alle automatiseringen, allemaal aangevinkt. Vink uit wat je niet wilt en start.
+120	<strong>Zoom wordt eerst gesloten,</strong> zodat reparaties nooit bestanden aanraken die Zoom gebruikt. Lijkt er een vergadering bezig, dan blijft Zoom open tenzij je kiest om die te beëindigen.
+121	<strong>De netwerkkwaliteit</strong> wordt gemeten tot Zoom: latentie, jitter en downloadsnelheid.
+122	<strong>De live voorcontrole</strong> toont een groen vinkje voor elke geslaagde controle en een rood kruis voor alles wat aandacht nodig heeft. Beweeg over een controle voor details.
+123	<strong>De console</strong> heeft één regel per taak. Status en resultaat worden ter plekke bijgewerkt.
+124	<strong>De gereedheid</strong> is alleen groen bij 100, oranje van 75 tot 99 en rood onder 75. De voortgangsbalk gebruikt dezelfde kleuren.
+125	<strong>Rapporten</strong> (pdf, tekst, ANSI en JSON) worden na elke run op dit apparaat opgeslagen. <strong>Kopiëren voor Zoom Support</strong> kopieert een korte, geanonimiseerde samenvatting. Snapshots onder Geavanceerde bediening maken elke wijziging ongedaan.
+126	<strong>Apparaattests</strong> (camera, microfoon, luidspreker) worden opgeslagen en opgenomen in je volgende rapport.
+127	Fout 1132 is vaak een beperking op accountniveau die alleen Zoom kan opheffen. MiPnP+ PRO controleert en repareert je apparaat; een accountbeperking kan het niet verwijderen.
+128	Zoeken naar updates voor MiPnP+ PRO
+129	Zoom-artikel over fout 1132
+130	Zoom Support
+131	Sluiten
+132	Bewerking autoriseren
+133	Ik begrijp en autoriseer deze wijziging.
+134	Autoriseren
+135	Geavanceerde reset van Zoom-instellingen & -logboeken
+136	Op macOS omvat dit de Application Support-gegevens van Zoom, cache, voorkeuren, opgeslagen status en bijbehorende logboeken. Dit kan je afmelden en lokale instellingen terugzetten. De bestaande gegevens worden naar een lokale back-up met beperkte toegang verplaatst, niet veilig gewist. Accountbeperkingen bij Zoom veranderen niet. Vereist native bevestiging en Zoom moet volledig gesloten zijn.
+137	Zoom is actief; zet de app-status niet terug tijdens of vlak voor een vergadering.
+138	Geen geschikte bestanden voor geavanceerde status gevonden. Er is niets gewijzigd.
+139	Zoom is tijdens het onderhoud gestart; wijzigingen worden teruggedraaid.
+140	Het geselecteerde bestand is gewijzigd of een symbolische koppeling geworden; afgebroken.
+141	Terugdraaien moet worden gecontroleerd in {0}.
+142	Terugdraaien voltooid.
+143	Geavanceerde reset van de lokale Zoom-status
+144	Sluit Zoom voordat je instellingen terugzet.
+145	Deze snapshot bevat geen herstelbare onderdelen.
+146	Het herstelrecord is niet door de validatie gekomen.
+147	Onveilige symbolische koppeling op een herstellocatie.
+148	Er bestaan al nieuwe Zoom-voorkeuren. Terugzetten overschrijft geen nieuwere gegevens.
+149	Zoom is tijdens het herstel opnieuw geopend.
+150	Gedeeltelijk teruggedraaid; controleer {0}.
+151	Terugdraaien voltooid; snapshot bewaard.
+152	Beveiligde TLS-verbinding tot stand gebracht.
+153	Het certificaat kon niet worden geverifieerd.
+154	Time-out van de verbinding.
+155	Verbinding mislukt.
+156	{0} (build {1})
+157	Onbekende processor
+158	{0}, {1}, {2} kernen
+159	Onbekende CPU
+160	Zoom-installatie
+161	Zoom gevonden{0}.
+162	Geen ondersteunde Zoom-desktopinstallatie gevonden.
+163	MiPnP+ PRO controleert automatisch de huidige openbare Zoom-versie.
+164	Installeer de officiële Zoom Workplace-client.
+165	Zoom {0} is actueel ten opzichte van de openbare Zoom-versie {1}.
+166	Zoom {0} loopt achter op de openbare versie {1}.
+167	Er is geen Zoom-installatie gevonden om te controleren.
+168	De openbare Zoom-versie kon niet worden geverifieerd. Er is geen versie aangenomen.
+169	Zoom-versie & updates
+170	Het officiële Zoom-installatieprogramma kan automatisch worden voorbereid.
+171	Zoom-proces
+172	Zoom is nog actief; reparaties waarvoor Zoom gesloten moet zijn, zijn overgeslagen.
+173	Zoom is gesloten; reparaties kunnen veilig worden uitgevoerd.
+174	Sluit Zoom en voer opnieuw uit.
+175	Repareerbare app-cache
+176	{0} bekende cachelocaties gevonden. Geen aanmeldgegevens of opnamen geselecteerd.
+177	Geen geschikte Zoom-cachemappen gevonden.
+178	Optioneel: gebruik Cache back-uppen & vernieuwen als Zoom gesloten is.
+179	Beschikbaar geheugen
+180	{0} GB vrij van {1} GB geïnstalleerd.
+181	Sluit zware achtergrond-apps voor je vergadering.
+182	Vrije opslag
+183	{0} GB beschikbaar.
+184	Opslaggegevens waren niet beschikbaar.
+185	Maak minstens 2 GB vrij voordat je updatet of opneemt.
+186	Processorcapaciteit
+187	{0} logische processors beschikbaar.
+188	Overweeg voor videovergaderingen een apparaat met meer rekenkracht.
+189	Zoom-DNS-resolutie
+190	zoom.us opgelost via de DNS-resolver van het systeem.
+191	zoom.us kon niet worden opgelost.
+192	Controleer DNS, VPN, captive portals en netwerkinstellingen.
+193	HTTPS/TLS-verbinding
+194	Geverifieerde HTTPS/TLS-verbinding met zoom.us.
+195	Controleer firewall, proxy, systeemklok of VPN.
+196	Toegang tot Zoom Support
+197	Geverifieerde HTTPS/TLS-verbinding met Zoom Support.
+198	Mogelijk heb je een ander netwerk nodig om een rapport naar Zoom Support te sturen.
+199	Latentie naar Zoom
+200	Verbindingsstabiliteit (jitter)
+201	Downloadsnelheid vanaf Zoom
+202	Niet gemeten: beveiligde verbinding met zoom.us mislukt.
+203	Werk de desktop-app Zoom Workplace bij.
+204	Probeer opnieuw aan te melden om fout 1132 te reproduceren.
+205	Kies ‘Report to Zoom’ naast de fout en geef de gevraagde informatie.
+206	Bevestig het rapport dat Zoom per e-mail stuurt en volg daarna het antwoord van Zoom.
+207	Werk Zoom bij en herhaal de diagnose.
+208	Blijft het probleem bestaan, neem dan contact op met Zoom Support en stuur het diagnoserapport mee.
+209	De autonome engine draait al.
+210	Geannuleerd op een veilig controlepunt.
+211	Taak wordt gestart...
+212	Systeem & architectuur
+213	Zoom sluiten voor het herstel
+214	Achtergrondscan: Zoom wordt nooit zonder toezicht gesloten; alleen leescontroles.
+215	Alleen-lezen-run: Zoom blijft zoals het is.
+216	Je hebt gekozen Zoom open te laten; reparaties waarvoor Zoom gesloten moet zijn, worden overgeslagen.
+217	Zoom was niet actief.
+218	Er lijkt een Zoom-vergadering bezig, dus Zoom is open gelaten. Voer na de vergadering opnieuw uit.
+219	Er lijkt een Zoom-vergadering bezig; Zoom is open gelaten en reparaties waarvoor het gesloten moet zijn, zijn overgeslagen.
+220	Zoom gesloten voor herstel
+221	Zoom kon niet worden gesloten; reparaties waarvoor Zoom gesloten moet zijn, zijn overgeslagen.
+222	Voorcontrole van beheerdersrechten
+223	Actieve interface, wifi, ethernet & VPN
+224	Compatibiliteit van de netwerkinterface
+225	Detectie van de Zoom-installatie
+226	Zoom gevonden. Versie {0}.
+227	Zoom niet gevonden op bekende installatielocaties.
+228	Controle van het Zoom-installatiepad
+229	Geïnstalleerde Zoom-locatie gevalideerd ({0} kandidaten gevonden).
+230	Geen standaardlocatie voor Zoom gevonden. Aangepaste installaties vereisen mogelijk detectie op systeemniveau.
+231	Overzicht van Zoom-processen & updater
+232	Zoom-voorkeuren, -logboeken en opgeslagen status
+233	Volledige systeemdiagnose
+234	{0} controles voltooid · gereedheid {1}/100.
+235	Voorcontrole van netwerk & interface
+236	Netwerk geverifieerd via DNS/TLS-diagnose.
+237	Mediarechten & gereedheid
+238	Mediatoegang blijft in jouw handen; er is geen camera of microfoon ingeschakeld.
+239	Tests voor camera, microfoon & luidspreker
+240	Nog niet getest. Gebruik de knoppen voor camera, microfoon en luidspreker; resultaten worden aan het volgende rapport toegevoegd.
+241	Reparatieplan / veiligheidscontrole als proefrun
+242	Bevestigd: eerst leescontroles; back-ups vóór lokale wijzigingen; diepe reset alleen na goedkeuring; geen verstoring tijdens vergaderingen.
+243	Bescherming van de actieve sessie
+244	Zoom-proces gevonden. Al het verstorende onderhoud wordt uitgesteld; de gespreksstatus is niet betrouwbaar af te leiden.
+245	Geen Zoom-proces gevonden. Acties bij inactiviteit blijven afhankelijk van toestemming.
+246	Beoordeling van Zoom-updates
+247	Updateverificatie niet beschikbaar.
+248	Zoom {0} komt overeen met de geverifieerde openbare versie {1}.
+249	Zoom-update beschikbaar: {0} -> {1}; open de app om te installeren.
+250	Zoom {0} beschikbaar; achtergrondscans starten nooit installatieprogramma's.
+251	Geverifieerd officieel Zoom-installatieprogramma geopend
+252	Installatieprogramma v{0} gestart; de definitieve installatie vereist goedkeuring van het besturingssysteem.
+253	Zoom-installatieprogramma geopend; rond de autorisatie van het besturingssysteem af en voer de diagnose opnieuw uit om de nieuwe versie te verifiëren.
+254	Zoom {0}-installatieprogramma met geverifieerde handtekening geopend; definitieve installatie niet geverifieerd.
+255	Zoom {0}-installatieprogramma klaargezet. Wacht tot Zoom sluit en/of op autorisatie van het besturingssysteem.
+256	Zoom {0}-installatieprogramma klaargezet, maar niet geïnstalleerd. De status van Zoom wordt beschermd.
+257	Zoom-update beschikbaar: {0} -> {1}; officieel ondertekend installatieprogramma vereist.
+258	Zoom {0} beschikbaar; automatisch voorbereiden van updates is uitgeschakeld of niet beschikbaar.
+259	Status van de Zoom-update: {0}.
+260	Herstelmap & padveiligheid
+261	{0} geschikte tijdelijke cachemappen gevonden. Inloggegevens en opnamen uitgesloten.
+262	Beschikbaar als geavanceerde reparatiestap met back-up vooraf; geavanceerde reset is niet geautoriseerd.
+263	Achtergrondscan: voor de geavanceerde reset moet je aanwezig zijn om die te autoriseren; niets gewijzigd.
+264	Zoom is actief of de status is onzeker; geen lokale voorkeuren of logboeken gewijzigd.
+265	Geen toegestane lokale instellings- of logbestanden hoeven te worden teruggezet.
+266	Geen uitdrukkelijke autorisatie gegeven; niets gewijzigd.
+267	Geautoriseerde vernieuwing van de lokale Zoom-status
+268	{0} bestanden naar beschermd herstel verplaatst.
+269	{0} toegestane lokale statusonderdelen naar herstelsnapshot verplaatst.
+270	Autonoom omkeerbaar onderhoud
+271	Achtergrondscan: onderhoud draait alleen als je een herstel start.
+272	Niet geselecteerd voor deze run.
+273	Cacheonderhoud uitgesteld omdat Zoom mogelijk in een vergadering is.
+274	Zoom is actief; geen cachegegevens gewijzigd.
+275	Geen geschikte cache om te vernieuwen.
+276	Vernieuwing van de tijdelijke Zoom-cache
+277	{0} cachemappen veilig naar herstel verplaatst.
+278	{0} tijdelijke cachemappen veilig vernieuwd. Herstelsnapshot {1} beschikbaar.
+279	Gericht DNS-herstel
+280	DNS-resolutie van het systeem geslaagd; vernieuwen niet nodig.
+281	DNS-resolutie mislukt; onderhoud vereist handmatige goedkeuring.
+282	DNS-vernieuwing uitgesteld zolang Zoom actief is.
+283	Vernieuwing van de DNS-resolver
+284	{0} goedgekeurde systeemopdrachten voltooid.
+285	DNS-resolver vernieuwd; er volgt automatisch een volledige, onafhankelijke scan.
+286	Compatibiliteit van de Zoom-start
+287	Onafhankelijke diagnosescan na reparatie
+288	De controle na reparatie vond {0} mislukte controles. Bekijk het eindrapport.
+289	Gereedheid van {0} naar {1}/100. {2} controles geverifieerd na onderhoud.
+290	Controle na de acties
+291	Zoom {0}. Nog {1} geschikte cachemappen over.
+292	Geverifieerde overdracht naar de Zoom-start
+293	Automatisch starten van Zoom is uitgeschakeld; geen nieuw Zoom-venster geopend.
+294	Achtergrondscan: Zoom wordt nooit zonder toezicht gestart.
+295	Geen ondersteunde Zoom-installatie of -starter beschikbaar.
+296	Zoom draait al; geen tweede exemplaar gestart.
+297	Standaardstart van Zoom aangevraagd. Aanmelding/resultaat niet onafhankelijk geverifieerd.
+298	Controle van de dekking van de platformworkflow
+299	{0} gedocumenteerde fasen; platformspecifieke stappen die niet van toepassing zijn worden als overgeslagen vastgelegd, nooit als geslaagd.
+300	Classificatie van fout 1132 voor support
+301	Lokale gereedheid beoordeeld. Een echte accountbeperking 1132 kan deze app niet verifiëren of verwijderen.
+302	Resultaat {0}. Lokale pdf, TXT en JSON gemaakt.
+303	{0} · {1} vastgelegde stappen
+304	Aandacht nodig
+305	Ethernet / wifi
+306	Tunnel / VPN
+307	Netwerkadapter
+308	VPN-/tunnelinterface gevonden
+309	Omgevingsproxy ingesteld
+310	{0} actieve interfaces
+311	Camera en microfoon worden nooit automatisch geopend. Gebruik de knoppen voor apparaattests om ze te controleren.
+312	Controle van het beheerde macOS-voorkeurenbestand
+313	Windows-beleidsregister
+314	Windows-beleidsregister (niet gevonden)
+315	Niet ondersteund op dit besturingssysteem
+316	zoom.us was niet bereikbaar voor een latentietest.
+317	Controleer je verbinding, firewall, proxy of VPN.
+318	Niet gemeten: zoom.us onbereikbaar.
+319	{0} ms mediane verbindingstijd naar zoom.us ({1} metingen).
+320	Gebruik een bekabelde verbinding of ga dichter bij de wifirouter zitten; pauzeer grote downloads.
+321	{0} ms gemiddelde variatie tussen metingen.
+322	Instabiele verbinding: probeer ethernet, een ander netwerk of zet de VPN uit.
+323	{0} Mbps download vanaf de servers van Zoom.
+324	De downloadsnelheid kon niet worden gemeten.
+325	Onder de HD-richtlijn van Zoom (ongeveer 3 Mbps). Sluit andere streams of gebruik een snellere verbinding.
+326	Zoom-cache back-uppen & vernieuwen
+327	Verplaatst alleen herkende tijdelijke cachemappen naar een privé-herstellocatie. Opgeslagen inloggegevens, opnamen, contacten en Zoom-instellingen blijven onaangeroerd. Zoom moet gesloten zijn.
+328	DNS-cache van het systeem vernieuwen
+329	Vraagt het besturingssysteem om opgeslagen DNS-opzoekingen te vernieuwen. DNS-servers, VPN, firewall en proxy worden niet gewijzigd. Sommige macOS-versies vragen om beheerdersrechten.
+330	Sluit Zoom volledig voordat je de cache vernieuwt.
+331	Geen veilige, geschikte Zoom-caches gevonden.
+332	Zoom is tijdens het cacheonderhoud gestart; wijzigingen worden teruggedraaid.
+333	Back-up van de cache mislukt: {0}. Controleer {1} voordat je het opnieuw probeert.
+334	Geen geschikte cache meer om te verplaatsen.
+335	Vernieuwing van de Zoom-cache
+336	Sluit Zoom voordat je de cache terugzet.
+337	Het herstelrecord is niet door de padcontrole gekomen.
+338	Een of meer back-uponderdelen ontbreken; niets gewijzigd.
+339	Er bestaat al een nieuwe Zoom-cache in {0}; bestaande gegevens worden niet overschreven.
+340	DNS-vernieuwing is alleen beschikbaar op macOS en Windows.
+341	DNS-vernieuwing onvolledig. Controleer de beheerdersrechten of probeer het handmatig opnieuw; er zijn geen netwerkinstellingen gewijzigd.
+342	Diagnose voltooid. Geen openstaande punten in de gemeten controles.
+343	Diagnose voltooid met {0} punten om hieronder te bekijken.
+344	Niet gemeten
+345	Nog niet getest
+346	{0}/3 getest OK
+347	Overzicht van de run
+348	{0} ({1} geslaagd, {2} te bekijken)
+349	Systeemoverzicht
+350	Zoom-status
+351	Geïnstalleerd (v{0})
+352	Niet gevonden
+353	v{0} beschikbaar
+354	Niet geverifieerd
+355	Eerst gesloten
+356	Bezig – open gelaten
+357	Geen gevonden
+358	Zoom is niet actief
+359	Netwerk & media
+360	Beveiligde verbinding
+361	zoom.us geverifieerd
+362	{0} ms (jitter {1} ms)
+363	Bekijk de uitgestelde punten hierboven en voer het herstel opnieuw uit.
+364	Geen actie nodig. Neem gewoon deel aan je Zoom-vergadering.
+365	Voer de diagnose na elke wijziging opnieuw uit om de status Klaar te bevestigen.
+366	Bewaar dit rapport voor het geval Zoom Support erom vraagt.
+367	Diagnoserapport
+368	Lokaal rapport | Run {0} | Volledige taakgeschiedenis in de TXT- en JSON-bestanden
+369	GEREEDHEID VAN DE SESSIE
+370	Uitgevoerde acties
+371	TIJD (UTC)
+372	Er zijn geen acties vastgelegd.
+373	+ nog {0} taak/taken (inclusief overgeslagen stappen) in de TXT-/JSON-bestanden.
+374	Punten die aandacht nodig hebben
+375	Niets heeft aandacht nodig.
+376	Alle gemeten controles zijn geslaagd.
+377	+ nog {0} in de TXT-/JSON-bestanden.
+378	Aanbevolen volgende stappen
+379	Compatibiliteit van het besturingssysteem
+380	De macOS-versie kon niet automatisch worden ingedeeld.
+381	Controleer de huidige systeemvereisten van Zoom en MiPnP+ PRO.
+382	Deze macOS-versie is ouder dan het minimum voor de huidige Zoom Workplace.
+383	Werk macOS bij naar een ondersteunde versie voordat je een actuele Zoom-versie installeert.
+384	Deze versie van het besturingssysteem wordt mogelijk niet ondersteund door het huidige desktophulpmiddel.
+385	Controleer de compatibiliteitseisen van zowel Zoom als het platformhulpmiddel.
+386	De macOS-versie voldoet aan het ondersteunde app-minimum (macOS 13+).
+387	De huidige Zoom Workplace vereist Windows 10/11, geen oudere Windows-versie.
+388	Upgrade Windows naar een ondersteunde desktopeditie.
+389	De Windows-kernelversie is compatibel met Windows 10/11; editie en S-modus worden niet onafhankelijk gecontroleerd.
+390	Deze MiPnP+ PRO-herstelbuild is bedoeld voor Windows en macOS.
+391	Gebruik een officieel ondersteunde Zoom-client voor dit besturingssysteem.
+392	RAM-aanbeveling van Zoom
+393	Het RAM kon niet worden beoordeeld.
+394	{0} GB geïnstalleerd; onder het minimum van 4 GB voor Zoom Workplace.
+395	Gebruik een apparaat met minstens 4 GB RAM (16 GB aanbevolen).
+396	{0} GB geïnstalleerd. Zoom raadt 16 GB aan voor optimale prestaties.
+397	Sluit geheugenintensieve apps vóór HD-video of schermdelen.
+398	{0} GB geïnstalleerd; voldoet aan de aanbeveling van 16 GB van Zoom.
+399	Processoraanbeveling
+400	CPU-topologie niet beschikbaar.
+401	Minder dan twee logische processors gevonden.
+402	HD-video en schermdelen kunnen op dit apparaat beperkt zijn.
+403	{0} logische processors gevonden; Zoom raadt hardware van quad-coreniveau aan.
+404	Vermijd tijdens vergaderingen andere zware CPU-taken.
+405	{0} logische processors gevonden. Het werkelijke aantal fysieke kernen en GHz is niet vastgesteld.
+406	Ruimte voor lokale opnamen
+407	Vrije opslag voor opnamen kon niet worden gecontroleerd.
+408	Slechts {0} GB vrij; lokale opnamen en Zoom-updates lopen risico.
+409	Maak opslag vrij voordat je opneemt of updates installeert.
+410	{0} GB vrij. Lange lokale opnamen hebben mogelijk meer ruimte nodig.
+411	Houd ruimte vrij voor opnamen; de behoefte hangt af van kwaliteit en duur.
+412	{0} GB vrij; duur en kwaliteit van de opname bepalen de werkelijke behoefte.
+413	Accu en voeding
+414	Geen accu gemeld: desktop op netstroom.
+415	Netstroom (AC); geen accu aanwezig.
+416	De accustatus van macOS kon niet worden gelezen.
+417	Accu op {0}% en zonder netstroom.
+418	Sluit de voeding aan voor een lange Zoom-sessie.
+419	Netstroom
+420	accu
+421	Accu {0}% · {1}.
+422	Accustatus niet beschikbaar.
+423	Accu op {0}% en aan het ontladen.
+424	Sluit de voeding aan voor lange vergaderingen.
+425	Accu op {0}%; accustatus: {1}.
+426	Accugegevens niet beschikbaar op dit platform.
+427	Tijdelijke opslag
+428	Tijdelijke opslag is beschrijfbaar (geverifieerd met een klein privé-testbestand).
+429	Schrijftest voor tijdelijke opslag mislukt.
+430	Controleer beschikbare ruimte, schijfrechten, antivirus en toegang tot de tijdelijke map.
+431	Accustatus niet beschikbaar; geen apparaatinstellingen gewijzigd.
+432	{0} mogelijke Zoom- of hulpprocessen gevonden; er is geen proces beëindigd.
+433	Geen overeenkomende Zoom-hulpprocessen.
+434	Het overzicht van Zoom-hulpprocessen kon niet worden geverifieerd; er is niet geprobeerd processen te beëindigen.
+435	VPN/tunnel gevonden
+436	geen VPN-/tunnelinterface gevonden
+437	omgevingsproxy ingesteld
+438	geen omgevingsproxy gevonden
+439	{0} actieve interfaces; {1}; {2}. Identiteit ongewijzigd.
+440	Status van de Windows-service Secundaire aanmelding (seclogon): {0}. Goedkeuring van een beheerder kan nog nodig zijn; geen hulpaccount aangemaakt.
+441	Status van de Windows-service Secundaire aanmelding niet beschikbaar. Geen hulpaccount aangemaakt.
+442	Proces met verhoogde rechten gevonden; onderhoud vereist nog steeds toestemming per actie.
+443	Standaardgebruikersrechten. Bij systeemwijzigingen kunnen beheerdersvragen van het besturingssysteem verschijnen.
+444	Wijzigingen van het MAC-adres worden in huidige macOS-versies niet ondersteund en zijn uitgesloten van automatisch onderhoud.
+445	Wijzigingen van de netwerkidentiteit worden niet automatisch uitgevoerd.
+446	Wijzigingen van de netwerkidentiteit worden niet automatisch uitgevoerd en niet gebruikt om accountbeperkingen te omzeilen.
+447	{0} van {1} toegestane locaties voor Zoom-voorkeuren, opgeslagen status en diagnoselogboeken gevonden. De volledige macOS-map Application Support kan opgeslagen aanmeldgegevens bevatten; maak een back-up voordat je terugzet.
+448	Een niet-standaard Zoom-start is niet gevalideerd tegen huidige Zoom-builds. Een geverifieerde standaardstart is beschikbaar; er wordt niet geprobeerd de sandbox-identiteit te omzeilen.
+449	Fasen van de platformworkflow geïnventariseerd. Niet-ondersteunde of niet-geverifieerde bewerkingen worden niet als voltooid weergegeven.
+450	Zoom is gevraagd te stoppen en normaal gesloten.
+451	Zoom stopte niet op tijd en is gesloten.
+452	Zoom kon niet worden gesloten. Sluit Zoom handmatig en voer opnieuw uit.
+453	Automatische controle op Zoom-updates wordt ondersteund op macOS en Windows.
+454	Zoom heeft de updateaanvraag naar een niet-vertrouwde bestemming doorgestuurd.
+455	Er kon geen geldige Zoom-versie worden gelezen.
+456	Time-out bij de controle op Zoom-updates.
+457	De officiële updatedienst van Zoom gaf HTTP {0} zonder installatielink met versienummer.
+458	De updatedienst van Zoom gaf te veel doorverwijzingen.
+459	Zoom is geïnstalleerd, maar de versie kon niet worden gelezen.
+460	Het downloaden van het Zoom-installatieprogramma overschreed de doorverwijslimiet.
+461	Het downloaden van het Zoom-installatieprogramma gaf HTTP {0}.
+462	Het Zoom-installatieprogramma overschreed de toegestane downloadgrootte.
+463	Zoom gaf een leeg installatiebestand terug.
+464	Time-out bij het downloaden van het Zoom-installatieprogramma.
+465	Het gedownloade pakket is niet ondertekend met de ontwikkelaars-ID van Zoom ({0}).
+466	Gatekeeper heeft het gedownloade Zoom-pakket geweigerd (niet genotariseerd of ingetrokken).
+467	Zoom ({0})
+468	Het gedownloade programma is niet door Zoom ondertekend met Authenticode.
+469	Verificatie van de handtekening van het installatieprogramma wordt op dit platform niet ondersteund.
+470	Er staat geen geverifieerde Zoom-update klaar om te downloaden.
+471	Automatische Zoom-updates worden ondersteund op macOS en Windows.
+472	Het gedownloade Zoom-installatieprogramma is onverwacht klein.
+473	Zoom sluiten
+474	Vergadering beëindigen
+475	Zoom-updates
+476	Cachevernieuwing
+477	Geavanceerde statusreset
+478	Taak is niet voltooid
+479	Instelling kon niet worden opgeslagen
+480	Herstel bezig...
+481	ENGINE ACTIEF
+482	WORKFLOW KLAAR
+483	Volledig herstel wordt uitgevoerd.
+484	Elke stap wordt bewaakt.
+485	Elke taak verschijnt één keer in de console en wordt ter plekke bijgewerkt. Veiligheid van vergaderingen gaat voor.
+486	Volledig Zoom-herstel.
+487	Eén gecontroleerd proces.
+488	Geen taken die aan dit filter voldoen.
+489	Elke taak krijgt hier één regel. Status en resultaat worden tijdens de uitvoering ter plekke bijgewerkt.
+490	{0} TAKEN
+491	Taken: {0} · waarschuwingen: {1} · wijzigingen: {2}
+492	{0} – bezig…
+493	Bezig met:
+494	Automatiseringen klaar:
+495	Native bewerking
+496	Actie vastgelegd in de lokale instellingengeschiedenis
+497	Zoom-versie
+498	Netwerk-DNS
+499	Beveiligde verbinding met Zoom
+500	Zoom gesloten
+501	Opslagruimte
+502	Herstelbare cache
+503	Compatibiliteit van het besturingssysteem
+504	Accu / voeding
+505	Ruimte voor opnamen
+506	RAM-doel
+507	Processoradvies
+508	Verbindingsstabiliteit
+509	Downloadsnelheid
+510	MiPnP+ PRO {0} is beschikbaar (je hebt {1}).
+511	Onbekend besturingssysteem
+512	Volledige herstelreeks wordt gestart…
+513	De engine legt elke bewerking vast en maakt aan het eind automatisch een rapport.
+514	Volledige herstelreeks wordt gestart
+515	Workflow voltooid
+516	Volledige beoordeling.
+517	Het bewijs in jouw handen.
+518	Verwerkte taken: {0} · vastgelegde wijzigingen: {1}. Elke voltooide run bewaart een diagnosepakket als pdf, tekst en JSON.
+519	Actueel
+520	Update {0} beschikbaar
+521	Updatestatus niet geverifieerd
+522	{0} geslaagd
+523	{0} overgeslagen
+524	{0} uitgesteld
+525	{0} waarschuwingen
+526	{0} mislukt
+527	Geen openstaande punten in de gemeten controles. Gereedheid garandeert geen probleemloze vergadering.
+528	Bekijk de punten hieronder. Alleen geverifieerde wijzigingen tellen als voltooid.
+529	Gereedheid vóór reparaties {0}/100 → na reparaties {1}/100.
+530	Klaar: {0} · gereedheid {1}/100 · wijzigingen: {2}. Rapporten opgeslagen.
+531	Herstelrun mislukt
+532	Instellingen niet beschikbaar
+533	Diagnostisch overzicht van MiPnP+ PRO (voor Zoom Support)
+534	Resultaat: {0} · gereedheid {1}/100
+535	niet gevonden
+536	niet gecontroleerd
+537	Netwerk naar Zoom: latentie {0} ms · jitter {1} ms · download {2} Mbps
+538	niet getest
+539	Punten die aandacht nodig hebben:
+540	Geen mislukte controles.
+541	Opmerking over fout 1132: dit rapport gaat alleen over het apparaat; accountbeperkingen kunnen alleen door Zoom worden bekeken.
+542	Vink het autorisatievakje aan voordat je doorgaat.
+543	Voor systeemrechten is de native app nodig.
+544	Rapporttaal bijgewerkt. Geldt vanaf het volgende rapport.
+545	Standaard bijgewerkt. Je kunt het nog wijzigen in de startvraag.
+546	Herstelsnapshots konden niet worden geladen
+547	Geen snapshots. Goedgekeurde reparaties maken back-ups voordat gegevens worden gewijzigd.
+548	Terugzetten vereist de native desktop-app.
+549	Herstelsnapshot terugzetten
+550	Zoom moet gesloten zijn. Nieuwere bestanden worden nooit overschreven.
+551	Terugzetten van snapshot mislukt
+552	Snapshot teruggezet; voer de volledige workflow opnieuw uit voor een onafhankelijke controle.
+553	Resultaat van de apparaattest kon niet worden opgeslagen
+554	Piekniveau {0}%.
+555	Geen geluid van de microfoon gedetecteerd.
+556	Mediaapparaten zijn gesloten.
+557	Cameravoorbeeld lokaal actief. Druk nogmaals op de camera om te stoppen.
+558	{0}x{1}-video ontvangen.
+559	Video ontvangen.
+560	Microfoonniveautest lokaal actief. Druk nogmaals op de microfoon om te stoppen.
+561	Console naar het klembord gekopieerd.
+562	Toegang tot het klembord geweigerd. Gebruik de rapportexport.
+563	Stoppen kon niet worden aangevraagd
+564	Zoeken naar updates mislukt
+565	MiPnP+ PRO {0} is actueel.
+566	Zoeken naar updates is voor deze build nog niet ingesteld.
+567	Er kon nu niet naar updates worden gezocht.
+568	Link kon niet worden geopend
+569	Samenvatting gekopieerd. Plak die in je aanvraag bij Zoom Support.
+570	Toegang tot het klembord geweigerd. Gebruik in plaats daarvan Tekstlogboek exporteren.
+571	Testtoon gehoord.
+572	Luidsprekertest opgeslagen.
+573	Testtoon niet gehoord.
+574	Luidsprekerprobleem opgeslagen. Controleer het uitvoerapparaat en het volume.
+575	Updatepagina kon niet worden geopend
+576	De meegeleverde extensie wordt vanuit de desktop-app geopend.
+577	Extensiemap kon niet worden geopend
+578	Statisch voorbeeld
+579	Start de desktop-app om de echte diagnose te activeren.
+580	Geen toegang tot de diagnosedienst
+581	Ik autoriseer deze reparatie
+582	Bevestig de gevraagde bewerking: {0}.
+583	Ik begrijp dat deze actie Zoom-voorkeuren kan wijzigen of herstel kan vereisen.
+584	De Zoom-updater is al bezig.
+585	Zoom lijkt door je organisatie te worden beheerd. Het updatebeleid daarvan moet worden gerespecteerd.
+586	Zoom is niet geïnstalleerd. Gebruik eerst de officiële downloadlink.
+587	Geen geverifieerde update beschikbaar.
+588	Officieel Zoom {0}-installatieprogramma met geverifieerde handtekening klaargezet
+589	Zoom-update veilig uitgesteld
+590	Het ondertekende installatieprogramma staat klaar. Zoom moet volledig gesloten zijn voordat een installatieprogramma kan openen.
+591	Installatieprogramma geopend
+592	Rond indien gevraagd de macOS-/Windows-autorisatie af en voer de diagnose opnieuw uit.
+593	Zoom-update vraagt aandacht
+594	Kies eerst de automatiseringen voor deze run.
+595	Herstel gestart met de gekozen automatiseringen
+596	De extensiemap ontbreekt in deze installatie.
+597	Map van de meegeleverde Chromium-extensie geopend
+598	Geen update om te openen.
+599	Rapportbestand niet beschikbaar.
+600	{0}-rapport exporteren
+601	{0}-rapport
+602	{0}-diagnoserapport opgeslagen
+603	Rechten van de autonome workflow bijgewerkt
+604	Zoom zit mogelijk in een actieve vergadering. Sluit Zoom volledig voordat je reparaties gebruikt.
+605	Reparatie {0} voltooid
+606	Reparatie voltooid
+607	De actie is voltooid. Waar van toepassing zijn herstelgegevens bewaard.
+608	Herstelsnapshot niet gevonden.
+609	Vorige snapshot terugzetten
+610	Zoom moet gesloten zijn. Bestaande bestanden worden nooit overschreven.
+611	{0} Zoom-onderdeel/onderdelen teruggezet
+612	Zoom niet gevonden.
+613	Zoom Workplace geopend
+614	Zoom draait al.
+615	Start van ondertekende/geïnstalleerde Zoom aangevraagd; aanmeldresultaat niet onafhankelijk geverifieerd.
+616	Zoom-installatieprogramma kon niet worden geopend
+617	Klaargezet Zoom {0}-installatieprogramma geopend nadat Zoom was gesloten
+618	Zoom-update klaar
+619	Rond het officiële installatieproces af.
+620	MiPnP+ PRO-update beschikbaar
+621	Versie {0} staat klaar om te downloaden.
+622	Achtergrondscan kon niet worden voltooid
+623	In wachtrij
+624	Waarschuwing
+625	Info
+626	Gevonden
+627	Doorgaan in het {0}
+628	Bezig
+629	Bezig…
+630	BEZIG
+631	RUN {0}
+632	Onbekend
+633	Gevonden · v{0}
+634	Klaar
+635	Onvolledig
+636	Niet geverifieerd
+637	Geannuleerd
+638	Bezig…
+639	AANDACHT
+640	WIJZIGING
+641	UITGESTELD
+642	geslaagd
+643	mislukt
+644	waarschuwing
+645	uitgesteld
+646	overgeslagen
+647	bezig
+648	inactief
+649	Terugzetten
+650	OK
+651	probleem
+652	camera
+653	microfoon
+654	luidspreker
+655	{0}: {1} ({2})
+656	Probleem: {0}
+657	Resultaat
+658	Gereedheid
+659	Gestart
+660	Duur
+661	Controles
+662	Systeem
+663	Processor
+664	Geheugen
+665	Opslag
+666	Voeding
+667	Client
+668	Updates
+669	Vergadering
+670	Cache
+671	DNS
+672	Latentie
+673	Download
+674	Apparaten
+675	Samenvatting
+676	SCORE
+677	TAAK
+678	RESULTAAT
+679	Wordt opgelost
+680	Actueel
+681	Geïnstalleerd
+682	Run onvolledig: {0}
+683	Run onderbroken: {0}
+684	Taak mislukt: {0}
+685	Rapport-ID: {0} | Gemaakt: {1} | Apparaat: {2}
+686	Camerarechten of -test mislukt: {0}
+687	Microfoonrechten of -test mislukt: {0}
+688	Audiotest niet beschikbaar: {0}
+689	Camera niet beschikbaar: {0}
+690	Microfoon niet beschikbaar: {0}
+691	Run: {0} · {1}
+692	Systeem: {0} · {1}
+693	Zoom: {0} · update {1}
+694	geïnstalleerd v{0}
+695	Apparaten: {0}
+696	onbekend
+697	actueel
+698	update beschikbaar
+699	niet geïnstalleerd
+700	Zoom gevonden · versie {0}.
+701	Beveiligde verbinding mislukt: {0}
+702	Verbinding met support mislukt: {0}
+703	Spaans
+704	Frans
+705	Duits
+706	Italiaans
+707	Portugees
+708	Nederlands
+709	Pools
+710	Turks
+711	Arabisch
+712	Hindi
+713	Chinees
+714	Japans
+715	Koreaans
+716	Engels
+717	Status: {0}
+718	OK: {0}
+719	WAARSCHUWING: {0}
+720	MISLUKT: {0}
+721	INFO: {0}
+722	{0} Aanbeveling: {1}

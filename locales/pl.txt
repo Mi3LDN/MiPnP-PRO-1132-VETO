@@ -1,0 +1,722 @@
+1	Wykrywanie urządzenia…
+2	Wykryty system operacyjny i procesor
+3	Pomoc
+4	Ustawienia
+5	Pokaż lub ukryj ustawienia
+6	<strong>Tryb monitora przeglądarki — tylko odczyt.</strong> Natywne naprawy Zooma i autoryzacja systemu operacyjnego wymagają zainstalowanej aplikacji komputerowej. Ta strona nie może bezpiecznie wykonać każdego kroku naprawy.
+7	Centrum sterowania odzyskiwaniem
+8	SYSTEM W GOTOWOŚCI
+9	NIE URUCHOMIONO
+10	MiPnP+ PRO zamyka Zooma, wykonuje pełną kontrolę wstępną, stosuje zatwierdzone przez Ciebie naprawy i tworzy pełny raport. Każda czynność jest rejestrowana.
+11	Uruchom pełne odzyskiwanie
+12	Zatrzymaj bezpiecznie
+13	Gotowe. Naciśnij Uruchom pełne odzyskiwanie, aby wybrać automatyzacje dla tego przebiegu.
+14	GOTOWOŚĆ
+15	Oczekiwanie na kontrolę wstępną
+16	Brak zadania w toku
+17	Postęp procesu
+18	Kontrola wstępna systemu
+19	Kontrola wstępna na żywo
+20	WYKRYTE WARUNKI
+21	Zintegrowana konsola wykonywania
+22	AKTYWNOŚĆ NA ŻYWO
+23	Wbudowana konsola procesów
+24	Szukaj zadań
+25	Filtruj zadania
+26	Wszystkie stany
+27	Zaliczone
+28	Ostrzeżenia
+29	Odłożone
+30	Pominięte
+31	Nieudane
+32	W toku
+33	Kopiuj konsolę
+34	START
+35	STAN
+36	ZADANIE I WYNIK
+37	CZAS
+38	LOKALNY AUDYT · KAŻDE ZADANIE ZAPISANE
+39	Podsumowanie diagnostyki na koniec przebiegu
+40	Końcowe podsumowanie diagnostyki
+41	OCZEKIWANIE NA PRZEBIEG
+42	Jeszcze nie oceniono
+43	Tutaj pojawi się wynik końcowy z każdym zmienionym ustawieniem, każdą weryfikacją, każdym odłożonym krokiem i każdym odniesieniem do kopii zapasowej.
+44	SYSTEM
+45	ZOOM
+46	WYKONANIE
+47	Otwórz raport podsumowujący PDF
+48	Kopiuj dla pomocy technicznej Zooma
+49	Eksportuj JSON
+50	Eksportuj dziennik tekstowy
+51	Eksportuj dziennik ANSI
+52	Zaawansowane sterowanie, odzyskiwanie i testy urządzeń
+53	Domyślne automatyzacje
+54	Domyślnie wszystkie są zaznaczone. Przed każdym przebiegiem zobaczysz je ponownie i możesz odznaczyć dowolne na ten przebieg.
+55	Zamknij Zooma przed rozpoczęciem
+56	Zoom zostaje najpierw poproszony o zamknięcie. Trwające spotkanie zostanie zakończone.
+57	Instaluj oficjalne aktualizacje Zooma
+58	Otwierane są tylko instalatory podpisane przez Zooma. Zasady systemów zarządzanych są przestrzegane.
+59	Odwracalne odświeżenie pamięci podręcznej
+60	Tymczasowa pamięć podręczna trafia do migawki odzyskiwania. Nagrania i dane logowania są pomijane.
+61	Zaawansowany reset stanu Zooma
+62	Resetuje lokalne ustawienia Zooma. Wylogowuje Cię z Zooma; zachowywana jest pełna kopia zapasowa.
+63	Uruchom Zooma po zakończeniu
+64	Zwykłe uruchomienie Zooma; nigdy obejście ani wymuszony restart sesji.
+65	Migawki odzyskiwania
+66	Rozszerzenie dla Chromium
+67	Dołączone do MiPnP+ PRO dla Chrome, Edge i Brave. Po naciśnięciu usuwa tylko pliki cookie i dane witryn Zooma.
+68	Otwórz folder rozszerzenia
+69	W przeglądarce otwórz <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>).
+70	Włącz <strong>Tryb dewelopera</strong>.
+71	Wybierz <strong>Załaduj rozpakowane</strong> i wskaż otwarty folder.
+72	Testy urządzeń
+73	Kamera i mikrofon włączają się tylko po naciśnięciu. Naciśnij ponownie, aby zatrzymać.
+74	Kamera
+75	Testuj kamerę
+76	Mikrofon
+77	Testuj mikrofon
+78	Głośnik
+79	Odtwórz dźwięk testowy głośnika
+80	Czy słychać było dźwięk testowy?
+81	Tak
+82	Nie
+83	Urządzenia multimedialne są zamknięte. Wyniki są zapisywane i dodawane do następnego raportu.
+84	NIEZALEŻNE NARZĘDZIE GOTOWOŚCI DO ZOOMA
+85	NAJPIERW LOKALNIE
+86	BEZ OBCHODZENIA OGRANICZEŃ KONTA
+87	Ustawienia aplikacji
+88	Zamknij ustawienia
+89	Język
+90	Działa od razu w całej aplikacji.
+91	Raporty po angielsku
+92	Zostaw raport PDF i „Kopiuj dla pomocy technicznej Zooma” po angielsku, aby pomoc techniczna Zooma mogła je przeczytać.
+93	Uruchamiaj diagnostykę przy otwarciu
+94	Pokazuje okno startowe po otwarciu aplikacji.
+95	Kontrole stanu w tle
+96	Tylko odczyt. Nigdy nie zamyka Zooma ani niczego nie zmienia.
+97	Ograniczony ruch
+98	Wyłącza zbędne animacje świetlne.
+99	Pełna aplikacja wymaga natywnej instalacji. Podwyższonego uwierzytelnienia systemu operacyjnego nie można zastąpić imitacją w aplikacji.
+100	Dostępna jest nowa wersja MiPnP+ PRO.
+101	Pobierz aktualizację
+102	Później
+103	Wybierz język
+104	Wybraliśmy język Twojego komputera. Możesz go zmienić w dowolnej chwili w Ustawieniach.
+105	Gotowe do rozpoczęcia odzyskiwania
+106	MiPnP+ PRO wykona te kroki po kolei. Odznacz to, czego tym razem nie chcesz.
+107	<strong>Wygląda na to, że trwa spotkanie Zoom.</strong> Zoom pozostanie otwarty, chyba że zaznaczysz „Zakończ spotkanie i zamknij Zooma”.
+108	Najpierw zamknij Zooma
+109	Zoom zostaje poproszony o normalne zamknięcie. Jeśli odznaczysz, naprawy wymagające zamkniętego Zooma zostaną pominięte.
+110	Zakończ spotkanie i zamknij Zooma
+111	Potrzebne tylko podczas rozmowy. Zostaw odznaczone, aby spotkanie trwało dalej.
+112	Otwiera podpisany instalator Zooma, jeśli jest nowsza wersja.
+113	Przenosi tymczasową pamięć podręczną do migawki, którą można przywrócić.
+114	Resetuje lokalne ustawienia Zooma i wylogowuje Cię. Zachowywana jest pełna kopia zapasowa.
+115	Na koniec normalnie otwiera Zooma.
+116	Anuluj
+117	Rozpocznij odzyskiwanie
+118	Jak działa MiPnP+ PRO
+119	<strong>Uruchom pełne odzyskiwanie.</strong> Okno pokazuje wszystkie automatyzacje, wszystkie zaznaczone. Odznacz to, czego nie chcesz, i zacznij.
+120	<strong>Najpierw zamykany jest Zoom,</strong> dzięki czemu naprawy nigdy nie dotykają plików używanych przez Zooma. Jeśli wydaje się, że trwa spotkanie, Zoom pozostaje otwarty, chyba że zdecydujesz się je zakończyć.
+121	<strong>Jakość sieci</strong> jest mierzona do Zooma: opóźnienie, jitter i szybkość pobierania.
+122	<strong>Kontrola wstępna na żywo</strong> pokazuje zielony znacznik przy każdej zaliczonej kontroli i czerwony krzyżyk przy wszystkim, co wymaga uwagi. Najedź na kontrolę, aby zobaczyć szczegóły.
+123	<strong>Konsola</strong> ma jeden wiersz na zadanie. Stan i wynik aktualizują się w miejscu.
+124	<strong>Gotowość</strong> jest zielona tylko przy 100, bursztynowa od 75 do 99 i czerwona poniżej 75. Pasek postępu używa tych samych kolorów.
+125	<strong>Raporty</strong> (PDF, tekst, ANSI i JSON) są zapisywane na tym urządzeniu po każdym przebiegu. <strong>Kopiuj dla pomocy technicznej Zooma</strong> kopiuje krótkie, zanonimizowane podsumowanie. Migawki w Zaawansowanym sterowaniu cofają każdą zmianę.
+126	<strong>Testy urządzeń</strong> (kamera, mikrofon, głośnik) są zapisywane i dołączane do następnego raportu.
+127	Błąd 1132 to często ograniczenie na poziomie konta, które może zdjąć tylko Zoom. MiPnP+ PRO sprawdza i naprawia urządzenie; nie może usunąć ograniczenia konta.
+128	Sprawdź aktualizacje MiPnP+ PRO
+129	Artykuł Zooma o błędzie 1132
+130	Pomoc techniczna Zooma
+131	Zamknij
+132	Autoryzuj operację
+133	Rozumiem i autoryzuję tę zmianę.
+134	Autoryzuj
+135	Zaawansowany reset ustawień i dzienników Zooma
+136	W systemie macOS obejmuje to dane Application Support Zooma, pamięć podręczną, preferencje, zapisany stan i odpowiadające im dzienniki. Może to Cię wylogować i zresetować ustawienia lokalne. Istniejące dane są przenoszone do lokalnej kopii zapasowej z ograniczonym dostępem, a nie bezpiecznie usuwane. Nie zmienia ograniczeń konta Zoom. Wymaga natywnego potwierdzenia, a Zoom musi być całkowicie zamknięty.
+137	Zoom działa; nie resetuj stanu aplikacji w trakcie spotkania ani tuż przed nim.
+138	Nie znaleziono kwalifikujących się plików stanu zaawansowanego. Nic nie zmieniono.
+139	Zoom uruchomił się podczas konserwacji; cofanie zmian.
+140	Wybrany plik zmienił się lub stał się dowiązaniem symbolicznym; przerwano.
+141	Wycofanie wymaga sprawdzenia w {0}.
+142	Wycofanie zakończone.
+143	Zaawansowany reset lokalnego stanu Zooma
+144	Zamknij Zooma przed przywróceniem ustawień.
+145	Ta migawka nie zawiera elementów do przywrócenia.
+146	Rekord odzyskiwania nie przeszedł weryfikacji.
+147	Niebezpieczne dowiązanie symboliczne w lokalizacji odzyskiwania.
+148	Nowe preferencje Zooma już istnieją. Przywracanie nie nadpisze nowszych danych.
+149	Zoom został ponownie otwarty podczas odzyskiwania.
+150	Częściowe wycofanie; sprawdź {0}.
+151	Wycofanie zakończone; migawka zachowana.
+152	Nawiązano bezpieczne połączenie TLS.
+153	Nie udało się zweryfikować certyfikatu.
+154	Przekroczono limit czasu połączenia.
+155	Połączenie nie powiodło się.
+156	{0} (kompilacja {1})
+157	Nieznany procesor
+158	{0}, {1}, rdzenie: {2}
+159	Nieznany procesor
+160	Instalacja Zooma
+161	Wykryto Zooma{0}.
+162	Nie znaleziono obsługiwanej instalacji Zooma na komputer.
+163	MiPnP+ PRO automatycznie sprawdza bieżącą publiczną wersję Zooma.
+164	Zainstaluj oficjalnego klienta Zoom Workplace.
+165	Zoom {0} jest aktualny względem publicznej wersji Zooma {1}.
+166	Zoom {0} jest starszy niż publiczna wersja {1}.
+167	Nie znaleziono instalacji Zooma do sprawdzenia.
+168	Nie udało się zweryfikować publicznej wersji Zooma. Nie przyjęto żadnej wersji.
+169	Wersja i aktualizacje Zooma
+170	Oficjalny instalator Zooma można przygotować automatycznie.
+171	Proces Zooma
+172	Zoom nadal działa; naprawy wymagające zamkniętego Zooma zostały pominięte.
+173	Zoom jest zamknięty; naprawy mogą przebiegać bezpiecznie.
+174	Zamknij Zooma i uruchom ponownie.
+175	Pamięć podręczna aplikacji do naprawy
+176	Znaleziono znane lokalizacje pamięci podręcznej: {0}. Nie wybrano danych logowania ani nagrań.
+177	Nie wykryto kwalifikujących się folderów pamięci podręcznej Zooma.
+178	Opcjonalnie: użyj Kopii i odświeżenia pamięci podręcznej, gdy Zoom jest zamknięty.
+179	Dostępna pamięć
+180	{0} GB wolne z {1} GB zainstalowanych.
+181	Zamknij ciężkie aplikacje w tle przed spotkaniem.
+182	Wolne miejsce
+183	Dostępne: {0} GB.
+184	Informacje o miejscu na dysku były niedostępne.
+185	Zwolnij co najmniej 2 GB przed aktualizacją lub nagrywaniem.
+186	Wydajność procesora
+187	Dostępne procesory logiczne: {0}.
+188	Rozważ urządzenie o większej mocy obliczeniowej do spotkań wideo.
+189	Rozpoznawanie DNS Zooma
+190	zoom.us rozpoznano przez systemowy resolver DNS.
+191	Nie udało się rozpoznać zoom.us.
+192	Sprawdź DNS, VPN, portale przechwytujące i ustawienia sieci.
+193	Łączność HTTPS/TLS
+194	Zweryfikowane połączenie HTTPS/TLS z zoom.us.
+195	Sprawdź zaporę, serwer proxy, zegar systemowy lub VPN.
+196	Dostęp do pomocy technicznej Zooma
+197	Zweryfikowane połączenie HTTPS/TLS z pomocą techniczną Zooma.
+198	Do wysłania raportu do pomocy technicznej Zooma może być potrzebna inna sieć.
+199	Opóźnienie do Zooma
+200	Stabilność połączenia (jitter)
+201	Szybkość pobierania z Zooma
+202	Nie zmierzono: bezpieczne połączenie z zoom.us nie powiodło się.
+203	Zaktualizuj aplikację komputerową Zoom Workplace.
+204	Spróbuj zalogować się ponownie, aby odtworzyć błąd 1132.
+205	Wybierz „Report to Zoom” obok błędu i podaj wymagane informacje.
+206	Potwierdź raport wysłany przez Zooma e-mailem, a następnie postępuj zgodnie z odpowiedzią Zooma.
+207	Zaktualizuj Zooma i powtórz diagnostykę.
+208	Jeśli problem nie ustąpi, skontaktuj się z pomocą techniczną Zooma i przekaż raport diagnostyczny.
+209	Autonomiczny silnik już działa.
+210	Anulowano w bezpiecznym punkcie kontrolnym.
+211	Uruchamianie zadania...
+212	System i architektura
+213	Zamknij Zooma przed odzyskiwaniem
+214	Skanowanie w tle: Zoom nigdy nie jest zamykany bez nadzoru; tylko kontrole odczytu.
+215	Przebieg tylko do odczytu: Zoom pozostaje bez zmian.
+216	Wybrano pozostawienie otwartego Zooma; naprawy wymagające zamkniętego Zooma zostaną pominięte.
+217	Zoom nie był uruchomiony.
+218	Wygląda na to, że trwa spotkanie Zoom, więc Zoom pozostał otwarty. Uruchom ponownie po spotkaniu.
+219	Wygląda na to, że trwa spotkanie Zoom; Zoom pozostał otwarty, a naprawy wymagające jego zamknięcia zostały pominięte.
+220	Zoom zamknięty na potrzeby odzyskiwania
+221	Nie udało się zamknąć Zooma; naprawy wymagające zamkniętego Zooma zostały pominięte.
+222	Kontrola wstępna uprawnień administratora
+223	Aktywny interfejs, Wi-Fi, Ethernet i VPN
+224	Zgodność interfejsu sieciowego
+225	Wykrywanie instalacji Zooma
+226	Znaleziono Zooma. Wersja {0}.
+227	Nie znaleziono Zooma w znanych lokalizacjach instalacji.
+228	Weryfikacja ścieżki instalacji Zooma
+229	Potwierdzono lokalizację zainstalowanego Zooma (wykryci kandydaci: {0}).
+230	Nie wykryto standardowej lokalizacji Zooma. Instalacje niestandardowe mogą wymagać wykrywania na poziomie systemu.
+231	Spis procesów i aktualizatora Zooma
+232	Preferencje, dzienniki i zapisany stan Zooma
+233	Pełna diagnostyka systemu
+234	Ukończone kontrole: {0} · gotowość {1}/100.
+235	Kontrola wstępna sieci i interfejsu
+236	Sieć zweryfikowana diagnostyką DNS/TLS.
+237	Uprawnienia multimediów i gotowość
+238	Dostęp do multimediów pozostaje pod Twoją kontrolą; nie włączono kamery ani mikrofonu.
+239	Testy kamery, mikrofonu i głośnika
+240	Jeszcze nie przetestowano. Użyj przycisków kamery, mikrofonu i głośnika; wyniki trafią do następnego raportu.
+241	Plan naprawy / przegląd bezpieczeństwa na sucho
+242	Potwierdzono: najpierw kontrole odczytu; kopie zapasowe przed zmianami lokalnymi; głęboki reset wymaga zgody; żadnych zakłóceń w trakcie spotkań.
+243	Ochrona aktywnej sesji
+244	Wykryto proces Zooma. Cała uciążliwa konserwacja została odłożona; stanu połączenia nie da się wiarygodnie ustalić.
+245	Nie wykryto procesu Zooma. Działania w czasie bezczynności nadal wymagają zgody.
+246	Ocena aktualizacji Zooma
+247	Weryfikacja aktualizacji niedostępna.
+248	Zoom {0} odpowiada zweryfikowanej wersji publicznej {1}.
+249	Dostępna aktualizacja Zooma: {0} -> {1}; otwórz aplikację, aby ją zainstalować.
+250	Dostępny Zoom {0}; skanowanie w tle nigdy nie uruchamia instalatorów.
+251	Otwarto zweryfikowany oficjalny instalator Zooma
+252	Uruchomiono instalator v{0}; ostateczna instalacja wymaga zgody systemu operacyjnego.
+253	Otwarto instalator Zooma; dokończ autoryzację systemu operacyjnego i ponownie uruchom diagnostykę, aby zweryfikować nową wersję.
+254	Otwarto instalator Zooma {0} ze zweryfikowanym podpisem; ostateczna instalacja niezweryfikowana.
+255	Przygotowano instalator Zooma {0}. Oczekiwanie na zamknięcie Zooma lub autoryzację systemu operacyjnego.
+256	Przygotowano instalator Zooma {0}, ale nie zainstalowano. Stan działania Zooma jest chroniony.
+257	Dostępna aktualizacja Zooma: {0} -> {1}; wymagany oficjalny podpisany instalator.
+258	Dostępny Zoom {0}; automatyczne przygotowywanie aktualizacji jest wyłączone lub niedostępne.
+259	Stan aktualizacji Zooma: {0}.
+260	Folder odzyskiwania i bezpieczeństwo ścieżek
+261	Znaleziono kwalifikujące się foldery tymczasowej pamięci podręcznej: {0}. Dane logowania i nagrania pominięte.
+262	Dostępne jako zaawansowany etap naprawy z wcześniejszą kopią zapasową; zaawansowany reset nie jest autoryzowany.
+263	Skanowanie w tle: zaawansowany reset wymaga Twojej obecności, aby go autoryzować; nic nie zmieniono.
+264	Zoom działa lub jego stan jest niepewny; nie zmieniono lokalnych preferencji ani dzienników.
+265	Żadne dozwolone lokalne pliki ustawień ani dzienników nie wymagają resetu.
+266	Nie udzielono wyraźnej autoryzacji; nic nie zmieniono.
+267	Autoryzowane odświeżenie lokalnego stanu Zooma
+268	Przeniesione pliki do chronionego odzyskiwania: {0}.
+269	Przeniesione dozwolone elementy stanu lokalnego do migawki odzyskiwania: {0}.
+270	Autonomiczna odwracalna konserwacja
+271	Skanowanie w tle: konserwacja działa tylko wtedy, gdy rozpoczniesz odzyskiwanie.
+272	Nie wybrano dla tego przebiegu.
+273	Konserwacja pamięci podręcznej odłożona, ponieważ Zoom może być na spotkaniu.
+274	Zoom działa; nie zmieniono danych pamięci podręcznej.
+275	Brak kwalifikującej się pamięci podręcznej do odświeżenia.
+276	Odświeżenie tymczasowej pamięci podręcznej Zooma
+277	Bezpiecznie przeniesione foldery pamięci podręcznej do odzyskiwania: {0}.
+278	Bezpiecznie odświeżone foldery tymczasowej pamięci podręcznej: {0}. Dostępna migawka odzyskiwania {1}.
+279	Ukierunkowane odzyskiwanie DNS
+280	Systemowe rozpoznawanie DNS zadziałało; odświeżenie zbędne.
+281	Rozpoznawanie DNS nie powiodło się; konserwacja wymaga ręcznej zgody.
+282	Odświeżenie DNS odłożone, dopóki działa Zoom.
+283	Odświeżenie resolvera DNS
+284	Ukończone zatwierdzone polecenia systemowe: {0}.
+285	Odświeżono resolver DNS; automatycznie nastąpi pełne, niezależne skanowanie.
+286	Zgodność uruchamiania Zooma
+287	Niezależne skanowanie diagnostyczne po naprawie
+288	Weryfikacja po naprawie wykryła nieudane kontrole: {0}. Przejrzyj raport końcowy.
+289	Gotowość z {0} do {1}/100. Kontrole zweryfikowane po konserwacji: {2}.
+290	Weryfikacja po działaniach
+291	Zoom {0}. Pozostałe kwalifikujące się foldery pamięci podręcznej: {1}.
+292	Zweryfikowane przekazanie do uruchomienia Zooma
+293	Automatyczne uruchamianie Zooma jest wyłączone; nie otwarto nowego okna Zooma.
+294	Skanowanie w tle: Zoom nigdy nie jest uruchamiany bez nadzoru.
+295	Brak obsługiwanej instalacji lub programu uruchamiającego Zooma.
+296	Zoom już działa; nie uruchomiono drugiej instancji.
+297	Zażądano standardowego uruchomienia Zooma. Logowanie i wynik nie zostały niezależnie zweryfikowane.
+298	Przegląd pokrycia przepływu platformy
+299	Udokumentowane etapy: {0}; kroki specyficzne dla platformy, które nie mają zastosowania, są zapisywane jako pominięte, nigdy jako zaliczone.
+300	Klasyfikacja błędu 1132 dla pomocy technicznej
+301	Oceniono gotowość lokalną. Ta aplikacja nie może zweryfikować ani usunąć faktycznego ograniczenia konta 1132.
+302	Wynik {0}. Utworzono lokalne pliki PDF, TXT i JSON.
+303	{0} · zapisane kroki: {1}
+304	Wymaga uwagi
+305	Ethernet / Wi-Fi
+306	Tunel / VPN
+307	Karta sieciowa
+308	Wykryto interfejs VPN/tunelu
+309	Skonfigurowano proxy środowiska
+310	Aktywne interfejsy: {0}
+311	Kamera i mikrofon nigdy nie są otwierane automatycznie. Sprawdź je przyciskami testów urządzeń.
+312	Sprawdzenie pliku zarządzanych preferencji macOS
+313	Rejestr zasad systemu Windows
+314	Rejestr zasad systemu Windows (nie wykryto)
+315	Nieobsługiwane w tym systemie operacyjnym
+316	Nie udało się połączyć z zoom.us w celu testu opóźnienia.
+317	Sprawdź połączenie, zaporę, proxy lub VPN.
+318	Nie zmierzono: zoom.us nieosiągalny.
+319	{0} ms mediana czasu połączenia z zoom.us (próbki: {1}).
+320	Użyj połączenia przewodowego lub podejdź bliżej routera Wi-Fi; wstrzymaj duże pobierania.
+321	{0} ms średniej zmienności między próbkami.
+322	Niestabilne połączenie: spróbuj Ethernetu, innej sieci lub wyłącz VPN.
+323	{0} Mb/s pobierania z serwerów Zooma.
+324	Nie udało się zmierzyć szybkości pobierania.
+325	Poniżej zaleceń HD Zooma (około 3 Mb/s). Zamknij inne transmisje lub użyj szybszego połączenia.
+326	Kopia i odświeżenie pamięci podręcznej Zooma
+327	Przenosi tylko rozpoznane foldery tymczasowej pamięci podręcznej do prywatnej lokalizacji odzyskiwania. Zapisane dane logowania, nagrania, kontakty i ustawienia Zooma pozostają nietknięte. Zoom musi być zamknięty.
+328	Odśwież systemową pamięć podręczną DNS
+329	Prosi system operacyjny o odświeżenie buforowanych zapytań DNS. Nie zmienia serwerów DNS, VPN, zapory ani proxy. Niektóre wersje macOS mogą wymagać uprawnień administratora.
+330	Całkowicie zamknij Zooma przed odświeżeniem jego pamięci podręcznej.
+331	Nie znaleziono bezpiecznych, kwalifikujących się pamięci podręcznych Zooma.
+332	Zoom uruchomił się podczas konserwacji pamięci podręcznej; cofanie zmian.
+333	Kopia pamięci podręcznej nie powiodła się: {0}. Sprawdź {1} przed ponowną próbą.
+334	Nie pozostała żadna kwalifikująca się pamięć podręczna do przeniesienia.
+335	Odświeżenie pamięci podręcznej Zooma
+336	Zamknij Zooma przed przywróceniem jego pamięci podręcznej.
+337	Rekord odzyskiwania nie przeszedł weryfikacji ścieżek.
+338	Brakuje co najmniej jednego elementu kopii; nic nie zmieniono.
+339	W {0} istnieje już nowa pamięć podręczna Zooma; istniejące dane nie zostaną nadpisane.
+340	Odświeżenie DNS jest dostępne tylko w systemach macOS i Windows.
+341	Odświeżenie DNS nie zostało ukończone. Sprawdź uprawnienia administratora lub spróbuj ręcznie; nie zmieniono ustawień sieci.
+342	Diagnostyka zakończona. W zmierzonych kontrolach nie ma otwartych pozycji.
+343	Diagnostyka zakończona; pozycje do przejrzenia poniżej: {0}.
+344	Nie zmierzono
+345	Jeszcze nie przetestowano
+346	{0}/3 przetestowane poprawnie
+347	Podsumowanie przebiegu
+348	{0} (zaliczone: {1}, do przejrzenia: {2})
+349	Przegląd systemu
+350	Stan Zooma
+351	Zainstalowany (v{0})
+352	Nie wykryto
+353	Dostępna v{0}
+354	Nie zweryfikowano
+355	Najpierw zamknięty
+356	W toku – pozostawiono otwarty
+357	Nie wykryto
+358	Zoom nie działa
+359	Sieć i multimedia
+360	Bezpieczne łącze
+361	zoom.us zweryfikowany
+362	{0} ms (jitter {1} ms)
+363	Przejrzyj odłożone pozycje powyżej, a następnie ponownie uruchom odzyskiwanie.
+364	Nie trzeba nic robić. Dołącz do spotkania Zoom jak zwykle.
+365	Po każdej zmianie ponownie uruchom diagnostykę, aby potwierdzić stan Gotowe.
+366	Zachowaj ten raport na wypadek, gdyby poprosiła o niego pomoc techniczna Zooma.
+367	Raport diagnostyczny
+368	Raport lokalny | Przebieg {0} | Pełna historia zadań w plikach TXT i JSON
+369	GOTOWOŚĆ SESJI
+370	Wykonane działania
+371	CZAS (UTC)
+372	Nie zarejestrowano żadnych działań.
+373	+ kolejne zadania: {0} (w tym pominięte kroki) w plikach TXT / JSON.
+374	Pozycje wymagające uwagi
+375	Nic nie wymaga uwagi.
+376	Wszystkie zmierzone kontrole zaliczone.
+377	+ kolejne w plikach TXT / JSON: {0}.
+378	Zalecane kolejne kroki
+379	Zgodność systemu operacyjnego
+380	Nie udało się automatycznie sklasyfikować wersji macOS.
+381	Sprawdź aktualne wymagania systemowe Zooma i MiPnP+ PRO.
+382	Ta wersja macOS jest starsza niż minimum dla bieżącego Zoom Workplace.
+383	Przed instalacją bieżącej wersji Zooma zaktualizuj macOS do obsługiwanej wersji.
+384	Ta wersja systemu operacyjnego może nie być obsługiwana przez bieżące narzędzie na komputer.
+385	Sprawdź wymagania zgodności zarówno Zooma, jak i narzędzia dla platformy.
+386	Wersja macOS spełnia obsługiwane minimum aplikacji (macOS 13+).
+387	Bieżący Zoom Workplace wymaga systemu Windows 10/11, a nie wcześniejszej wersji Windows.
+388	Zaktualizuj Windows do obsługiwanej edycji na komputer.
+389	Wersja jądra Windows jest zgodna z Windows 10/11; edycja i tryb S nie są niezależnie weryfikowane.
+390	Ta wersja odzyskiwania MiPnP+ PRO jest przeznaczona dla systemów Windows i macOS.
+391	Użyj oficjalnie obsługiwanego klienta Zoom dla tego systemu operacyjnego.
+392	Zalecenie Zooma dotyczące pamięci RAM
+393	Nie udało się ocenić pamięci RAM.
+394	Zainstalowano {0} GB; poniżej minimum 4 GB dla Zoom Workplace.
+395	Użyj urządzenia z co najmniej 4 GB RAM (zalecane 16 GB).
+396	Zainstalowano {0} GB. Zoom zaleca 16 GB dla optymalnej wydajności.
+397	Zamknij aplikacje zużywające dużo pamięci przed wideo HD lub udostępnianiem ekranu.
+398	Zainstalowano {0} GB; spełnia zalecenie Zooma 16 GB.
+399	Zalecenie dotyczące procesora
+400	Topologia procesora niedostępna.
+401	Wykryto mniej niż dwa procesory logiczne.
+402	Wideo HD i udostępnianie ekranu mogą być ograniczone na tym urządzeniu.
+403	Wykryte procesory logiczne: {0}; Zoom zaleca sprzęt klasy czterordzeniowej.
+404	Unikaj jednoczesnych, obciążających procesor zadań podczas spotkań.
+405	Wykryte procesory logiczne: {0}. Rzeczywista liczba rdzeni fizycznych i GHz nie zostały ustalone.
+406	Zapas na nagrania lokalne
+407	Nie udało się sprawdzić wolnego miejsca na nagrania.
+408	Tylko {0} GB wolnego miejsca; nagrania lokalne i aktualizacje Zooma są zagrożone.
+409	Zwolnij miejsce przed nagrywaniem lub instalacją aktualizacji.
+410	{0} GB wolnego miejsca. Długie nagrania lokalne mogą wymagać więcej miejsca.
+411	Zachowaj miejsce na nagrania; wymagania zależą od jakości i czasu trwania.
+412	{0} GB wolnego miejsca; rzeczywiste wymagania zależą od czasu trwania i jakości nagrania.
+413	Bateria i zasilanie
+414	Brak baterii: komputer stacjonarny zasilany z sieci.
+415	Zasilanie sieciowe (AC); brak baterii.
+416	Nie udało się odczytać stanu baterii macOS.
+417	Bateria {0}% i praca bez zasilania sieciowego.
+418	Podłącz zasilanie przed długą sesją Zoom.
+419	Zasilanie sieciowe
+420	zasilanie z baterii
+421	Bateria {0}% · {1}.
+422	Stan baterii niedostępny.
+423	Bateria {0}% i rozładowuje się.
+424	Podłącz zasilanie przed dłuższymi spotkaniami.
+425	Bateria {0}%; stan baterii: {1}.
+426	Informacje o baterii niedostępne na tej platformie.
+427	Pamięć tymczasowa
+428	Do pamięci tymczasowej można zapisywać (sprawdzono małym prywatnym plikiem testowym).
+429	Test zapisu do pamięci tymczasowej nie powiódł się.
+430	Sprawdź wolne miejsce, uprawnienia dysku, antywirusa i dostęp do folderu tymczasowego.
+431	Stan baterii niedostępny; nie zmieniono ustawień urządzenia.
+432	Wykryte możliwe procesy Zooma lub pomocnicze: {0}; żaden proces nie został zakończony.
+433	Brak pasujących procesów pomocniczych Zooma.
+434	Nie udało się zweryfikować spisu procesów pomocniczych Zooma; nie próbowano kończyć procesów.
+435	Wykryto VPN/tunel
+436	nie wykryto interfejsu VPN/tunelu
+437	skonfigurowano proxy środowiska
+438	nie wykryto proxy środowiska
+439	Aktywne interfejsy: {0}; {1}; {2}. Tożsamość bez zmian.
+440	Stan usługi Logowanie pomocnicze systemu Windows (seclogon): {0}. Nadal może być potrzebna zgoda administratora; nie utworzono konta pomocniczego.
+441	Stan usługi Logowanie pomocnicze systemu Windows niedostępny. Nie utworzono konta pomocniczego.
+442	Wykryto proces z podwyższonymi uprawnieniami; konserwacja nadal wymaga zgody na każde działanie.
+443	Standardowe uprawnienia użytkownika. Przy zmianach systemowych mogą pojawić się monity administratora systemu.
+444	Zmiany adresu MAC nie są obsługiwane w bieżących wersjach macOS i są wyłączone z automatycznej konserwacji.
+445	Zmiany tożsamości sieciowej nie są wykonywane automatycznie.
+446	Zmiany tożsamości sieciowej nie są wykonywane automatycznie ani używane do obchodzenia ograniczeń konta.
+447	Wykryto {0} z {1} dozwolonych lokalizacji preferencji, zapisanego stanu i dzienników diagnostycznych Zooma. Pełny folder Application Support w macOS może zawierać buforowany stan logowania; zrób kopię przed resetem.
+448	Niestandardowe uruchomienie Zooma nie zostało zweryfikowane z bieżącymi wersjami Zooma. Dostępne jest zweryfikowane uruchomienie standardowe; nie podejmuje się prób obejścia tożsamości piaskownicy.
+449	Spisano etapy przepływu platformy. Operacje nieobsługiwane lub niezweryfikowane nie są przedstawiane jako ukończone.
+450	Zoom został poproszony o zamknięcie i zamknął się normalnie.
+451	Zoom nie zamknął się na czas i został zamknięty.
+452	Nie udało się zamknąć Zooma. Zamknij go ręcznie i uruchom ponownie.
+453	Automatyczne sprawdzanie aktualizacji Zooma jest obsługiwane w systemach macOS i Windows.
+454	Zoom przekierował żądanie aktualizacji do niezaufanego miejsca.
+455	Nie udało się odczytać prawidłowej wersji Zooma.
+456	Przekroczono limit czasu sprawdzania aktualizacji Zooma.
+457	Oficjalna usługa aktualizacji Zooma zwróciła HTTP {0} bez linku do instalatora z wersją.
+458	Usługa aktualizacji Zooma zwróciła zbyt wiele przekierowań.
+459	Zoom jest zainstalowany, ale nie udało się odczytać jego wersji.
+460	Pobieranie instalatora Zooma przekroczyło limit przekierowań.
+461	Pobieranie instalatora Zooma zwróciło HTTP {0}.
+462	Instalator Zooma przekroczył dozwolony rozmiar pobierania.
+463	Zoom zwrócił pusty plik instalatora.
+464	Przekroczono limit czasu pobierania instalatora Zooma.
+465	Pobrany pakiet nie jest podpisany identyfikatorem dewelopera Zooma ({0}).
+466	Gatekeeper odrzucił pobrany pakiet Zooma (brak notaryzacji lub odwołany).
+467	Zoom ({0})
+468	Pobrany plik wykonywalny nie ma podpisu Authenticode Zooma.
+469	Weryfikacja podpisu instalatora nie jest obsługiwana na tej platformie.
+470	Brak zweryfikowanej aktualizacji Zooma gotowej do pobrania.
+471	Automatyczne aktualizacje Zooma są obsługiwane w systemach macOS i Windows.
+472	Pobrany instalator Zooma jest nieoczekiwanie mały.
+473	Zamknij Zooma
+474	Zakończ spotkanie
+475	Aktualizacje Zooma
+476	Odświeżenie pamięci podręcznej
+477	Zaawansowany reset stanu
+478	Zadanie nie zostało ukończone
+479	Nie udało się zapisać ustawienia
+480	Odzyskiwanie w toku...
+481	SILNIK AKTYWNY
+482	PROCES ZAKOŃCZONY
+483	Trwa pełne odzyskiwanie.
+484	Każdy krok pod kontrolą.
+485	Każde zadanie pojawia się w konsoli raz i aktualizuje się w miejscu. Bezpieczeństwo spotkań ma pierwszeństwo.
+486	Pełne odzyskiwanie Zooma.
+487	Jeden kontrolowany proces.
+488	Żadne zadanie nie pasuje do tego filtra.
+489	Każde zadanie ma tu jeden wiersz. Stan i wynik aktualizują się w miejscu w trakcie działania.
+490	ZADANIA: {0}
+491	Zadania: {0} · ostrzeżenia: {1} · zmiany: {2}
+492	{0} — w toku…
+493	Działa z:
+494	Gotowe automatyzacje:
+495	Operacja natywna
+496	Działanie zapisane w lokalnej historii ustawień
+497	Wersja Zooma
+498	DNS sieci
+499	Bezpieczna łączność z Zoomem
+500	Zoom zamknięty
+501	Miejsce na dysku
+502	Pamięć podręczna do odzyskania
+503	Zgodność systemu
+504	Bateria / zasilanie
+505	Zapas na nagrania
+506	Docelowa pamięć RAM
+507	Wskazówki dotyczące procesora
+508	Stabilność połączenia
+509	Szybkość pobierania
+510	Dostępny jest MiPnP+ PRO {0} (masz {1}).
+511	Nieznany system operacyjny
+512	Uruchamianie sekwencji pełnego odzyskiwania…
+513	Silnik zapisuje każdą operację i na koniec automatycznie utworzy raport.
+514	Uruchamianie sekwencji pełnego odzyskiwania
+515	Proces zakończony
+516	Pełna ocena.
+517	Dowody w Twoich rękach.
+518	Przetworzone zadania: {0} · zapisane zmiany: {1}. Każdy ukończony przebieg zapisuje pakiet diagnostyczny PDF, tekst i JSON.
+519	Aktualny
+520	Dostępna aktualizacja {0}
+521	Stan aktualizacji niezweryfikowany
+522	Zaliczone: {0}
+523	Pominięte: {0}
+524	Odłożone: {0}
+525	Ostrzeżenia: {0}
+526	Nieudane: {0}
+527	Brak otwartych pozycji w zmierzonych kontrolach. Gotowość nie gwarantuje bezproblemowego spotkania.
+528	Przejrzyj poniższe pozycje. Tylko zweryfikowane zmiany liczą się jako ukończone.
+529	Gotowość przed naprawami {0}/100 → po naprawach {1}/100.
+530	Zakończono: {0} · gotowość {1}/100 · zmiany: {2}. Raporty zapisane.
+531	Przebieg odzyskiwania nie powiódł się
+532	Ustawienia niedostępne
+533	Podsumowanie diagnostyki MiPnP+ PRO (dla pomocy technicznej Zooma)
+534	Wynik: {0} · gotowość {1}/100
+535	nie wykryto
+536	nie sprawdzono
+537	Sieć do Zooma: opóźnienie {0} ms · jitter {1} ms · pobieranie {2} Mb/s
+538	nie przetestowano
+539	Pozycje wymagające uwagi:
+540	Brak nieudanych kontroli.
+541	Uwaga dotycząca błędu 1132: ten raport dotyczy tylko urządzenia; ograniczenia konta może sprawdzić wyłącznie Zoom.
+542	Zaznacz pole autoryzacji przed kontynuowaniem.
+543	Uprawnienia systemowe wymagają aplikacji natywnej.
+544	Zmieniono język raportów. Obowiązuje od następnego raportu.
+545	Zmieniono ustawienie domyślne. Nadal możesz je zmienić w oknie startowym.
+546	Nie udało się wczytać migawek odzyskiwania
+547	Brak migawek. Zatwierdzone naprawy tworzą kopie zapasowe przed zmianą danych.
+548	Przywracanie wymaga natywnej aplikacji komputerowej.
+549	Przywróć migawkę odzyskiwania
+550	Zoom musi być zamknięty. Nowsze pliki nigdy nie są nadpisywane.
+551	Przywracanie migawki nie powiodło się
+552	Przywrócono migawkę; uruchom ponownie pełny proces w celu niezależnej weryfikacji.
+553	Nie udało się zapisać wyniku testu urządzenia
+554	Poziom szczytowy {0}%.
+555	Nie wykryto dźwięku z mikrofonu.
+556	Urządzenia multimedialne są zamknięte.
+557	Podgląd kamery aktywny lokalnie. Naciśnij ponownie kamerę, aby zatrzymać.
+558	Odebrano wideo {0}x{1}.
+559	Odebrano wideo.
+560	Test poziomu mikrofonu aktywny lokalnie. Naciśnij ponownie mikrofon, aby zatrzymać.
+561	Skopiowano konsolę do schowka.
+562	Odmowa dostępu do schowka. Użyj eksportu raportu.
+563	Nie udało się zażądać zatrzymania
+564	Sprawdzanie aktualizacji nie powiodło się
+565	MiPnP+ PRO {0} jest aktualny.
+566	Sprawdzanie aktualizacji nie jest jeszcze skonfigurowane w tej wersji.
+567	Nie można teraz sprawdzić aktualizacji.
+568	Nie udało się otworzyć linku
+569	Skopiowano podsumowanie. Wklej je do zgłoszenia dla pomocy technicznej Zooma.
+570	Odmowa dostępu do schowka. Użyj zamiast tego opcji Eksportuj dziennik tekstowy.
+571	Dźwięk testowy słyszalny.
+572	Zapisano test głośnika.
+573	Dźwięk testowy niesłyszalny.
+574	Zapisano problem z głośnikiem. Sprawdź urządzenie wyjściowe i głośność.
+575	Nie udało się otworzyć strony aktualizacji
+576	Dołączone rozszerzenie otwiera się z aplikacji komputerowej.
+577	Nie udało się otworzyć folderu rozszerzenia
+578	Podgląd statyczny
+579	Uruchom aplikację komputerową, aby włączyć prawdziwą diagnostykę.
+580	Brak dostępu do usługi diagnostycznej
+581	Autoryzuję tę naprawę
+582	Potwierdź żądaną operację: {0}.
+583	Rozumiem, że to działanie może zmienić preferencje Zooma lub wymagać odzyskiwania.
+584	Aktualizator Zooma już działa.
+585	Wygląda na to, że Zoom jest zarządzany przez Twoją organizację. Należy przestrzegać jej zasad aktualizacji.
+586	Zoom nie jest zainstalowany. Najpierw użyj oficjalnego linku do pobrania.
+587	Brak zweryfikowanej aktualizacji.
+588	Przygotowano oficjalny instalator Zooma {0} ze zweryfikowanym podpisem
+589	Aktualizacja Zooma bezpiecznie odłożona
+590	Podpisany instalator jest gotowy. Zoom musi być całkowicie zamknięty, zanim instalator będzie mógł się otworzyć.
+591	Otwarto instalator
+592	Dokończ autoryzację macOS/Windows, jeśli pojawi się monit, a następnie ponownie uruchom diagnostykę.
+593	Aktualizacja Zooma wymaga uwagi
+594	Najpierw wybierz automatyzacje dla tego przebiegu.
+595	Rozpoczęto odzyskiwanie z wybranymi automatyzacjami
+596	W tej instalacji brakuje folderu rozszerzenia.
+597	Otwarto folder dołączonego rozszerzenia dla Chromium
+598	Brak aktualizacji do otwarcia.
+599	Plik raportu jest niedostępny.
+600	Eksportuj raport {0}
+601	Raport {0}
+602	Zapisano raport diagnostyczny {0}
+603	Zaktualizowano uprawnienia autonomicznego przepływu
+604	Zoom może być w trakcie aktywnego spotkania. Całkowicie zamknij Zooma przed użyciem napraw.
+605	Ukończono naprawę {0}
+606	Naprawa ukończona
+607	Działanie zakończone. Tam, gdzie to dotyczy, zachowano dane odzyskiwania.
+608	Nie znaleziono migawki odzyskiwania.
+609	Przywróć poprzednią migawkę
+610	Zoom musi być zamknięty. Istniejące pliki nigdy nie zostaną nadpisane.
+611	Przywrócone elementy Zooma: {0}
+612	Nie wykryto Zooma.
+613	Otwarto Zoom Workplace
+614	Zoom już działa.
+615	Zażądano uruchomienia podpisanego/zainstalowanego Zooma; wynik logowania nie został niezależnie zweryfikowany.
+616	Nie udało się otworzyć instalatora Zooma
+617	Otwarto przygotowany instalator Zooma {0} po zamknięciu Zooma
+618	Aktualizacja Zooma gotowa
+619	Dokończ oficjalny proces instalacji.
+620	Dostępna aktualizacja MiPnP+ PRO
+621	Wersja {0} jest gotowa do pobrania.
+622	Nie udało się ukończyć skanowania w tle
+623	W kolejce
+624	Ostrzeżenie
+625	Informacja
+626	Wykryto
+627	Kontynuuj: {0}
+628	Przetwarzanie
+629	W toku…
+630	W TOKU
+631	PRZEBIEG {0}
+632	Nieznany
+633	Wykryto · v{0}
+634	Gotowe
+635	Niekompletne
+636	Niezweryfikowane
+637	Anulowano
+638	Przetwarzanie…
+639	UWAGA
+640	ZMIANA
+641	ODŁOŻONE
+642	zaliczone
+643	nieudane
+644	ostrzeżenie
+645	odłożone
+646	pominięte
+647	w toku
+648	bezczynny
+649	Przywróć
+650	OK
+651	problem
+652	kamera
+653	mikrofon
+654	głośnik
+655	{0}: {1} ({2})
+656	Problem: {0}
+657	Wynik
+658	Gotowość
+659	Start
+660	Czas trwania
+661	Kontrole
+662	System
+663	Procesor
+664	Pamięć
+665	Dysk
+666	Zasilanie
+667	Klient
+668	Aktualizacje
+669	Spotkanie
+670	Pamięć podręczna
+671	DNS
+672	Opóźnienie
+673	Pobieranie
+674	Urządzenia
+675	Podsumowanie
+676	WYNIK
+677	ZADANIE
+678	REZULTAT
+679	Rozpoznawanie OK
+680	Aktualny
+681	Zainstalowany
+682	Przebieg niekompletny: {0}
+683	Przebieg przerwany: {0}
+684	Zadanie nie powiodło się: {0}
+685	ID raportu: {0} | Utworzono: {1} | Urządzenie: {2}
+686	Błąd uprawnień lub testu kamery: {0}
+687	Błąd uprawnień lub testu mikrofonu: {0}
+688	Test dźwięku niedostępny: {0}
+689	Kamera niedostępna: {0}
+690	Mikrofon niedostępny: {0}
+691	Przebieg: {0} · {1}
+692	System: {0} · {1}
+693	Zoom: {0} · aktualizacja {1}
+694	zainstalowany v{0}
+695	Urządzenia: {0}
+696	nieznany
+697	aktualny
+698	dostępna aktualizacja
+699	nie zainstalowano
+700	Wykryto Zooma · wersja {0}.
+701	Bezpieczne połączenie nie powiodło się: {0}
+702	Połączenie z pomocą techniczną nie powiodło się: {0}
+703	Hiszpański
+704	Francuski
+705	Niemiecki
+706	Włoski
+707	Portugalski
+708	Niderlandzki
+709	Polski
+710	Turecki
+711	Arabski
+712	Hindi
+713	Chiński
+714	Japoński
+715	Koreański
+716	Angielski
+717	Stan: {0}
+718	OK: {0}
+719	OSTRZEŻENIE: {0}
+720	BŁĄD: {0}
+721	INFO: {0}
+722	{0} Zalecenie: {1}
