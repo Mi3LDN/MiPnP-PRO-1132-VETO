@@ -40,6 +40,8 @@
       "locales/*.js",
       "assets/app-icon.png",
       "assets/report-logo.png",
+      "assets/ai-lines.svg",
+      "assets/code-1132.svg",
       "assets/fonts/**/*",
       "assets/brands/**/*",
       "!**/*.map"

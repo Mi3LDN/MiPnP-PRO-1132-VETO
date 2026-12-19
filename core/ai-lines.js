@@ -3,12 +3,16 @@
 // Used by both report renderers (summary-pdf.js and summary-html.js) so every report shows the same lines.
 // The app and website use the matching SVG files made by scripts/brand/ai_lines.py.
 
+// The four accents, in the order the traces cycle through them.
+const HEX = { cyan: '#00E5FF', purple: '#A26BFF', pink: '#FF5FCB', green: '#9DF2CB' };
+const HUES = Object.keys(HEX);
+
 function rng(seed) { // mulberry32: small deterministic generator
   let a = seed >>> 0;
   return () => { a = (a + 0x6D2B79F5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
 
-/** Traces for a W x H box. Each trace: { pts: [[x, y], ...], colour: 'cyan' | 'amber', node: bool } */
+/** Traces for a W x H box. Each trace: { pts: [[x, y], ...], colour: 'cyan' | 'purple' | 'pink' | 'green', node: bool } */
 function aiTraces(W, H, { n = 12, seed = 1132, lane = 8 } = {}) {
   const r = rng(seed), cy = H / 2, lanes = [];
   for (let y = lane / 2 + 3; y < H - 3; y += lane) lanes.push(y);
@@ -26,7 +30,7 @@ function aiTraces(W, H, { n = 12, seed = 1132, lane = 8 } = {}) {
       pts.push([xj, yy], [xj + Math.abs(y2 - yy), y2]); yy = y2;
     }
     pts.push([xe, yy]);
-    out.push({ pts, colour: i % 4 === 1 ? 'amber' : 'cyan', node: !long });
+    out.push({ pts, colour: HUES[i % 4], node: !long });
   }
   return out;
 }
@@ -38,10 +42,10 @@ const fade = (x, W) => { const f = Math.min(1, Math.max(0, x / W)); return f < 0
 function aiLinesSvg(W, H, opts) {
   const tr = aiTraces(W, H, opts);
   const stop = (id, c) => `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="${W}" y2="0"><stop offset="0" stop-color="${c}" stop-opacity=".42"/><stop offset=".35" stop-color="${c}" stop-opacity=".16"/><stop offset="1" stop-color="${c}" stop-opacity=".06"/></linearGradient>`;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${stop('alc', '#00E5FF')}${stop('ala', '#F59E0B')}</defs>` +
-    tr.map(t => { const g = t.colour === 'amber' ? 'url(#ala)' : 'url(#alc)', last = t.pts[t.pts.length - 1];
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs>${HUES.map(h => stop('al-' + h, HEX[h])).join('')}</defs>` +
+    tr.map(t => { const g = `url(#al-${t.colour})`, last = t.pts[t.pts.length - 1];
       return `<path d="M${t.pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L')}" fill="none" stroke="${g}" stroke-width=".7" stroke-linejoin="round"/>` +
         (t.node ? `<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="1.6" fill="none" stroke="${g}" stroke-width=".7"/>` : ''); }).join('') + '</svg>';
 }
 
-module.exports = { aiTraces, aiLinesSvg, fade };
+module.exports = { aiTraces, aiLinesSvg, fade, HEX };

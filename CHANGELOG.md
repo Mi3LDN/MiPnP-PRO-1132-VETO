@@ -4,6 +4,12 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 
 ## 2.8.0
 
+### Matte grey look
+- All previous styling was removed and the stylesheets rewritten from scratch: matte grey panels with a soft metallic sheen on a charcoal background, accented in cyan, purple, pink and pastel green, used on their own and blended as one gradient.
+- A faint "1132" code pattern runs behind the app window and the website.
+- The AI lines from the logo, the PDF header rule and the loading pulse now cycle through the four accents.
+- Fixed: the AI-lines artwork was missing from the packaged app, so the installed app showed plain headers.
+
 ### Languages
 - **14 languages:** English, Spanish, French, German, Italian, Portuguese, Dutch, Polish, Turkish, Arabic, Hindi, Chinese (Simplified), Japanese and Korean. The whole app is translated: every screen and dialog, the live console, preflight checks, engine messages and the summary.
 - **First-launch language prompt** with the computer's language preselected; tapping a language switches the app straight away. Change it any time under Settings → Language.
@@ -12,10 +18,8 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 - Translations live in `locales/<code>.txt` (numbered lines) and are built into `locales/<code>.js` by `scripts/build-locales.js`, which checks placeholders and markup. Anything without a translation is shown in English. The translations were written without native-speaker review; please have each language checked before a public release.
 
 ### New look
-- **Flat, Telegram-inspired dark theme** across the app, website and policy pages: Obsidian `#0B0D10` background, Slate `#161A20` panels, Amber `#F59E0B` primary actions, Cyan `#00E5FF` active states. Metallic finishes, glows and shadows removed; toggle switches and round checkboxes.
 - **AI lines:** faint circuit traces run from the logo across every header that carries it (app header, website header and hero, PDF report header).
 - **New logo** from the supplied artwork: app icon (macOS ICNS, Windows ICO, PNG sizes), report logo, website logo and favicon, and Chromium extension icons.
-- Preflight checks that are still loading pulse in cyan.
 
 
 ### Fixes from the pull-request review

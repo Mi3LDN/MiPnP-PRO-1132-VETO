@@ -1,6 +1,6 @@
 'use strict';
 /** One-page, dependency-free PDF summary on ANSI A (US Letter) landscape.
- *  Layout: metallic brand header -> readiness banner -> four status cards -> actions table
+ *  Layout: charcoal brand header -> readiness banner -> four status cards -> actions table
  *  + items needing attention -> recommended next steps -> footer. Full detail stays in TXT/JSON. */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -11,8 +11,9 @@ const W_BOLD=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 3
 const PAGE_W = 792, PAGE_H = 612;
 const COL = {
   ink: [0.13, 0.15, 0.18], grey: [0.42, 0.46, 0.51], line: [0.86, 0.87, 0.88], paper: [0.925, 0.933, 0.941], white: [1, 1, 1],
-  charcoal: [0.043, 0.051, 0.063], panel: [0.086, 0.102, 0.125], silver: [0.91, 0.93, 0.945], gold: [0.961, 0.620, 0.043], goldDark: [0.851, 0.522, 0.0], cyan: [0.0, 0.898, 1.0],
-  orange: [0.961, 0.620, 0.043], green: [0.09, 0.64, 0.29], amber: [0.93, 0.57, 0.04], red: [0.86, 0.21, 0.21], muted: [0.62, 0.65, 0.69]
+  charcoal: [0.122, 0.129, 0.149], panel: [0.173, 0.184, 0.208], silver: [0.91, 0.93, 0.945], gold: [0.635, 0.420, 1.0], goldDark: [0.482, 0.282, 0.839], cyan: [0.0, 0.898, 1.0],
+  purple: [0.635, 0.420, 1.0], pink: [1.0, 0.373, 0.796], mint: [0.616, 0.949, 0.796],
+  orange: [1.0, 0.373, 0.796], green: [0.09, 0.64, 0.29], amber: [0.93, 0.57, 0.04], red: [0.86, 0.21, 0.21], muted: [0.62, 0.65, 0.69]
 };
 // Polished chrome and glossy gold (top to bottom), matched to the approved logo and shared with the app and website.
 const CHROME = [[1, 1, 1], [0.933, 0.941, 0.949], [0.541, 0.573, 0.608], [0.851, 0.867, 0.882], [1, 1, 1], [0.698, 0.722, 0.749]];
@@ -139,7 +140,12 @@ function pdfSummary(report, options = {}) {
 
   // ---- page + header band
   rect(0, 0, PAGE_W, PAGE_H, COL.paper);
-  rect(0, 0, PAGE_W, 112, COL.charcoal); rect(0, 112, PAGE_W, 3, COL.gold);
+  rect(0, 0, PAGE_W, 112, COL.charcoal);
+  { // spectrum rule under the band: cyan -> purple -> pink -> pastel green
+    const stops = [COL.cyan, COL.purple, COL.pink, COL.mint], n = 198;
+    for (let i = 0; i < n; i++) { const f = i / (n - 1) * 3, a = Math.min(2, Math.floor(f)), u = f - a;
+      rect(i * PAGE_W / n, 112, PAGE_W / n + 0.3, 3, stops[a].map((v, j) => v + (stops[a + 1][j] - v) * u)); }
+  }
   // AI lines: faint traces from the logo's edge across the header band (opacity simulated by mixing
   // the line colour into the band colour, so no transparency groups are needed).
   {
@@ -147,7 +153,7 @@ function pdfSummary(report, options = {}) {
     const mix = (col, a) => COL.charcoal.map((b, i) => b + (col[i] - b) * a);
     ops.push('0.55 w 1 j 1 J');
     for (const t of aiTraces(W, H, { n: 12, seed: 1132, lane: 8 })) {
-      const col = t.colour === 'amber' ? COL.gold : COL.cyan;
+      const col = { cyan: COL.cyan, purple: COL.purple, pink: COL.pink, green: COL.mint }[t.colour] || COL.cyan;
       for (let k = 1; k < t.pts.length; k++) {
         const [ax, ay] = t.pts[k - 1], [bx, by] = t.pts[k], steps = Math.max(1, Math.ceil(Math.abs(bx - ax) / 36));
         for (let j = 0; j < steps; j++) {   // short pieces so the colour can fade along the line
@@ -283,7 +289,7 @@ function pdfSummary(report, options = {}) {
     if (i) { stroke(COL.line); ops.push(`0.6 w ${cx} ${Y(rtop + 32)} m ${cx} ${Y(rtop + rh - 10)} l S`); }
     const k = 0.5523 * 11, ccx = cx + 24, ccy = Y(rtop + 50);
     fill(COL.gold); ops.push(`${ccx + 11} ${ccy} m ${ccx + 11} ${ccy + k} ${ccx + k} ${ccy + 11} ${ccx} ${ccy + 11} c ${ccx - k} ${ccy + 11} ${ccx - 11} ${ccy + k} ${ccx - 11} ${ccy} c ${ccx - 11} ${ccy - k} ${ccx - k} ${ccy - 11} ${ccx} ${ccy - 11} c ${ccx + k} ${ccy - 11} ${ccx + 11} ${ccy - k} ${ccx + 11} ${ccy} c f`);
-    text(ccx, rtop + 53.5, String(i + 1), 11, COL.charcoal, true, 'center');
+    text(ccx, rtop + 53.5, String(i + 1), 11, COL.white, true, 'center');
     wrap(r, 8.4, colW - 58, 4).forEach((l, j) => text(cx + 44, rtop + 41 + j * 11, l, 8.4, COL.ink));
   });
 

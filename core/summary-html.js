@@ -6,7 +6,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const COL = { ink: '#21262e', grey: '#6b7582', line: '#dbdee0', paper: '#eceef0', white: '#fff', charcoal: '#0B0D10', panel: '#161A20', gold: '#F59E0B', goldDark: '#D98500', orange: '#F59E0B', cyan: '#00E5FF', green: '#17a34a', amber: '#ed910a', red: '#db3636', muted: '#9ea6b0' };
+const COL = { ink: '#21262e', grey: '#6b7582', line: '#dbdee0', paper: '#eceef0', white: '#fff', charcoal: '#1F2126', panel: '#2C2F35', gold: '#A26BFF', goldDark: '#7B48D6', orange: '#FF5FCB', cyan: '#00E5FF', green: '#17a34a', amber: '#ed910a', red: '#db3636', muted: '#9ea6b0' };
 const { aiLinesSvg } = require('./ai-lines');
 const tone = s => ['pass', 'passed', 'ready'].includes(String(s).toLowerCase()) ? 'pass'
   : ['fail', 'failed', 'incomplete'].includes(String(s).toLowerCase()) ? 'fail'
@@ -110,7 +110,7 @@ html,body{width:792pt;height:612pt;overflow:hidden}
 body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI","Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","PingFang SC","Microsoft YaHei","Hiragino Sans","Yu Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .abs{position:absolute}
 .band{left:0;right:0;top:0;height:112pt;background:${COL.charcoal}}
-.bandline{left:0;right:0;top:112pt;height:3pt;background:${COL.gold}}
+.bandline{left:0;right:0;top:112pt;height:3pt;background:linear-gradient(90deg,#00E5FF,#A26BFF 33%,#FF5FCB 66%,#9DF2CB)}
 .lines{top:0;left:120pt;width:672pt;height:112pt}.lines svg{width:100%;height:100%;display:block}
 [dir=rtl] .lines{left:0;transform:scaleX(-1)}
 .logo{top:10pt;inset-inline-start:26pt;width:92pt;height:92pt}
@@ -146,7 +146,7 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 .next .nh{height:22pt;background:${COL.goldDark};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700}
 .next .cols{display:flex;height:72pt}
 .next .col{flex:1;display:flex;gap:11pt;padding:9pt 12pt 6pt 13pt;border-inline-start:.6pt solid ${COL.line}}.next .col:first-child{border-inline-start:0}
-.num{flex-shrink:0;width:22pt;height:22pt;border-radius:50%;background:${COL.gold};color:${COL.charcoal};font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center}
+.num{flex-shrink:0;width:22pt;height:22pt;border-radius:50%;background:${COL.gold};color:#fff;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center}
 .next .txt{font-size:8.4pt;line-height:1.3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .foot{top:588pt;inset-inline-start:26pt;width:740pt;border-top:1pt solid ${COL.gold};padding-top:5pt;display:flex;justify-content:space-between;gap:12pt;font-size:7.6pt;color:${COL.grey}}
 .foot .id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot .brand{font-weight:700;white-space:nowrap;direction:ltr}.foot .brand .p{color:${COL.goldDark}}

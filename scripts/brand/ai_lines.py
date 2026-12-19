@@ -5,7 +5,7 @@ Traces start at the logo's edge (x = 0), fan out into lanes and run to the far e
 Deterministic (fixed seed), so the files only change when this script does."""
 import random, os
 
-CYAN, AMBER = '#00E5FF', '#F59E0B'
+PALETTE = [('c', '#00E5FF'), ('u', '#A26BFF'), ('k', '#FF5FCB'), ('g', '#9DF2CB')]  # cyan, purple, pink, pastel green
 
 def traces(W, H, n, seed, lane_step):
     rnd = random.Random(seed)
@@ -30,16 +30,15 @@ def traces(W, H, n, seed, lane_step):
             pts += [(xj, y1), (xj + abs(y2 - y1), y2)]
             y1 = y2
         pts.append((xe, y1))
-        colour = AMBER if i % 4 == 1 else CYAN
+        colour = PALETTE[i % 4]
         out.append((pts, colour, not long, rnd))
     return out
 
 def svg(W, H, n, seed, lane_step, mirror=False, pulses=3, opacity=1.0):
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" preserveAspectRatio="xMinYMid slice">']
-    parts.append('<defs>'
-                 f'<linearGradient id="fc" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0"><stop offset="0" stop-color="{CYAN}" stop-opacity=".42"/><stop offset=".35" stop-color="{CYAN}" stop-opacity=".16"/><stop offset="1" stop-color="{CYAN}" stop-opacity=".06"/></linearGradient>'
-                 f'<linearGradient id="fa" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0"><stop offset="0" stop-color="{AMBER}" stop-opacity=".38"/><stop offset=".35" stop-color="{AMBER}" stop-opacity=".14"/><stop offset="1" stop-color="{AMBER}" stop-opacity=".05"/></linearGradient>'
-                 '</defs>')
+    stop = lambda gid, c: (f'<linearGradient id="f{gid}" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="{W}" y2="0"><stop offset="0" stop-color="{c}" stop-opacity=".42"/>'
+                           f'<stop offset=".35" stop-color="{c}" stop-opacity=".16"/><stop offset="1" stop-color="{c}" stop-opacity=".06"/></linearGradient>')
+    parts.append('<defs>' + ''.join(stop(gid, c) for gid, c in PALETTE) + '</defs>')
     parts.append('<style>.p{fill:none;stroke-width:1.4;stroke-dasharray:60 4000;animation:run 9s linear infinite}'
                  '@keyframes run{from{stroke-dashoffset:60}to{stroke-dashoffset:-4000}}'
                  '@media (prefers-reduced-motion:reduce){.p{display:none}}</style>')
@@ -48,7 +47,7 @@ def svg(W, H, n, seed, lane_step, mirror=False, pulses=3, opacity=1.0):
     tr = traces(W, H, n, seed, lane_step)
     for k, (pts, colour, ends, rnd) in enumerate(tr):
         d = 'M' + ' L'.join(f'{x:.1f} {y:.1f}' for x, y in pts)
-        grad = 'url(#fa)' if colour == AMBER else 'url(#fc)'
+        grad = f'url(#f{colour[0]})'
         parts.append(f'<path d="{d}" fill="none" stroke="{grad}" stroke-width="1.1" stroke-linejoin="round"/>')
         if ends:  # terminal node
             x, y = pts[-1]
@@ -57,7 +56,7 @@ def svg(W, H, n, seed, lane_step, mirror=False, pulses=3, opacity=1.0):
             if rnd.random() < 0.5:
                 parts.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="1.4" fill="{grad}"/>')
         if k < pulses:
-            parts.append(f'<path class="p" d="{d}" stroke="{colour}" stroke-opacity=".4" style="animation-delay:{-k * 3.1:.1f}s"/>')
+            parts.append(f'<path class="p" d="{d}" stroke="{colour[1]}" stroke-opacity=".4" style="animation-delay:{-k * 3.1:.1f}s"/>')
     parts.append('</g></svg>')
     return '\n'.join(parts) + '\n'
 

@@ -6,13 +6,18 @@ const path = require('node:path');
 const root = path.join(__dirname, '..');
 const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 
-test('v2.8 theme: obsidian/slate/amber/cyan palette in the app and website, flat (no metallic gradients or glows)', () => {
+test('v2.8 theme: matte grey on charcoal with cyan, purple, pink and pastel green, written fresh (no old palette left)', () => {
   for (const f of ['renderer/styles.css', 'website/styles.css']) {
     const css = read(f);
-    for (const v of ['--bg:#0B0D10', '--surface:#161A20', '--amber:#F59E0B', '--cyan:#00E5FF']) assert.ok(css.includes(v), `${f} ${v}`);
+    for (const v of ['--bg:#1F2126', '--surface:#2C2F35', '--cyan:#00E5FF', '--purple:#A26BFF', '--pink:#FF5FCB', '--green:#9DF2CB', '--spectrum:linear-gradient(', '--sheen:linear-gradient(']) assert.ok(css.includes(v), `${f} ${v}`);
+    assert.doesNotMatch(css, /#0B0D10|#161A20|#F59E0B|--amber/i, `${f}: previous obsidian/slate/amber theme fully removed`);
     assert.doesNotMatch(css, /box-shadow:[^;]*(gold|#f0b92d|#e7b43a)/i, `${f}: no gold glows`);
-    assert.doesNotMatch(css, /metal|chrome|brushed/i, `${f}: no metallic styling`);
+    assert.match(css, /body\{[^}]*code-1132\.svg/, `${f}: 1132 code pattern behind the page`);
   }
+  for (const f of ['assets/code-1132.svg', 'website/assets/code-1132.svg']) assert.match(read(f), /^<svg[^>]*viewBox[\s\S]*>1132</, f);
+  const pkg = JSON.parse(read('package.json'));
+  for (const f of ['assets/ai-lines.svg', 'assets/code-1132.svg']) assert.ok(pkg.build.files.includes(f), `packaged: ${f}`);
+  for (const h of ['#00E5FF', '#A26BFF', '#FF5FCB', '#9DF2CB']) assert.ok(read('assets/ai-lines.svg').includes(h), `AI lines use ${h}`);
 });
 
 test('v2.8 theme: AI lines run from the logo across every header that carries it', () => {

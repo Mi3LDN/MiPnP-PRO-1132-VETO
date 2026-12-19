@@ -95,8 +95,8 @@ test('UI: single-colour start buttons, spinner state, live feed, ANSI console, b
   assert.match(html, /id="run-button"[^>]*/); assert.match(html, /class="primary start-btn glow" id="run-button"/); assert.match(html, /class="primary start-btn glow" value="start" id="run-confirm"/);
   assert.match(html, /<symbol id="play"[^>]*><path[^>]*fill="currentColor"/); assert.match(html, /<symbol id="spinner"/);
   assert.match(js, /Recovery in Progress\.\.\./); assert.match(js, /liveFeed\(/);
-  // v2.8 flat theme: cyan help button, slate settings button, no glow effects; loading checks pulse in cyan.
-  assert.match(css, /\.help-btn\{background:var\(--cyan\)/); assert.match(css, /\.settings-btn\{background:var\(--surface-2\)/);
+  // v2.8 matte theme: cyan-to-purple help button, metal-sheen settings button, no glow effects; loading checks pulse through the accents.
+  assert.match(css, /\.help-btn\{background:linear-gradient\(135deg,var\(--cyan\),var\(--purple\)\)/); assert.match(css, /\.settings-btn\{background:var\(--sheen-2\)/);
   assert.match(css, /@keyframes loading/); assert.doesNotMatch(css, /@keyframes start-glow/);
   assert.match(js, /\[ \$\{tag\} \]/, 'console uses terminal-style status tags');
   assert.doesNotMatch(html, /class="sep">\//, 'no slash before AUTONOMOUS RECOVERY ENGINE');
