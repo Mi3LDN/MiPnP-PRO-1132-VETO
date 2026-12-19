@@ -10,6 +10,7 @@ All notable changes to MiPnP+ PRO - 1132 VETO.
 - The summary PDF (English and translated) now uses the app theme: charcoal page, grey panels and the app's status colours.
 - A faint "1132" code pattern runs behind the app window and the website.
 - New AI lines drawn like a circuit board, with dot terminals; every line carries all four accents as its own gradient.
+- **ANSI logo:** the command-line run and the ANSI report export now open with the logo as 24-bit ANSI block art beside the wordmark in the "ANSI Shadow" terminal font, in the four accents. Narrow terminals get the lettering only; `NO_COLOR` gets plain text. ANSI colours now match the app theme.
 - Fixed: the AI-lines artwork was missing from the packaged app, so the installed app showed plain headers.
 
 ### Languages

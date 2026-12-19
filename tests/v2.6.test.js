@@ -75,7 +75,7 @@ test('device test results are stored and appear in the next report', async () =>
     assert.match(fs.readFileSync(path.join(folder, 'summary.txt'), 'utf8'), /Device tests: camera OK \| microphone not tested \| speaker problem/);
     assert.match(fs.readFileSync(path.join(folder, 'summary.txt'), 'utf8'), /Network to Zoom: latency 40 ms \| jitter 5 ms \| download 50 Mbps/);
     const ansi = fs.readFileSync(path.join(folder, 'summary.ansi'), 'utf8');
-    assert.match(ansi, /\x1b\[1;38;2;216;220;224mMiPnP\+ \x1b\[1;38;2;216;183;101mPRO/); assert.match(ansi, /\x1b\[38;2;34;197;94mPASSED/);
+    assert.match(ansi, /\x1b\[1;38;2;236;238;242mMiPnP\+ \x1b\[1;38;2;162;107;255mPRO/); assert.match(ansi, /\x1b\[38;2;157;242;203mPASSED/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

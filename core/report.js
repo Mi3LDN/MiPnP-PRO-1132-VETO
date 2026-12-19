@@ -93,7 +93,8 @@ function simplePdf(lines) {
 }
 // ANSI (terminal colour) version of the text report: same content, every line colour-coded by status.
 // View with `cat summary.ansi` in Terminal / PowerShell. Brand colours: MiPnP+ stainless silver, PRO stainless gold.
-const ANSI = { reset: '\x1b[0m', bold: '\x1b[1m', dim: '\x1b[2m', silver: '\x1b[1;38;2;216;220;224m', gold: '\x1b[1;38;2;216;183;101m', green: '\x1b[38;2;34;197;94m', amber: '\x1b[38;2;245;158;11m', red: '\x1b[38;2;239;68;68m', grey: '\x1b[38;2;148;156;163m', cyan: '\x1b[38;2;103;232;249m' };
+// App theme colours: text, pastel green, amber, pink-red, grey, cyan, purple (headings).
+const ANSI = { reset: '\x1b[0m', bold: '\x1b[1m', dim: '\x1b[2m', silver: '\x1b[1;38;2;236;238;242m', gold: '\x1b[1;38;2;162;107;255m', green: '\x1b[38;2;157;242;203m', amber: '\x1b[38;2;255;194;102m', red: '\x1b[38;2;255;92;124m', grey: '\x1b[38;2;155;161;172m', cyan: '\x1b[38;2;0;229;255m' };
 function ansiTone(line) {
   if (/^(MiPnP\+ PRO)/.test(line)) return ANSI.silver + 'MiPnP+ ' + ANSI.gold + 'PRO' + ANSI.reset + ANSI.gold + line.slice('MiPnP+ PRO'.length) + ANSI.reset;
   if (/^[=-]{4,}$/.test(line)) return ANSI.dim + line + ANSI.reset;
@@ -108,7 +109,8 @@ function ansiTone(line) {
   if (/^- /.test(line)) return ANSI.cyan + line + ANSI.reset;
   return line;
 }
-function reportAnsi(report) { return reportLines(report).map(ansiTone).join('\n') + '\n' + ANSI.reset; }
+// The ANSI report opens with the logo and wordmark in ANSI (core/ansi-logo.js).
+function reportAnsi(report) { return require('./ansi-logo').ansiBanner({ version: report.system?.appVersion || '' }) + '\n\n' + reportLines(report).map(ansiTone).join('\n') + '\n' + ANSI.reset; }
 function reportLines(report) {
   const lines = [
     'MiPnP+ PRO - 1132 VETO | AUTONOMOUS DIAGNOSTIC REPORT',
