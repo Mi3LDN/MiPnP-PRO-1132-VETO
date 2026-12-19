@@ -45,15 +45,30 @@ async function main(){
     const zip=path.join(tmp,'font.zip');fs.writeFileSync(zip,buf);
     fs.mkdirSync(OUT,{recursive:true});
     if(process.platform==='win32'){
-      const quoted=s=>"'"+s.replace(/'/g,"''")+"'";
       const root=path.join(tmp,'extracted');
-      run('powershell.exe',['-NoProfile','-NonInteractive','-Command',
-        'Expand-Archive -LiteralPath '+quoted(zip)+' -DestinationPath '+quoted(root)+' -Force']);
-      for(const [file,source] of [
-        ['JetBrainsMono-Regular.ttf','fonts/ttf/JetBrainsMono-Regular.ttf'],
-        ['JetBrainsMono-Bold.ttf','fonts/ttf/JetBrainsMono-Bold.ttf'],
+      fs.mkdirSync(root);
+      // tar.exe is built into supported Windows versions and handles ZIP paths
+      // more predictably than Expand-Archive on Windows runners.
+      run('tar.exe',['-xf',zip,'-C',root]);
+      const locate=(name,dir=root,depth=0)=>{
+        if(depth>5)return null;
+        for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+          const full=path.join(dir,entry.name);
+          if(entry.isFile() && entry.name===name)return full;
+          if(entry.isDirectory()){
+            const found=locate(name,full,depth+1);
+            if(found)return found;
+          }
+        }
+        return null;
+      };
+      for(const [file,name] of [
+        ['JetBrainsMono-Regular.ttf','JetBrainsMono-Regular.ttf'],
+        ['JetBrainsMono-Bold.ttf','JetBrainsMono-Bold.ttf'],
         ['OFL-JetBrainsMono.txt','OFL.txt']]){
-        fs.copyFileSync(path.join(root,...source.split('/')),path.join(OUT,file));
+        const found=locate(name);
+        if(!found)throw new Error('Verified archive did not contain '+name);
+        fs.copyFileSync(found,path.join(OUT,file));
       }
     } else {
       for(const [file,source] of [
