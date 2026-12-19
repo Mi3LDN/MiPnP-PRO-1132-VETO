@@ -1,6 +1,6 @@
 {
   "name": "mipnp-pro-1132-veto",
-  "productName": "MiPnP+ PRO - 1132 VETO",
+  "productName": "1132 VETO",
   "version": "2.8.0",
   "private": true,
   "description": "Autonomous Zoom meeting-readiness, diagnostics, audited recovery and report suite for macOS and Windows",
@@ -29,7 +29,7 @@
   },
   "build": {
     "appId": "app.mipnp.pro.1132veto",
-    "productName": "MiPnP+ PRO - 1132 VETO",
+    "productName": "1132 VETO",
     "artifactName": "MiPnP-PRO-1132-VETO-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "release"
@@ -46,7 +46,9 @@
       "assets/report-logo.png",
       "assets/fonts/**/*",
       "assets/brands/**/*",
-      "!**/*.map"
+      "!**/*.map",
+      "assets/theme-logo-dark.webp",
+      "assets/theme-logo-light.webp"
     ],
     "asar": true,
     "compression": "normal",
