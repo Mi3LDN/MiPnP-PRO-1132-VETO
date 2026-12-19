@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { isSupported } = require('./i18n');
-const DEFAULTS = { notifications: true, diagnosticsAtLaunch: true, automaticZoomUpdates: true, reduceMotion: false, automaticSafeMaintenance: true, maintenanceConsent: true, advancedResetEnabled: true, startZoomAfterCare: true, closeZoomFirst: true, settingsVersion: 2, language: null, reportsInEnglish: false, backgroundMonitoring: false, logRetentionDays: 30, history: [], backups: [] };
+const DEFAULTS = { notifications: true, diagnosticsAtLaunch: true, automaticZoomUpdates: true, reduceMotion: false, automaticSafeMaintenance: true, maintenanceConsent: true, advancedResetEnabled: true, startZoomAfterCare: true, closeZoomFirst: true, settingsVersion: 2, language: null, reportsInEnglish: false, theme: 'system', backgroundMonitoring: false, logRetentionDays: 30, history: [], backups: [] };
 class Store {
   constructor(base) { this.file = path.join(base, 'state.json'); this.data = structuredClone(DEFAULTS); this.load(); }
   load() {
@@ -19,6 +19,7 @@ class Store {
   get() { return structuredClone(this.data); }
   patch(settings) {
     for (const key of ['notifications', 'diagnosticsAtLaunch', 'automaticZoomUpdates', 'reduceMotion', 'automaticSafeMaintenance', 'maintenanceConsent', 'advancedResetEnabled', 'startZoomAfterCare', 'closeZoomFirst', 'backgroundMonitoring', 'reportsInEnglish']) if (typeof settings[key] === 'boolean') this.data[key] = settings[key];
+    if (['system','light','dark'].includes(settings.theme)) this.data.theme = settings.theme;
     if (typeof settings.language === 'string' && isSupported(settings.language)) this.data.language = settings.language;
     if (Number.isInteger(settings.logRetentionDays) && settings.logRetentionDays >= 7 && settings.logRetentionDays <= 365) this.data.logRetentionDays = settings.logRetentionDays;
     this.save(); return this.get();
