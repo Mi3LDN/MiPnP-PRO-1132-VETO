@@ -298,6 +298,15 @@ async function init(){
  $('copy-console').addEventListener('click',async()=>{const data=[...taskRows.values()].map(r=>`${r.started} [${t(STATUS_WORD[r.status]||r.status)}] ${tr(r.label)}: ${tr(r.detail)}`).join('\n');try{await navigator.clipboard.writeText(data);notify(t('Console copied to clipboard.'));}catch{notify(t('Clipboard permission denied. Use report export.'),true);}});
  $('run-button').addEventListener('click',start);$('stop-button').addEventListener('click',()=>safeCall(()=>api.cancel(),'Stop could not be requested'));
  $('settings-button').addEventListener('click',()=>{$('settings-drawer').hidden=!$('settings-drawer').hidden;});$('close-settings').addEventListener('click',()=>{$('settings-drawer').hidden=true;});
+ $('pref-theme').addEventListener('change',async e=>{
+   const requested=e.target.value;
+   applyTheme(requested);
+   if(api&&!browserMode){
+     const saved=await safeCall(()=>api.saveSettings({theme:requested}),'Appearance setting could not be saved');
+     if(saved)prefs=saved;
+     else applyTheme(prefs.theme||'system');
+   }else prefs.theme=requested;
+ });
  $('pref-language').addEventListener('change',async e=>{const code=e.target.value;await applyLanguage(code);await saveLanguage(code);});
  $('help-button').addEventListener('click',()=>$('help-dialog').showModal());$('help-close').addEventListener('click',()=>$('help-dialog').close());
  $('help-update').addEventListener('click',async()=>{if(!api?.checkAppUpdate)return;const r=await safeCall(()=>api.checkAppUpdate(),'Update check failed');if(!r)return;if(r.status==='available')showUpdate(r);else notify(r.status==='current'?t('MiPnP+ PRO {0} is up to date.',r.current):r.status==='not-configured'?t('Update checks are not configured for this build yet.'):t('Could not check for updates right now.'));});
