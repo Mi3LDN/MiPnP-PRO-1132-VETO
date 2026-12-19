@@ -16,6 +16,9 @@ const i18n = require('./core/i18n');
 const { summaryHtml } = require('./core/summary-html');
 const { sanitized } = require('./core/report');
 // One running copy only: two copies would each keep their own list of recovery snapshots and overwrite each other's state file.
+// Preserve existing settings/backups while changing the visible app name.
+const SETTINGS_HOME = path.join(app.getPath('appData'), 'MiPnP+ PRO - 1132 VETO');
+app.setPath('userData', SETTINGS_HOME);
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) app.quit();
 else app.on('second-instance', () => { if (window && !window.isDestroyed()) { if (window.isMinimized()) window.restore(); window.focus(); } });
