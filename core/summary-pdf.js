@@ -5,15 +5,15 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const zlib = require('node:zlib');
-const { aiTraces, fade } = require('./ai-lines');
+const { aiTraces, colourAt, fade } = require('./ai-lines');
 const W_REG=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
 const W_BOLD=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584];
 const PAGE_W = 792, PAGE_H = 612;
-const COL = {
-  ink: [0.13, 0.15, 0.18], grey: [0.42, 0.46, 0.51], line: [0.86, 0.87, 0.88], paper: [0.925, 0.933, 0.941], white: [1, 1, 1],
-  charcoal: [0.122, 0.129, 0.149], panel: [0.173, 0.184, 0.208], silver: [0.91, 0.93, 0.945], gold: [0.635, 0.420, 1.0], goldDark: [0.482, 0.282, 0.839], cyan: [0.0, 0.898, 1.0],
-  purple: [0.635, 0.420, 1.0], pink: [1.0, 0.373, 0.796], mint: [0.616, 0.949, 0.796],
-  orange: [1.0, 0.373, 0.796], green: [0.09, 0.64, 0.29], amber: [0.93, 0.57, 0.04], red: [0.86, 0.21, 0.21], muted: [0.62, 0.65, 0.69]
+const COL = { // the app's dark theme: charcoal page, flat matte grey panels, four accents
+  ink: [0.925, 0.933, 0.949], grey: [0.608, 0.631, 0.675], line: [0.255, 0.271, 0.302], paper: [0.122, 0.129, 0.149], white: [1, 1, 1], dark: [0.078, 0.086, 0.102],
+  charcoal: [0.122, 0.129, 0.149], card: [0.173, 0.184, 0.208], card2: [0.212, 0.224, 0.251], rowAlt: [0.192, 0.204, 0.231], panel: [0.173, 0.184, 0.208], silver: [0.91, 0.93, 0.945],
+  cyan: [0.0, 0.898, 1.0], purple: [0.635, 0.420, 1.0], pink: [1.0, 0.373, 0.796], mint: [0.616, 0.949, 0.796], orange: [1.0, 0.373, 0.796],
+  green: [0.616, 0.949, 0.796], amber: [1.0, 0.761, 0.4], red: [1.0, 0.361, 0.486], muted: [0.608, 0.631, 0.675]
 };
 // Polished chrome and glossy gold (top to bottom), matched to the approved logo and shared with the app and website.
 const CHROME = [[1, 1, 1], [0.933, 0.941, 0.949], [0.541, 0.573, 0.608], [0.851, 0.867, 0.882], [1, 1, 1], [0.698, 0.722, 0.749]];
@@ -93,11 +93,11 @@ function pdfSummary(report, options = {}) {
     ops.push(`q BT 7 Tr /FB ${size} Tf 1 0 0 1 ${x.toFixed(2)} ${Y(base).toFixed(2)} Tm (${esc(t)}) Tj ET 1 0 0 ${(size * 0.78).toFixed(2)} 0 ${(Y(base) - size * 0.04).toFixed(2)} cm /${shading} sh Q`);
     return w;
   }
-  // Round status icon: green tick, amber !, red x, grey dash. White glyph on coloured disc.
+  // Round status icon: green tick, amber !, red x, grey dash. Dark glyph on a coloured disc, as in the app.
   function statusIcon(cx, cyTop, r, t) {
     const cy = Y(cyTop), k = 0.5523 * r;
     fill(toneColour(t)); ops.push(`${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c f`);
-    stroke(COL.white); ops.push(`${(r * 0.28).toFixed(2)} w 1 J 1 j`);
+    stroke(COL.dark); ops.push(`${(r * 0.28).toFixed(2)} w 1 J 1 j`);
     if (t === 'pass') ops.push(`${cx - r * 0.45} ${cy} m ${cx - r * 0.12} ${cy - r * 0.35} l ${cx + r * 0.48} ${cy + r * 0.38} l S`);
     else if (t === 'fail') ops.push(`${cx - r * 0.38} ${cy - r * 0.38} m ${cx + r * 0.38} ${cy + r * 0.38} l S ${cx - r * 0.38} ${cy + r * 0.38} m ${cx + r * 0.38} ${cy - r * 0.38} l S`);
     else if (t === 'warn') ops.push(`${cx} ${cy + r * 0.5} m ${cx} ${cy - r * 0.08} l S ${cx} ${cy - r * 0.42} m ${cx} ${cy - r * 0.43} l S`);
@@ -121,7 +121,7 @@ function pdfSummary(report, options = {}) {
     ops.push('0 J 0 j');
   }
   function sectionHead(x, top, w, title, ic) {
-    rrect(x, top, w, 24, 5, COL.charcoal); rect(x, top + 19, w, 5, COL.charcoal); rect(x, top + 22, w, 2, COL.gold);
+    rrect(x, top, w, 24, 6, COL.card2); rect(x, top + 18, w, 6, COL.card2);
     icon(ic, x + 9, top + 4, 15); text(x + 31, top + 16, title, 10.5, COL.white, true);
   }
 
@@ -152,18 +152,21 @@ function pdfSummary(report, options = {}) {
     const X0 = 120, W = PAGE_W - X0, H = 112;
     const mix = (col, a) => COL.charcoal.map((b, i) => b + (col[i] - b) * a);
     ops.push('0.55 w 1 j 1 J');
+    const dot = (x, y, r, col) => { const k = 0.5523 * r, cx = X0 + x, cy = Y(y); fill(col);
+      ops.push(`${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c f`); };
     for (const t of aiTraces(W, H, { n: 12, seed: 1132, lane: 8 })) {
-      const col = { cyan: COL.cyan, purple: COL.purple, pink: COL.pink, green: COL.mint }[t.colour] || COL.cyan;
+      // every trace runs through all four accents, each starting from its own one
+      const at = x => mix(colourAt(t, x, 8), fade(x, W));
       for (let k = 1; k < t.pts.length; k++) {
-        const [ax, ay] = t.pts[k - 1], [bx, by] = t.pts[k], steps = Math.max(1, Math.ceil(Math.abs(bx - ax) / 36));
-        for (let j = 0; j < steps; j++) {   // short pieces so the colour can fade along the line
+        const [ax, ay] = t.pts[k - 1], [bx, by] = t.pts[k], steps = Math.max(1, Math.ceil(Math.abs(bx - ax) / 10));
+        for (let j = 0; j < steps; j++) {   // short pieces so the colour can change along the line
           const x1 = ax + (bx - ax) * j / steps, y1 = ay + (by - ay) * j / steps, x2 = ax + (bx - ax) * (j + 1) / steps, y2 = ay + (by - ay) * (j + 1) / steps;
-          stroke(mix(col, fade((x1 + x2) / 2, W))); ops.push(`${(X0 + x1).toFixed(1)} ${Y(y1).toFixed(1)} m ${(X0 + x2).toFixed(1)} ${Y(y2).toFixed(1)} l S`);
+          stroke(at((x1 + x2) / 2)); ops.push(`${(X0 + x1).toFixed(1)} ${Y(y1).toFixed(1)} m ${(X0 + x2).toFixed(1)} ${Y(y2).toFixed(1)} l S`);
         }
       }
-      if (t.node) { const [ex, ey] = t.pts[t.pts.length - 1], r = 1.6, k = 0.5523 * r, cx = X0 + ex, cy = Y(ey);
-        stroke(mix(col, fade(ex, W)));
-        ops.push(`${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c S`); }
+      const s0 = t.pts[0], e = t.pts[t.pts.length - 1];
+      if (t.dotStart) dot(s0[0], s0[1], 1.5, at(s0[0]));
+      if (t.dotEnd) dot(e[0], e[1], 1.5, at(e[0]));
     }
     ops.push('0 J 0 j');
   }
@@ -171,11 +174,10 @@ function pdfSummary(report, options = {}) {
   // Main heading: the logo carries the brand; the report title is the headline.
   // Flat heading, no effects: "Summary" white, "Diagnostics Report" orange.
   const hw = text(134, 56, 'Summary', 26, COL.white, true); const hw2 = text(134 + hw + 8, 56, 'Diagnostics Report', 26, COL.orange, true);
-  hline(134, 134 + hw + 8 + hw2, 70, COL.gold, 1.2);
   text(134, 92, `Local-first report  |  Run ${String(report.run_id || 'unknown').slice(0, 8).toUpperCase()}  |  Full task history in the TXT and JSON files`, 8, COL.muted);
   // readiness banner
   const ot = tone(outcome);
-  rrect(512, 22, 254, 66, 10, COL.panel, COL.gold, 1.2);
+  rrect(512, 22, 254, 66, 10, COL.card);
   statusIcon(540, 55, 15, score === 100 ? 'pass' : ot === 'pass' ? 'warn' : ot);
   text(562, 44, 'SESSION READINESS', 8.5, COL.muted, true, 'left', 1.2);
   text(562, 66, fit(outcome, 15, 132, true), 15, toneColour(score === 100 ? 'pass' : ot === 'pass' ? 'warn' : ot), true);
@@ -211,10 +213,10 @@ function pdfSummary(report, options = {}) {
   const cw = (PAGE_W - 52 - 3 * 12) / 4;
   cards.forEach(([title, ic, rows], i) => {
     const cx = 26 + i * (cw + 12), top = 146;
-    rrect(cx, top, cw, 132, 6, COL.white, COL.line, 0.8); sectionHead(cx, top, cw, title, ic);
+    rrect(cx, top, cw, 132, 6, COL.card); sectionHead(cx, top, cw, title, ic);
     rows.forEach(([label, value, st], r) => {
       const base = top + 42 + r * 19;
-      if (r) hline(cx + 8, cx + cw - 8, base - 12.5, [0.93, 0.93, 0.94], 0.5);
+      if (r) hline(cx + 8, cx + cw - 8, base - 12.5, COL.line, 0.5);
       text(cx + 9, base, label, 7.6, COL.grey, true);
       const t = st ? tone(st) : null, vx = cx + 62, room = cw - 62 - (t ? 22 : 9);
       const strong = Boolean(t && t !== 'none');
@@ -225,8 +227,8 @@ function pdfSummary(report, options = {}) {
 
   // ---- actions performed table
   const tx = 26, tw = 446, ttop = 292, th = 178;
-  rrect(tx, ttop, tw, th, 6, COL.white, COL.line, 0.8); sectionHead(tx, ttop, tw, 'Actions Performed', 'list');
-  rect(tx + 1, ttop + 26, tw - 2, 15, [0.95, 0.94, 0.91]);
+  rrect(tx, ttop, tw, th, 6, COL.card); sectionHead(tx, ttop, tw, 'Actions Performed', 'list');
+  rect(tx, ttop + 24, tw, 17, COL.rowAlt);
   text(tx + 10, ttop + 36.5, 'TIME (UTC)', 7.2, COL.grey, true); text(tx + 70, ttop + 36.5, 'TASK', 7.2, COL.grey, true); text(tx + tw - 74, ttop + 36.5, 'RESULT', 7.2, COL.grey, true);
   const main = tasks.filter(t => !/^(health-|post-health-)/.test(String(t.id)) && t.status !== 'skipped');
   // Show what was actually done first: problems, then changes (non read-only steps), then routine checks; keep run order.
@@ -234,7 +236,7 @@ function pdfSummary(report, options = {}) {
   const rows = main.map((t, i) => ({ t, i })).sort((a, b) => rank(a.t) - rank(b.t) || a.i - b.i).slice(0, 9).sort((a, b) => a.i - b.i).map(x => x.t);
   rows.forEach((t, i) => {
     const base = ttop + 54 + i * 13.4;
-    if (i % 2) rect(tx + 1, base - 9.6, tw - 2, 13.4, [0.985, 0.984, 0.978]);
+    if (i % 2) rect(tx, base - 9.6, tw, 13.4, COL.rowAlt);
     text(tx + 10, base, clock(t.started_at), 7.6, COL.grey);
     text(tx + 70, base, fit(t.label, 7.8, tw - 160), 7.8, COL.ink, true);
     statusIcon(tx + tw - 80, base - 2.7, 4.6, tone(t.status)); text(tx + tw - 72, base, statusWord(t.status), 7.6, toneColour(tone(t.status)), true);
@@ -245,7 +247,7 @@ function pdfSummary(report, options = {}) {
 
   // ---- items requiring attention
   const ax = 484, aw = PAGE_W - 26 - ax;
-  rrect(ax, ttop, aw, th, 6, COL.white, COL.line, 0.8); sectionHead(ax, ttop, aw, 'Items Requiring Attention', 'alert');
+  rrect(ax, ttop, aw, th, 6, COL.card); sectionHead(ax, ttop, aw, 'Items Requiring Attention', 'alert');
   const items = [
     ...checks.filter(x => x.status === 'fail').map(x => ({ t: 'fail', title: x.name, detail: x.detail })),
     ...tasks.filter(x => x.status === 'failed' && !/^(health-|post-health-)/.test(x.id)).map(x => ({ t: 'fail', title: x.label, detail: x.detail })),
@@ -257,12 +259,12 @@ function pdfSummary(report, options = {}) {
   if (!uniq.length) { statusIcon(ax + 22, ttop + 50, 9, 'pass'); text(ax + 38, ttop + 53, 'Nothing needs attention.', 9.5, COL.green, true); text(ax + 38, ttop + 66, 'All measured checks passed.', 8, COL.grey); }
   uniq.slice(0, 4).forEach((it, i) => {
     const top = ttop + 32 + i * 35;
-    if (i) hline(ax + 10, ax + aw - 10, top - 3, [0.93, 0.93, 0.94], 0.5);
+    if (i) hline(ax + 10, ax + aw - 10, top - 3, COL.line, 0.5);
     statusIcon(ax + 19, top + 12, 8, it.t);
     text(ax + 34, top + 11, fit(it.title, 8.6, aw - 122, true), 8.6, COL.ink, true);
     wrap(it.detail || '', 7.4, aw - 46, 2).forEach((l, j) => text(ax + 34, top + 21 + j * 9, l, 7.4, COL.grey));
     const tag = it.t === 'fail' ? 'Failed' : 'Warning', tw2 = width(tag, 7.4, true) + 14;
-    rrect(ax + aw - 10 - tw2, top + 3, tw2, 12, 6, it.t === 'fail' ? [0.99, 0.91, 0.91] : [1, 0.95, 0.85], toneColour(it.t), 0.6);
+    rrect(ax + aw - 10 - tw2, top + 3, tw2, 12, 6, it.t === 'fail' ? [0.29, 0.16, 0.20] : [0.29, 0.25, 0.17], toneColour(it.t), 0.6);
     text(ax + aw - 10 - tw2 / 2, top + 11.6, tag, 7.4, toneColour(it.t), true, 'center');
   });
   if (uniq.length > 4) text(ax + 10, ttop + th - 6, `+ ${uniq.length - 4} more in the TXT / JSON files.`, 7, COL.grey);
@@ -280,23 +282,23 @@ function pdfSummary(report, options = {}) {
   if (recs.length < 3) recs.push('Re-run diagnostics after any change to confirm a Ready status.');
   if (recs.length < 3 && score !== 100) recs.push('Keep this report in case Zoom Support asks for it.');
   const rtop = 482, rh = 94;
-  rrect(26, rtop, PAGE_W - 52, rh, 6, COL.white, COL.gold, 1);
-  rrect(26, rtop, PAGE_W - 52, 22, 6, COL.goldDark); rect(26, rtop + 16, PAGE_W - 52, 6, COL.goldDark);
-  icon('target', 35, rtop + 4, 14, COL.white); text(56, rtop + 15, 'Recommended Next Steps', 10.5, COL.white, true);
+  rrect(26, rtop, PAGE_W - 52, rh, 6, COL.card);
+  rrect(26, rtop, PAGE_W - 52, 22, 6, COL.card2); rect(26, rtop + 16, PAGE_W - 52, 6, COL.card2);
+  icon('target', 35, rtop + 4, 14, COL.cyan); text(56, rtop + 15, 'Recommended Next Steps', 10.5, COL.white, true);
   const colW = (PAGE_W - 52) / 3;
   recs.slice(0, 3).forEach((r, i) => {
     const cx = 26 + i * colW;
     if (i) { stroke(COL.line); ops.push(`0.6 w ${cx} ${Y(rtop + 32)} m ${cx} ${Y(rtop + rh - 10)} l S`); }
     const k = 0.5523 * 11, ccx = cx + 24, ccy = Y(rtop + 50);
-    fill(COL.gold); ops.push(`${ccx + 11} ${ccy} m ${ccx + 11} ${ccy + k} ${ccx + k} ${ccy + 11} ${ccx} ${ccy + 11} c ${ccx - k} ${ccy + 11} ${ccx - 11} ${ccy + k} ${ccx - 11} ${ccy} c ${ccx - 11} ${ccy - k} ${ccx - k} ${ccy - 11} ${ccx} ${ccy - 11} c ${ccx + k} ${ccy - 11} ${ccx + 11} ${ccy - k} ${ccx + 11} ${ccy} c f`);
-    text(ccx, rtop + 53.5, String(i + 1), 11, COL.white, true, 'center');
+    fill(COL.green); ops.push(`${ccx + 11} ${ccy} m ${ccx + 11} ${ccy + k} ${ccx + k} ${ccy + 11} ${ccx} ${ccy + 11} c ${ccx - k} ${ccy + 11} ${ccx - 11} ${ccy + k} ${ccx - 11} ${ccy} c ${ccx - 11} ${ccy - k} ${ccx - k} ${ccy - 11} ${ccx} ${ccy - 11} c ${ccx + k} ${ccy - 11} ${ccx + 11} ${ccy - k} ${ccx + 11} ${ccy} c f`);
+    text(ccx, rtop + 53.5, String(i + 1), 11, COL.dark, true, 'center');
     wrap(r, 8.4, colW - 58, 4).forEach((l, j) => text(cx + 44, rtop + 41 + j * 11, l, 8.4, COL.ink));
   });
 
   // ---- footer
-  hline(26, PAGE_W - 26, 588, COL.gold, 1);
+  hline(26, PAGE_W - 26, 588, COL.line, 1);
   text(26, 601, fit(`Report ID: ${report.run_id || 'unknown'}   |   Generated: ${String(report.finished_at || report.started_at || '').slice(0, 10)} ${clock(report.finished_at || report.started_at)} UTC   |   Device: ${report.system?.os || 'Unknown'}`, 7.6, 560), 7.6, COL.grey);
-  const fw = width('MiPnP+', 8, true); text(PAGE_W - 26 - width('PRO  |  1132 VETO', 8, true) - fw - 4, 601, 'MiPnP+', 8, [0.45, 0.48, 0.52], true); text(PAGE_W - 26, 601, 'PRO  |  1132 VETO', 8, COL.goldDark, true, 'right');
+  const fw = width('MiPnP+', 8, true); text(PAGE_W - 26 - width('PRO  |  1132 VETO', 8, true) - fw - 4, 601, 'MiPnP+', 8, COL.grey, true); text(PAGE_W - 26, 601, 'PRO  |  1132 VETO', 8, COL.green, true, 'right');
 
   // ---- assemble PDF objects
   const objects = []; const add = o => (objects.push(Buffer.isBuffer(o) ? o : Buffer.from(o, 'latin1')), objects.length);

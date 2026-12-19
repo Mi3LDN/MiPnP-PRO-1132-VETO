@@ -6,7 +6,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-const COL = { ink: '#21262e', grey: '#6b7582', line: '#dbdee0', paper: '#eceef0', white: '#fff', charcoal: '#1F2126', panel: '#2C2F35', gold: '#A26BFF', goldDark: '#7B48D6', orange: '#FF5FCB', cyan: '#00E5FF', green: '#17a34a', amber: '#ed910a', red: '#db3636', muted: '#9ea6b0' };
+// the app's dark theme: charcoal page, flat matte grey panels, four accents
+const COL = { ink: '#ECEEF2', grey: '#9BA1AC', line: '#41454D', paper: '#1F2126', card: '#2C2F35', card2: '#363940', rowAlt: '#31343B', dark: '#14161A', charcoal: '#1F2126', orange: '#FF5FCB', cyan: '#00E5FF', green: '#9DF2CB', amber: '#FFC266', red: '#FF5C7C', muted: '#9BA1AC' };
 const { aiLinesSvg } = require('./ai-lines');
 const tone = s => ['pass', 'passed', 'ready'].includes(String(s).toLowerCase()) ? 'pass'
   : ['fail', 'failed', 'incomplete'].includes(String(s).toLowerCase()) ? 'fail'
@@ -28,7 +29,7 @@ const ICONS = {
 const icon = (name, size, col) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
 function statusIcon(t, size) {
   const g = t === 'pass' ? '<path d="m7.2 12.2 3.3 3.3 6.3-6.6"/>' : t === 'fail' ? '<path d="m8.3 8.3 7.4 7.4M15.7 8.3l-7.4 7.4"/>' : t === 'warn' ? '<path d="M12 6.5v6.5M12 17h.01"/>' : '<path d="M7.5 12h9"/>';
-  return `<svg class="st" width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="${toneColour(t)}"/><g fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${g}</g></svg>`;
+  return `<svg class="st" width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="${toneColour(t)}"/><g fill="none" stroke="${COL.dark}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${g}</g></svg>`;
 }
 
 // Rough text width in em: wide (CJK/Hangul) glyphs ~1em, others ~0.56em.
@@ -114,44 +115,44 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 .lines{top:0;left:120pt;width:672pt;height:112pt}.lines svg{width:100%;height:100%;display:block}
 [dir=rtl] .lines{left:0;transform:scaleX(-1)}
 .logo{top:10pt;inset-inline-start:26pt;width:92pt;height:92pt}
-.title{top:30pt;inset-inline-start:134pt;font-size:26pt;font-weight:700;line-height:1.1;white-space:nowrap;padding-bottom:4pt;border-bottom:1.2pt solid ${COL.gold}}
+.title{top:30pt;inset-inline-start:134pt;font-size:26pt;font-weight:700;line-height:1.1;white-space:nowrap;padding-bottom:4pt}
 .title .w{color:#fff}.title .o{color:${COL.orange}}
 .sub{top:84pt;inset-inline-start:134pt;font-size:8pt;color:${COL.muted};white-space:nowrap}
-.banner{top:22pt;inset-inline-start:512pt;width:254pt;height:66pt;border-radius:10pt;background:${COL.panel};border:1.2pt solid ${COL.gold};display:flex;align-items:center;gap:9pt;padding:0 14pt}
+.banner{top:22pt;inset-inline-start:512pt;width:254pt;height:66pt;border-radius:10pt;background:${COL.card};display:flex;align-items:center;gap:9pt;padding:0 14pt}
 .banner .mid{flex:1;min-width:0}.banner .lbl{font-size:7.6pt;font-weight:700;color:${COL.muted};letter-spacing:.8pt;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .banner .out{font-size:15pt;font-weight:700;margin-top:3pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .banner .sc{text-align:end;flex-shrink:0}.banner .sc .scn{font-size:15pt;font-weight:700;margin-top:3pt;white-space:nowrap}
 .explain{top:124pt;inset-inline-start:26pt;width:740pt;font-size:9.5pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card{position:absolute;top:146pt;width:176pt;height:132pt;background:#fff;border:.8pt solid ${COL.line};border-radius:6pt;overflow:hidden}
-.sh{height:24pt;background:${COL.charcoal};border-bottom:2pt solid ${COL.gold};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700;white-space:nowrap;overflow:hidden}
+.card{position:absolute;top:146pt;width:176pt;height:132pt;background:${COL.card};border-radius:6pt;overflow:hidden}
+.sh{height:24pt;background:${COL.card2};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700;white-space:nowrap;overflow:hidden}
 .ic{flex-shrink:0}.st{flex-shrink:0}
-.kv{display:flex;align-items:center;gap:5pt;height:19pt;margin:0 8pt;border-top:.5pt solid #edeef0;font-size:7.6pt}
+.kv{display:flex;align-items:center;gap:5pt;height:19pt;margin:0 8pt;border-top:.5pt solid ${COL.line};font-size:7.6pt}
 .kv:first-of-type{border-top:0;margin-top:5pt}
 .kv .k{flex:0 1 auto;max-width:48%;font-weight:700;color:${COL.grey};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kv .v{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.kv .v.b{font-weight:700}
-.box{position:absolute;top:292pt;height:178pt;background:#fff;border:.8pt solid ${COL.line};border-radius:6pt;overflow:hidden}
+.box{position:absolute;top:292pt;height:178pt;background:${COL.card};border-radius:6pt;overflow:hidden}
 .tbl{width:100%;border-collapse:collapse;font-size:7.8pt}
-.tbl th{white-space:nowrap;background:#f2f0e8;color:${COL.grey};font-size:7.2pt;font-weight:700;text-align:start;height:15pt;padding:0 10pt}
+.tbl th{white-space:nowrap;background:${COL.rowAlt};color:${COL.grey};font-size:7.2pt;font-weight:700;text-align:start;height:15pt;padding:0 10pt}
 .tbl td{height:13.4pt;padding:0 10pt;white-space:nowrap}
-.tbl tr:nth-child(even) td{background:#fbfbf9}
+.tbl tr:nth-child(even) td{background:${COL.rowAlt}}
 .tbl .time{color:${COL.grey};width:60pt;direction:ltr;unicode-bidi:isolate}.tbl .task{font-weight:700;max-width:280pt;overflow:hidden;text-overflow:ellipsis}
 .tbl .res{width:80pt;font-weight:700}.tbl .res span{display:inline-flex;align-items:center;gap:4pt}
 .more{position:absolute;bottom:4pt;inset-inline-start:10pt;font-size:7pt;color:${COL.grey}}
-.item{display:flex;gap:8pt;padding:5pt 10pt;border-top:.5pt solid #edeef0}.item:first-of-type{border-top:0;margin-top:3pt}
+.item{display:flex;gap:8pt;padding:5pt 10pt;border-top:.5pt solid ${COL.line}}.item:first-of-type{border-top:0;margin-top:3pt}
 .item .body{flex:1;min-width:0}.item .tt{font-size:8.6pt;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .item .dd{font-size:7.4pt;color:${COL.grey};line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2pt}
 .tag{flex-shrink:0;align-self:flex-start;font-size:7.4pt;font-weight:700;border-radius:6pt;padding:1pt 6pt;border:.6pt solid}
 .ok{display:flex;gap:9pt;align-items:center;padding:14pt 14pt}.ok b{display:block;color:${COL.green};font-size:9.5pt}.ok span{font-size:8pt;color:${COL.grey}}
-.next{top:482pt;inset-inline-start:26pt;width:740pt;height:94pt;background:#fff;border:1pt solid ${COL.gold};border-radius:6pt;overflow:hidden}
-.next .nh{height:22pt;background:${COL.goldDark};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700}
+.next{top:482pt;inset-inline-start:26pt;width:740pt;height:94pt;background:${COL.card};border-radius:6pt;overflow:hidden}
+.next .nh{height:22pt;background:${COL.card2};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700}
 .next .cols{display:flex;height:72pt}
 .next .col{flex:1;display:flex;gap:11pt;padding:9pt 12pt 6pt 13pt;border-inline-start:.6pt solid ${COL.line}}.next .col:first-child{border-inline-start:0}
-.num{flex-shrink:0;width:22pt;height:22pt;border-radius:50%;background:${COL.gold};color:#fff;font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center}
+.num{flex-shrink:0;width:22pt;height:22pt;border-radius:50%;background:${COL.green};color:${COL.dark};font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center}
 .next .txt{font-size:8.4pt;line-height:1.3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.foot{top:588pt;inset-inline-start:26pt;width:740pt;border-top:1pt solid ${COL.gold};padding-top:5pt;display:flex;justify-content:space-between;gap:12pt;font-size:7.6pt;color:${COL.grey}}
-.foot .id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot .brand{font-weight:700;white-space:nowrap;direction:ltr}.foot .brand .p{color:${COL.goldDark}}
+.foot{top:588pt;inset-inline-start:26pt;width:740pt;border-top:1pt solid ${COL.line};padding-top:5pt;display:flex;justify-content:space-between;gap:12pt;font-size:7.6pt;color:${COL.grey}}
+.foot .id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot .brand{font-weight:700;white-space:nowrap;direction:ltr}.foot .brand .p{color:${COL.green}}
 </style></head><body>
-<div class="abs band"></div><div class="abs bandline"></div><div class="abs lines">${aiLinesSvg(672, 112, { n: 12, seed: 1132, lane: 8 })}</div>
+<div class="abs band"></div><div class="abs bandline"></div><div class="abs lines">${aiLinesSvg(672, 112, { traces: { n: 12, seed: 1132, lane: 8 }, stroke: 0.7, dot: 1.5 })}</div>
 <img class="abs logo" src="${logoUri}" alt="">
 <div class="abs title" style="font-size:${fitSize(t('Summary') + ' ' + t('Diagnostics Report'), 26, 364)}pt"><span class="w">${esc(t('Summary'))}</span> <span class="o">${esc(t('Diagnostics Report'))}</span></div>
 <div class="abs sub">${esc(t('Local-first report | Run {0} | Full task history in the TXT and JSON files', String(report.run_id || 'unknown').slice(0, 8).toUpperCase()))}</div>
@@ -164,10 +165,10 @@ ${rows.map(x => `<tr><td class="time">${clock(x.started_at)}</td><td class="task
 </tbody></table>${rows.length ? '' : `<div class="more" style="position:static;padding:8pt 10pt">${esc(t('No actions were recorded.'))}</div>`}
 ${hidden > 0 ? `<div class="more">${esc(t('+ {0} more task(s) (including skipped steps) in the TXT / JSON files.', hidden))}</div>` : ''}</div>
 <div class="box" style="inset-inline-start:484pt;width:282pt">${head('Items Requiring Attention', 'alert')}
-${uniq.length ? uniq.slice(0, 4).map(it => `<div class="item">${statusIcon(it.t, 16)}<div class="body"><div class="tt">${esc(tr(it.title))}</div><div class="dd">${esc(tr(it.detail || ''))}</div></div><span class="tag" style="color:${toneColour(it.t)};border-color:${toneColour(it.t)};background:${it.t === 'fail' ? '#fde8e8' : '#fff2d9'}">${esc(t(it.t === 'fail' ? 'Failed' : 'Warning'))}</span></div>`).join('')
+${uniq.length ? uniq.slice(0, 4).map(it => `<div class="item">${statusIcon(it.t, 16)}<div class="body"><div class="tt">${esc(tr(it.title))}</div><div class="dd">${esc(tr(it.detail || ''))}</div></div><span class="tag" style="color:${toneColour(it.t)};border-color:${toneColour(it.t)};background:${it.t === 'fail' ? '#4A2932' : '#4A402B'}">${esc(t(it.t === 'fail' ? 'Failed' : 'Warning'))}</span></div>`).join('')
   : `<div class="ok">${statusIcon('pass', 18)}<div><b>${esc(t('Nothing needs attention.'))}</b><span>${esc(t('All measured checks passed.'))}</span></div></div>`}
 ${uniq.length > 4 ? `<div class="more">${esc(t('+ {0} more in the TXT / JSON files.', uniq.length - 4))}</div>` : ''}</div>
-<div class="abs next"><div class="nh">${icon('target', 14, '#fff')}<span>${esc(t('Recommended Next Steps'))}</span></div><div class="cols">${recs.slice(0, 3).map((r, i) => `<div class="col"><span class="num">${i + 1}</span><span class="txt">${esc(r)}</span></div>`).join('')}</div></div>
+<div class="abs next"><div class="nh">${icon('target', 14, COL.cyan)}<span>${esc(t('Recommended Next Steps'))}</span></div><div class="cols">${recs.slice(0, 3).map((r, i) => `<div class="col"><span class="num">${i + 1}</span><span class="txt">${esc(r)}</span></div>`).join('')}</div></div>
 <div class="abs foot"><span class="id">${esc(t('Report ID: {0} | Generated: {1} | Device: {2}', report.run_id || 'unknown', generated, report.system?.os || t('Unknown')))}</span><span class="brand">MiPnP+ <span class="p">PRO | 1132 VETO</span></span></div>
 </body></html>`;
 }
