@@ -37,7 +37,7 @@ function logManual(type, label, result = {}) {
 function buildWindow() {
   window = new BrowserWindow({
     title: APP_NAME, width: 1400, height: 920, minWidth: 900, minHeight: 660,
-    backgroundColor: '#15171A', autoHideMenuBar: true, show: false,
+    backgroundColor: '#16181D', autoHideMenuBar: true, show: false,
     icon: path.join(__dirname, 'assets', 'app-icon.png'),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, devTools: process.argv.includes('--dev') }
   });
