@@ -53,16 +53,17 @@ test('preview version order and current-state reporting are numeric',async()=>{
   assert.equal(result.latest,'2.10.0');
 });
 
-test('local desktop-browser server serves v3 branding and bundled fonts',()=>{
+test('local browser server serves v3 branding and font resources',()=>{
   const server=fs.readFileSync(path.join(__dirname,'../browser-server.js'),'utf8');
-  assert.match(server,/'\\.webp':'image\\/webp'/);
-  assert.match(server,/'\\.ttf':'font\\/ttf'/);
-  assert.match(server,/'\\.woff2':'font\\/woff2'/);
+  for(const resource of ["'.webp':'image/webp'","'.ttf':'font/ttf'","'.woff2':'font/woff2'"]){
+    assert.ok(server.includes(resource),'Missing resource MIME: '+resource);
+  }
   const html=fs.readFileSync(path.join(__dirname,'../renderer/index.html'),'utf8');
-  assert.match(html,/\\.\\.\\/assets\\/logo\\.webp/);
+  assert.ok(html.includes('../assets/logo.webp'),'v3 emblem must appear in the renderer');
   const css=fs.readFileSync(path.join(__dirname,'../renderer/styles.css'),'utf8');
-  assert.match(css,/BarlowCondensed-Regular\\.woff2/);
-  assert.match(css,/ShareTechMono-Regular\\.woff2/);
+  for(const name of ['BarlowCondensed-Regular.woff2','ShareTechMono-Regular.woff2']){
+    assert.ok(css.includes(name),'Missing v3 font stylesheet declaration: '+name);
+  }
   for(const name of ['logo.webp','fonts/BarlowCondensed-Regular.woff2','fonts/ShareTechMono-Regular.woff2']){
     assert.ok(fs.statSync(path.join(__dirname,'../assets',name)).size>1000,name);
   }
