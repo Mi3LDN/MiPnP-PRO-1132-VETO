@@ -1,18 +1,27 @@
 'use strict';
-/** The one-page summary as HTML, for translated PDFs. Chromium prints it (main.js) so every script
+/** The one-page summary as HTML, for all desktop PDFs. Chromium prints it (main.js) so every script
  *  (Arabic, Hindi, Chinese, Japanese, Korean, Polish, Turkish…) is shaped and drawn correctly.
  *  Positions are in points and mirror core/summary-pdf.js (US Letter landscape, 792 x 612 pt).
- *  English keeps the original dependency-free PDF. */
+ *  CLI and browser exports retain the dependency-free PDF. */
 const fs = require('node:fs');
 const path = require('node:path');
 
-// Unified v3.0 industrial dark theme (aligned with core/design-tokens.json)
-const COL = { ink: '#E9EDF2', grey: '#B3BBC7', line: '#414853', paper: '#16181D', card: '#20232A', card2: '#262A33', rowAlt: '#1C1F26', dark: '#0F1115', charcoal: '#16181D', accent: '#FDBF0F', info: '#7DA2C8', green: '#58D585', amber: '#FDBF0F', red: '#FF6B75', muted: '#8993A1' };
+const { themes, typography } = require('./design-tokens.json');
+let embeddedFonts;
+function fontStyles() {
+  if (!embeddedFonts) {
+    embeddedFonts = ['BarlowCondensed-Regular', 'BarlowCondensed-Bold', 'ShareTechMono-Regular'].map(name => {
+      const data = fs.readFileSync(path.join(__dirname, '..', 'assets', 'fonts', name + '.woff2')).toString('base64');
+      const family = name.startsWith('Share') ? 'Share Tech Mono' : 'Barlow Condensed';
+      return `@font-face{font-family:"${family}";font-weight:${name.endsWith('Bold') ? 700 : 400};src:url(data:font/woff2;base64,${data}) format("woff2")}`;
+    }).join('\n');
+  }
+  return embeddedFonts;
+}
 const { aiLinesSvg } = require('./ai-lines');
 const tone = s => ['pass', 'passed', 'ready'].includes(String(s).toLowerCase()) ? 'pass'
   : ['fail', 'failed', 'incomplete'].includes(String(s).toLowerCase()) ? 'fail'
   : ['warn', 'warning', 'deferred', 'needs attention', 'cancelled'].includes(String(s).toLowerCase()) ? 'warn' : 'none';
-const toneColour = t => ({ pass: COL.green, warn: COL.amber, fail: COL.red })[t] || COL.muted;
 const esc = v => String(v ?? '').replace(/[&<>"']/g, x => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[x]));
 function clock(iso) { const d = new Date(iso); return Number.isNaN(d.getTime()) ? '--:--:--' : d.toISOString().slice(11, 19); }
 function duration(a, b) { const ms = new Date(b) - new Date(a); if (!Number.isFinite(ms) || ms < 0) return null; const s = Math.round(ms / 1000); return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`; }
@@ -27,16 +36,24 @@ const ICONS = {
   target: 'M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20zM12 7a5 5 0 1 0 0 10 5 5 0 1 0 0-10zM12 12h.1'
 };
 const icon = (name, size, col) => `<svg class="ic" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${col}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[name]}"/></svg>`;
-function statusIcon(t, size) {
-  const g = t === 'pass' ? '<path d="m7.2 12.2 3.3 3.3 6.3-6.6"/>' : t === 'fail' ? '<path d="m8.3 8.3 7.4 7.4M15.7 8.3l-7.4 7.4"/>' : t === 'warn' ? '<path d="M12 6.5v6.5M12 17h.01"/>' : '<path d="M7.5 12h9"/>';
-  return `<svg class="st" width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="${toneColour(t)}"/><g fill="none" stroke="${COL.dark}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${g}</g></svg>`;
-}
-
 // Rough text width in em: wide (CJK/Hangul) glyphs ~1em, others ~0.56em.
 const ems = s => [...String(s)].reduce((w, ch) => w + (/[\u1100-\u11ff\u2e80-\u9fff\uac00-\ud7af\uff00-\uffef]/.test(ch) ? 1 : ch === ' ' ? 0.28 : 0.56), 0);
 const fitSize = (s, max, width) => Math.max(10, Math.min(max, Math.floor((width / Math.max(1, ems(s))) * 10) / 10));
 /** @param tr translator from core/i18n.js (tr for engine text, t for templates), code for lang/dir. */
 function summaryHtml(report, L, options = {}) {
+  const light = options.theme === 'light';
+  const p = light ? themes.light : themes.dark;
+  const COL = {
+    ink: p.text, grey: p.muted, line: p.line, paper: p.bg, card: p.surface, card2: p.surface2,
+    rowAlt: p.inset, dark: light ? p.inset : p.onAccent, charcoal: p.bg, accent: p.accent,
+    info: p.info, green: p.pass, amber: p.warn, red: p.fail, muted: p.faint
+  };
+  const toneColour = t => ({ pass: COL.green, warn: COL.amber, fail: COL.red })[t] || COL.muted;
+  function statusIcon(t, size) {
+    const g = t === 'pass' ? '<path d="m7.2 12.2 3.3 3.3 6.3-6.6"/>' : t === 'fail' ? '<path d="m8.3 8.3 7.4 7.4M15.7 8.3l-7.4 7.4"/>' : t === 'warn' ? '<path d="M12 6.5v6.5M12 17h.01"/>' : '<path d="M7.5 12h9"/>';
+    return `<svg class="st" width="${size}" height="${size}" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="${toneColour(t)}"/><g fill="none" stroke="${COL.dark}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${g}</g></svg>`;
+  }
+
   const t = (s, ...a) => L.t(s, ...a), tr = s => L.tr(s);
   const statusWord = s => t(({ passed: 'Passed', pass: 'Passed', warning: 'Warning', warn: 'Warning', failed: 'Failed', fail: 'Failed', deferred: 'Deferred', skipped: 'Skipped', info: 'Info', running: 'Running' })[s] || String(s));
   const logo = options.logoPath || path.join(__dirname, '..', 'assets', 'report-logo.png');
@@ -84,18 +101,24 @@ function summaryHtml(report, L, options = {}) {
   const rows = main.map((x, i) => ({ x, i })).sort((a, b) => rank(a.x) - rank(b.x) || a.i - b.i).slice(0, 9).sort((a, b) => a.i - b.i).map(o => o.x);
   const hidden = main.length - rows.length + tasks.filter(x => x.status === 'skipped').length;
   const items = [
+    ...['camera','mic','speaker'].filter(k => report.device_tests?.[k]?.status === 'fail')
+      .map(k => ({ t: 'fail', title: t(k === 'mic' ? 'microphone' : k), detail: report.device_tests[k].detail })),
     ...checks.filter(x => x.status === 'fail').map(x => ({ t: 'fail', title: x.name, detail: x.detail })),
     ...tasks.filter(x => x.status === 'failed' && !/^(health-|post-health-)/.test(x.id)).map(x => ({ t: 'fail', title: x.label, detail: x.detail })),
     ...checks.filter(x => x.status === 'warn').map(x => ({ t: 'warn', title: x.name, detail: x.detail })),
     ...tasks.filter(x => x.status === 'warning' && !/^(health-|post-health-)/.test(x.id)).map(x => ({ t: 'warn', title: x.label, detail: x.detail })),
     ...deferred.map(d => ({ t: 'warn', title: 'Deferred', detail: d }))
   ];
-  const seen = new Set(), uniq = items.filter(i => { const k = i.title + i.detail; if (seen.has(k)) return false; seen.add(k); return true; });
+  const seen = new Set(), uniq = items.filter(i => { const k = String(i.title).toLowerCase() + i.detail; if (seen.has(k)) return false; seen.add(k); return true; });
   const recs = [...new Set([
     ...(report.triage?.actionPlan || []).map(a => tr(a.title)),
     ...checks.filter(x => ['fail', 'warn'].includes(x.status) && x.recommendation).map(x => tr(x.recommendation)),
     ...(deferred.length ? [t('Review the deferred items above, then run the recovery again.')] : [])
   ])];
+  if (!uniq.length && outcomeEn !== 'Ready') {
+    uniq.push({ t: 'warn', title: outcome, detail: report.error || t('Review the items marked for attention above, then run the recovery again.') });
+  }
+  if (uniq.length && !recs.length) recs.push(t('Review the items marked for attention above, then run the recovery again.'));
   if (!recs.length) recs.push(t('No action needed. Join your Zoom meeting as normal.'));
   if (recs.length < 3) recs.push(t('Re-run diagnostics after any change to confirm a Ready status.'));
   if (recs.length < 3 && score !== 100) recs.push(t('Keep this report in case Zoom Support asks for it.'));
@@ -108,8 +131,9 @@ function summaryHtml(report, L, options = {}) {
   const generated = `${String(report.finished_at || report.started_at || '').slice(0, 10)} ${clock(report.finished_at || report.started_at)} UTC`;
 
   return `<!doctype html><html lang="${esc(L.code)}" dir="${L.dir}"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'">
 <style>
+${fontStyles()}
 @page{size:11in 8.5in;margin:0}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:792pt;height:612pt;overflow:hidden}
@@ -121,7 +145,7 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 [dir=rtl] .lines{left:0;transform:scaleX(-1)}
 .logo{top:10pt;inset-inline-start:26pt;width:92pt;height:92pt}
 .title{top:30pt;inset-inline-start:134pt;font-size:26pt;font-weight:700;line-height:1.1;white-space:nowrap;padding-bottom:4pt}
-.title .w{color:#fff}.title .o{color:${COL.accent}}
+.title .w{color:${COL.ink}}.title .o{color:${light ? p.warn : p.accent}}
 .sub{top:84pt;inset-inline-start:134pt;font-size:8pt;color:${COL.muted};white-space:nowrap}
 .banner{top:22pt;inset-inline-start:512pt;width:254pt;height:66pt;border-radius:10pt;background:${COL.card};display:flex;align-items:center;gap:9pt;padding:0 14pt}
 .banner .mid{flex:1;min-width:0}.banner .lbl{font-size:7.6pt;font-weight:700;color:${COL.muted};letter-spacing:.8pt;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -129,7 +153,7 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 .banner .sc{text-align:end;flex-shrink:0}.banner .sc .scn{font-size:15pt;font-weight:700;margin-top:3pt;white-space:nowrap}
 .explain{top:124pt;inset-inline-start:26pt;width:740pt;font-size:9.5pt;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card{position:absolute;top:146pt;width:176pt;height:132pt;background:${COL.card};border-radius:6pt;overflow:hidden}
-.sh{height:24pt;background:${COL.card2};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700;white-space:nowrap;overflow:hidden}
+.sh{height:24pt;background:${COL.card2};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:${COL.ink};font-size:10.5pt;font-weight:700;white-space:nowrap;overflow:hidden}
 .ic{flex-shrink:0}.st{flex-shrink:0}
 .kv{display:flex;align-items:center;gap:5pt;height:19pt;margin:0 8pt;border-top:.5pt solid ${COL.line};font-size:7.6pt}
 .kv:first-of-type{border-top:0;margin-top:5pt}
@@ -143,19 +167,22 @@ body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Hel
 .tbl .time{color:${COL.grey};width:60pt;direction:ltr;unicode-bidi:isolate}.tbl .task{font-weight:700;max-width:280pt;overflow:hidden;text-overflow:ellipsis}
 .tbl .res{width:80pt;font-weight:700}.tbl .res span{display:inline-flex;align-items:center;gap:4pt}
 .more{position:absolute;bottom:4pt;inset-inline-start:10pt;font-size:7pt;color:${COL.grey}}
-.item{display:flex;gap:8pt;padding:5pt 10pt;border-top:.5pt solid ${COL.line}}.item:first-of-type{border-top:0;margin-top:3pt}
+.item{display:flex;gap:8pt;padding:2pt 10pt;border-top:.5pt solid ${COL.line}}.item:first-of-type{border-top:0;margin-top:3pt}
 .item .body{flex:1;min-width:0}.item .tt{font-size:8.6pt;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.item .dd{font-size:7.4pt;color:${COL.grey};line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:2pt}
-.tag{flex-shrink:0;align-self:flex-start;font-size:7.4pt;font-weight:700;border-radius:6pt;padding:1pt 6pt;border:.6pt solid}
+.item .dd{font-size:7.4pt;color:${COL.grey};line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1pt}
+.tag{display:inline-flex;align-items:center;justify-content:center;flex:0 0 58.5pt;width:58.5pt;height:15pt;align-self:flex-start;font-size:7.4pt;font-weight:700;line-height:1;white-space:nowrap;text-transform:uppercase;border-radius:7.5pt;border:.6pt solid}
 .ok{display:flex;gap:9pt;align-items:center;padding:14pt 14pt}.ok b{display:block;color:${COL.green};font-size:9.5pt}.ok span{font-size:8pt;color:${COL.grey}}
 .next{top:482pt;inset-inline-start:26pt;width:740pt;height:94pt;background:${COL.card};border-radius:6pt;overflow:hidden}
-.next .nh{height:22pt;background:${COL.card2};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:#fff;font-size:10.5pt;font-weight:700}
+.next .nh{height:22pt;background:${COL.card2};display:flex;align-items:center;gap:7pt;padding:0 9pt;color:${COL.ink};font-size:10.5pt;font-weight:700}
 .next .cols{display:flex;height:72pt}
 .next .col{flex:1;display:flex;gap:11pt;padding:9pt 12pt 6pt 13pt;border-inline-start:.6pt solid ${COL.line}}.next .col:first-child{border-inline-start:0}
 .num{flex-shrink:0;width:22pt;height:22pt;border-radius:50%;background:${COL.green};color:${COL.dark};font-weight:700;font-size:11pt;display:flex;align-items:center;justify-content:center}
 .next .txt{font-size:8.4pt;line-height:1.3;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .foot{top:588pt;inset-inline-start:26pt;width:740pt;border-top:1pt solid ${COL.line};padding-top:5pt;display:flex;justify-content:space-between;gap:12pt;font-size:7.6pt;color:${COL.grey}}
-.foot .id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot .brand{font-weight:700;white-space:nowrap;direction:ltr}.foot .brand .p{color:${COL.green}}
+.foot .id{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.foot .brand{font-weight:700;white-space:nowrap;direction:ltr}.foot .brand .p{color:inherit}
+body{font-family:${typography.ui}}
+.title,.sh,.nh,.lbl,.time,.scn,.num{font-family:${typography.display}}
+.card,.box,.banner,.next{border-radius:4.5pt;box-shadow:inset 0 0 0 .6pt ${COL.line}}
 </style></head><body>
 <div class="abs band"></div><div class="abs bandline"></div><div class="abs lines">${aiLinesSvg(672, 112, { traces: { n: 12, seed: 1132, lane: 8 }, stroke: 0.7, dot: 1.5 })}</div>
 <img class="abs logo" src="${logoUri}" alt="">
@@ -170,7 +197,7 @@ ${rows.map(x => `<tr><td class="time">${clock(x.started_at)}</td><td class="task
 </tbody></table>${rows.length ? '' : `<div class="more" style="position:static;padding:8pt 10pt">${esc(t('No actions were recorded.'))}</div>`}
 ${hidden > 0 ? `<div class="more">${esc(t('+ {0} more task(s) (including skipped steps) in the TXT / JSON files.', hidden))}</div>` : ''}</div>
 <div class="box" style="inset-inline-start:484pt;width:282pt">${head('Items Requiring Attention', 'alert')}
-${uniq.length ? uniq.slice(0, 4).map(it => `<div class="item">${statusIcon(it.t, 16)}<div class="body"><div class="tt">${esc(tr(it.title))}</div><div class="dd">${esc(tr(it.detail || ''))}</div></div><span class="tag" style="color:${toneColour(it.t)};border-color:${toneColour(it.t)};background:${it.t === 'fail' ? '#4A2932' : '#4A402B'}">${esc(t(it.t === 'fail' ? 'Failed' : 'Warning'))}</span></div>`).join('')
+${uniq.length ? uniq.slice(0, 4).map(it => `<div class="item">${statusIcon(it.t, 16)}<div class="body"><div class="tt">${esc(tr(it.title))}</div><div class="dd">${esc(tr(it.detail || ''))}</div></div><span class="tag" style="color:${toneColour(it.t)};border-color:${toneColour(it.t)};background:${light ? p.inset : it.t === 'fail' ? '#4A2932' : '#4A402B'}">${esc(t(it.t === 'fail' ? 'Failed' : 'Warning'))}</span></div>`).join('')
   : `<div class="ok">${statusIcon('pass', 18)}<div><b>${esc(t('Nothing needs attention.'))}</b><span>${esc(t('All measured checks passed.'))}</span></div></div>`}
 ${uniq.length > 4 ? `<div class="more">${esc(t('+ {0} more in the TXT / JSON files.', uniq.length - 4))}</div>` : ''}</div>
 <div class="abs next"><div class="nh">${icon('target', 14, COL.accent)}<span>${esc(t('Recommended Next Steps'))}</span></div><div class="cols">${recs.slice(0, 3).map((r, i) => `<div class="col"><span class="num">${i + 1}</span><span class="txt">${esc(r)}</span></div>`).join('')}</div></div>

@@ -344,7 +344,7 @@ test('v3.0: unified design tokens, clean website hygiene, extension parity, and 
   assert.equal(tokens.themes.dark.bg, '#16181D');
 
   const manifest = JSON.parse(fs.readFileSync(path.join(root, 'browser-extension', 'chromium', 'manifest.json'), 'utf8'));
-  assert.equal(manifest.version, '3.0.0');
+  assert.equal(manifest.version, require('../package.json').version);
   const popup = fs.readFileSync(path.join(root, 'browser-extension', 'chromium', 'popup.html'), 'utf8');
   assert.match(popup, /#16181D/);
   assert.match(popup, /#FDBF0F/);

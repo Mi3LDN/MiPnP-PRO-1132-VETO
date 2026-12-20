@@ -29,7 +29,7 @@ test('local browser app serves real diagnostics, secured APIs and PDF reports', 
     const r=await fetch(base+'api/'+op+'?t='+secret,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
     const data=await r.json();assert.ok(r.ok,JSON.stringify(data));return data.result;
   };
-  const bootstrap=await call('bootstrap');assert.equal(bootstrap.appVersion,'3.0.0');
+  const bootstrap=await call('bootstrap');assert.equal(bootstrap.appVersion,require('../package.json').version);
   assert.equal(bootstrap.settings.automaticSafeMaintenance,false);
   const result=await call('run:start');assert.ok(result.run_id);assert.ok(result.tasks.length>=12);
   assert.ok(['Ready','Needs attention','Deferred','Incomplete'].includes(result.outcome));
