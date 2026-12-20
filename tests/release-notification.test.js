@@ -55,8 +55,10 @@ test('preview version order and current-state reporting are numeric',async()=>{
 
 test('local browser server serves v3 branding and font resources',()=>{
   const server=fs.readFileSync(path.join(__dirname,'../browser-server.js'),'utf8');
-  for(const resource of ["'.webp':'image/webp'","'.ttf':'font/ttf'","'.woff2':'font/woff2'"]){
-    assert.ok(server.includes(resource),'Missing resource MIME: '+resource);
+  for(const [extension,type] of [['.webp','image/webp'],['.ttf','font/ttf'],['.woff2','font/woff2']]){
+    // Ignore spacing differences in v3's multiline MIME map.
+    const expression=new RegExp("'"+extension.replace('.',String.fromCharCode(92)+'.')+"'"+String.fromCharCode(92)+"s*:"+String.fromCharCode(92)+"s*'"+type+"'");
+    assert.match(server,expression,'Missing resource MIME: '+extension);
   }
   const html=fs.readFileSync(path.join(__dirname,'../renderer/index.html'),'utf8');
   assert.ok(html.includes('../assets/logo.webp'),'v3 emblem must appear in the renderer');
