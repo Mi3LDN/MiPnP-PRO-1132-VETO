@@ -53,13 +53,20 @@ test('preview version order and current-state reporting are numeric',async()=>{
   assert.equal(result.latest,'2.10.0');
 });
 
-test('local desktop-browser server registers its image and bundled font types',()=>{
-  const text=fs.readFileSync(path.join(__dirname,'../browser-server.js'),'utf8');
-  assert.match(text,/'\.webp':'image\/webp'/);
-  assert.match(text,/'\.ttf':'font\/ttf'/);
+test('local browser server serves v3 branding and font resources',()=>{
+  const server=fs.readFileSync(path.join(__dirname,'../browser-server.js'),'utf8');
+  for(const [extension,type] of [['.webp','image/webp'],['.ttf','font/ttf'],['.woff2','font/woff2']]){
+    // Ignore spacing differences in v3's multiline MIME map.
+    const expression=new RegExp("'"+extension.replace('.',String.fromCharCode(92)+'.')+"'"+String.fromCharCode(92)+"s*:"+String.fromCharCode(92)+"s*'"+type+"'");
+    assert.match(server,expression,'Missing resource MIME: '+extension);
+  }
   const html=fs.readFileSync(path.join(__dirname,'../renderer/index.html'),'utf8');
-  assert.match(html,/theme-logo-light\.webp/);
-  assert.match(html,/theme-logo-dark\.webp/);
+  assert.ok(html.includes('../assets/logo.webp'),'v3 emblem must appear in the renderer');
   const css=fs.readFileSync(path.join(__dirname,'../renderer/styles.css'),'utf8');
-  assert.match(css,/JetBrainsMono-Regular\.ttf/);
+  for(const name of ['BarlowCondensed-Regular.woff2','ShareTechMono-Regular.woff2']){
+    assert.ok(css.includes(name),'Missing v3 font stylesheet declaration: '+name);
+  }
+  for(const name of ['logo.webp','fonts/BarlowCondensed-Regular.woff2','fonts/ShareTechMono-Regular.woff2']){
+    assert.ok(fs.statSync(path.join(__dirname,'../assets',name)).size>1000,name);
+  }
 });

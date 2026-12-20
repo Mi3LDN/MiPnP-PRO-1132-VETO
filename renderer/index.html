@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#16181D">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>1132 VETO by MiPnP+ PRO</title><link rel="stylesheet" href="./styles.css">
+<title>MiPnP+ PRO 1132 VETO — Zoom Health Check</title><link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg">
@@ -16,34 +16,37 @@
   <symbol id="i-latency" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8.5"/><path d="M12 13l4-4M12 2.5v2M9 2.5h6"/></symbol>
   <symbol id="i-jitter" viewBox="0 0 24 24"><path d="M2 12h3l2-5 3 10 3-8 2 5 2-2h5"/></symbol>
   <symbol id="i-bandwidth" viewBox="0 0 24 24"><path d="M4 18a10 10 0 0 1 16 0"/><path d="M12 18l4.5-6"/><circle cx="12" cy="18" r="1.3"/></symbol>
+  <symbol id="i-clock-skew" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-tls-issuer" viewBox="0 0 24 24"><path d="M12 2 20 6v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6l8-4z"/><rect x="9" y="10" width="6" height="5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></symbol>
+  <symbol id="i-media-udp" viewBox="0 0 24 24"><path d="M4 8.5c4.5-4.5 11.5-4.5 16 0M7.5 12c2.5-2.5 6.5-2.5 9 0M11 15.5a1.5 1.5 0 0 1 2 0"/><circle cx="12" cy="18.5" r="1" fill="currentColor"/></symbol>
   <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="2"/><path d="m6 9 4 3-4 3M12 16h6"/></symbol>
   <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
   <symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 18v3h16v-3"/></symbol>
   <symbol id="gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m12 2 2 2 3-.6 1 3 3 1-.5 3 1.5 2-1.5 2 .5 3-3 1-1 3-3-.6-2 2-2-2-3 .6-1-3-3-1 .5-3L2 12l1.5-2L3 7l3-1 1-3 3 .6z"/></symbol>
+  <symbol id="history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M17 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h3"/></symbol>
   <symbol id="camera" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></symbol>
-  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3.5M8.5 21.5h7"/></symbol>
-  <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9.5h4l5-4.5v14l-5-4.5H3z"/><path d="M15.5 9a4 4 0 0 1 0 6M18.5 6a8 8 0 0 1 0 12"/></symbol>
-  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 2 21h20zM12 9v5m0 3v.1"/></symbol>
-  <symbol id="expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-  <symbol id="help" viewBox="0 0 24 24"><path d="M9.2 9a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.1v.6"/><path d="M12 17.6v.1" stroke-width="2.6"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5 10.5a7 7 0 0 0 14 0M12 17.5V21M8.5 21h7"/></symbol>
+  <symbol id="speaker" viewBox="0 0 24 24"><path d="M4 9.5h4l5-4v13l-5-4H4zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+  <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2-2.5 3.6"/><circle cx="12" cy="17.2" r=".7" fill="currentColor"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><path d="M12 3 21 19H3zM12 9.5v4.5"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></symbol>
+  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l2.5-6 4 12 3-7 2 1H22"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/></symbol>
   <symbol id="backup" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
-  <symbol id="sliders" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
-  <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h4l3-7 4 14 3-7h6"/></symbol>
-  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20v-7M10 20V8M16 20v-9M21 20V4"/></symbol>
-  <!-- generic platform icons (swap in official marks here if you hold the rights to use them) -->
+  <symbol id="expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="os-mac" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 18.5h20l-1.2 1.5H3.2z"/></symbol>
   <symbol id="os-darwin" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="11" rx="1.5"/><path d="M2 18.5h20l-1.2 1.5H3.2z"/></symbol>
+  <symbol id="os-win" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
   <symbol id="os-win32" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4"/></symbol>
-  <symbol id="os-linux" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="15" rx="1.5"/><path d="m6.5 9 3 2.5-3 2.5M11.5 14.5h5"/></symbol>
+  <symbol id="os-linux" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></symbol>
   <symbol id="os-web" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></symbol>
-  <!-- preflight check icons -->
   <symbol id="i-install" viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="2.5"/><path d="m16 10.5 6-3.5v10l-6-3.5"/></symbol>
-  <symbol id="i-zoom-update" viewBox="0 0 24 24"><path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/></symbol>
+  <symbol id="i-zoom-update" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"/></symbol>
   <symbol id="i-dns" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16 0 19M12 2.5c-3 3-3 16 0 19"/></symbol>
-  <symbol id="i-secure" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5M12 15v2.5"/></symbol>
-  <symbol id="i-running" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 14.5a5 5 0 0 1 5 5"/></symbol>
-  <symbol id="i-storage" viewBox="0 0 24 24"><rect x="2.5" y="13" width="19" height="7" rx="1.5"/><path d="M4.5 13 7 4h10l2.5 9M17 16.5h.1"/></symbol>
+  <symbol id="i-secure" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="11" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+  <symbol id="i-running" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
+  <symbol id="i-storage" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 14h18M16 17h2"/></symbol>
   <symbol id="i-memory" viewBox="0 0 24 24"><rect x="2.5" y="7" width="19" height="10" rx="1"/><path d="M6.5 10v4M10.5 10v4M14.5 10v4M18 10v4M5 17v3M19 17v3"/></symbol>
   <symbol id="i-cache" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="5" rx="1"/><path d="M4 9v10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V9M10 13h4"/></symbol>
   <symbol id="i-os-support" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="1.5"/><path d="M8.5 20.5h7M12 16.5v4M8.5 10l2.5 2.5 4.5-4.5"/></symbol>
@@ -52,38 +55,51 @@
   <symbol id="i-recording-space" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="4" fill="currentColor"/></symbol>
   <symbol id="i-ram-target" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
   <symbol id="i-cpu-target" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></symbol>
-  <!-- status discs (explicit colours) -->
+  <!-- 4-state status discs -->
   <symbol id="st-pass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#58D585"/><path d="m7 12.3 3.3 3.3L17.2 8.6" fill="none" stroke="#0F1115" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="st-warn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FDBF0F"/><path d="M12 7v6" fill="none" stroke="#0F1115" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="16.5" r="1.4" fill="#0F1115" stroke="none"/></symbol>
+  <symbol id="st-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#7DA2C8"/><path d="M12 11v6" fill="none" stroke="#0F1115" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.3" fill="#0F1115" stroke="none"/></symbol>
   <symbol id="st-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#FF6B75"/><path d="m8 8 8 8M16 8l-8 8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></symbol>
   <symbol id="st-pending" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="3 3.2"/></symbol>
 </svg>
 <div class="app-shell">
+  <div class="header-wrap">
   <header class="header">
     <div class="brand">
-      <img src="../assets/theme-logo-dark.webp" alt="1132 VETO emblem" class="brand-mark brand-mark-dark"><img src="../assets/theme-logo-light.webp" alt="" aria-hidden="true" class="brand-mark brand-mark-light">
-      <div class="brand-text" translate="no"><span class="wm-line"><span class="wm-plate">1132 VETO</span></span><span class="brand-byline">by <span class="wm-mi">MiPnP+</span> <span class="wm-pro">PRO</span></span><svg class="brand-tag" viewBox="0 0 236 15" preserveAspectRatio="none" role="img" aria-label="Autonomous Recovery Engine"><text x="0" y="12" textLength="236" lengthAdjust="spacingAndGlyphs" letter-spacing="1.2">AUTONOMOUS RECOVERY ENGINE</text></svg></div>
+      <img src="../assets/logo.webp" alt="MiPnP+ PRO 1132 VETO emblem" class="brand-mark">
+      <div class="brand-text" translate="no">
+        <span class="brand-byline"><span class="wm-mi">MiPnP+</span><svg class="wm-pro-badge" viewBox="0 0 43 17" role="img" aria-label="PRO"><defs><mask id="pro-cutout"><rect width="43" height="17" rx="2" fill="#fff"/><text x="21.5" y="13.2" text-anchor="middle" font-family="'Share Tech Mono', monospace" font-weight="400" font-size="14.5" letter-spacing="0.6" fill="#000">PRO</text></mask></defs><rect width="43" height="17" rx="2" fill="#FFFFFF" mask="url(#pro-cutout)"/></svg></span>
+        <span class="wm-line"><span class="wm-1132">1132</span><span class="wm-veto">VETO</span></span>
+        <span class="brand-tag"><span>ZOOM</span><span>HEALTH</span><span>CHECK</span></span>
+      </div>
     </div>
     <div class="header-right">
       <div class="os-info" id="os-info" title="Detected operating system and processor"><div><strong><svg class="os-icon"><use id="os-icon-use" href="#os-web"/></svg><img id="os-brand" class="os-brand" alt="" hidden><span id="os-name">Detecting device…</span></strong><small id="os-cpu">&nbsp;</small></div></div>
-      <span class="build-number" id="build-number">v2.5.0</span>
+      <span class="build-number" id="build-number">v3.0.0</span>
+      <button class="round-btn" id="history-button" aria-label="Run history" title="Run history"><svg><use href="#history"/></svg></button>
       <button class="round-btn help-btn" id="help-button" aria-label="Help" title="Help"><svg><use href="#help"/></svg></button>
       <button class="round-btn settings-btn" id="settings-button" aria-label="Toggle app settings" title="Settings"><svg><use href="#gear"/></svg></button>
     </div>
   </header>
+  </div>
   <main>
     <div class="browser-notice" id="browser-notice" hidden><svg><use href="#alert"/></svg><div data-i18n-html><strong>Browser monitor mode — read-only.</strong> Native Zoom repairs and operating-system authorisation require the installed desktop app. This website cannot safely perform every desktop repair step.</div></div>
     <section class="hero panel" aria-label="Recovery control centre">
       <div class="hero-main">
         <div class="eyebrow"><span class="led" id="led"></span><span id="engine-status">SYSTEM STANDBY</span><span id="run-ref">NOT STARTED</span></div>
         <h1 id="hero-heading" data-dyn>Full Zoom recovery.<br><span>One controlled process.</span></h1>
-        <p id="hero-description">MiPnP+ PRO closes Zoom, runs a full preflight, applies the repairs you approve, and writes a complete report. Every action is logged.</p>
+        <p id="hero-description">MiPnP+ PRO 1132 VETO checks your device, clock, TLS chain, and Zoom media path, correlates root causes, applies approved repairs safely, and writes a complete report.</p>
         <div class="hero-buttons"><button class="primary start-btn glow" id="run-button"><svg id="run-icon"><use href="#play"/></svg><span id="run-label">Start Complete Recovery</span></button><button id="stop-button" class="secondary" hidden><svg><use href="#stop"/></svg>Stop safely</button></div>
-        <div class="live-feed" aria-live="polite"><div class="live-line" id="live-line"><span class="live-dot"></span><span id="live-text">Ready. Press Start Complete Recovery to choose this run’s automations.</span></div><div class="live-automations" id="live-automations" data-dyn></div></div>
+        <div class="live-feed" aria-live="polite"><div class="live-line" id="live-line"><span class="live-dot"></span><span id="live-text">Ready. Press Start Complete Recovery to choose a profile or automations.</span></div><div class="live-automations" id="live-automations" data-dyn></div></div>
       </div>
       <div class="meter-wrap"><div class="meter" id="meter" data-tone="none"><span id="readiness-score">—</span><small>READINESS</small></div><div class="meter-caption" id="result-status">Awaiting preflight</div></div>
       <div class="progress-section"><div class="progress-head"><span id="current-task">No task in progress</span><span id="progress-label">0%</span></div><div id="progress-track" class="progress-track" data-tone="fail" role="progressbar" aria-label="Workflow progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div></div>
     </section>
-    <section class="preflight panel" aria-label="System preflight"><div class="section-head"><h2><svg><use href="#shield"/></svg> Live preflight</h2><span class="micro-label">DETECTED CONDITIONS</span></div><div class="checks" id="preflight-checks" data-dyn></div></section>
+    <section class="preflight panel" aria-label="System preflight">
+      <div class="section-head"><h2><svg><use href="#shield"/></svg> Live preflight</h2><span class="micro-label">CLICK ANY CHECK TO INSPECT</span></div>
+      <div class="checks" id="preflight-checks" data-dyn></div>
+      <div class="check-inspector" id="check-inspector" data-dyn hidden></div>
+    </section>
     <section class="console panel" aria-label="Integrated execution console">
       <div class="section-head console-head"><div><div class="micro-label gold-text">LIVE ACTIVITY</div><h2><svg><use href="#terminal"/></svg> Built-in process console</h2></div><div class="tools"><input id="log-search" type="search" placeholder="Search tasks" aria-label="Search tasks"><select id="log-filter" aria-label="Filter tasks"><option value="all">All statuses</option><option value="passed">Passed</option><option value="warning">Warnings</option><option value="deferred">Deferred</option><option value="skipped">Skipped</option><option value="failed">Failed</option><option value="running">Running</option></select><button class="icon-btn" id="copy-console" aria-label="Copy console" title="Copy console"><svg><use href="#copy"/></svg></button></div></div>
       <div class="console-labels"><span>STARTED</span><span>STATUS</span><span>TASK &amp; RESULT</span><span>DURATION</span></div>
@@ -91,7 +107,8 @@
       <footer class="console-footer"><span><span class="led small"></span> <span>LOCAL AUDIT · EVERY TASK RECORDED</span></span><span id="event-count">0 TASKS</span></footer>
     </section>
     <section class="report panel" aria-label="End of run diagnostic summary"><div class="section-head"><h2><svg><use href="#check"/></svg> Final diagnostic summary</h2><span id="report-badge" class="report-state">AWAITING RUN</span></div>
-      <div class="report-top"><div class="report-result"><strong id="report-outcome">Not yet assessed</strong><p id="report-explanation">The end-of-run result will appear here, with every changed setting, verification outcome, deferred step and backup reference.</p></div></div>
+      <div class="report-top"><div class="report-result"><strong id="report-outcome">Not yet assessed</strong><p id="report-explanation">The end-of-run result will appear here, with root-cause triage, verification outcomes, deferred steps, and backup references.</p></div></div>
+      <div id="triage-panel" data-dyn class="triage-panel" hidden></div>
       <div class="summary-cards">
         <div class="summary-card"><svg class="sc-icon"><use id="sum-os-icon" href="#os-web"/></svg><div><span class="sc-label">SYSTEM</span><strong id="sum-system">—</strong><small id="sum-system-sub">—</small></div></div>
         <div class="summary-card"><svg class="sc-icon"><use href="#camera"/></svg><div><span class="sc-label">ZOOM</span><strong id="sum-zoom">—</strong><small id="sum-zoom-sub">—</small></div></div>
@@ -101,35 +118,98 @@
       <div id="summary-findings" data-dyn class="findings" hidden></div>
     </section>
     <details class="extras panel" id="advanced-details"><summary><span><svg><use href="#gear"/></svg> Advanced controls, recovery &amp; device tests</span><svg class="expand"><use href="#expand"/></svg></summary>
-      <div class="extras-body"><div class="extras-grid"><div><h3><svg><use href="#sliders"/></svg> Default automations</h3><p class="hint">All are ticked by default. Before every run you'll see these again and can untick any for that run.</p>
-        <label class="switch-row"><span><strong>Close Zoom before starting</strong><small>Zoom is asked to quit first. A meeting in progress will end.</small></span><input id="pref-close" type="checkbox"></label>
-        <label class="switch-row"><span><strong>Install official Zoom updates</strong><small>Only installers signed by Zoom are opened. Managed-system policies are respected.</small></span><input id="pref-updates" type="checkbox"></label>
-        <label class="switch-row"><span><strong>Reversible cache refresh</strong><small>Temporary cache moved to a recovery snapshot. Recordings and sign-in data excluded.</small></span><input id="pref-cache" type="checkbox"></label>
-        <label class="switch-row"><span><strong>Advanced Zoom state refresh</strong><small>Resets Zoom's local settings. Signs you out of Zoom; full backup kept.</small></span><input id="pref-deep" type="checkbox"></label>
-        <label class="switch-row"><span><strong>Start Zoom when finished</strong><small>Normal Zoom launch; never a bypass or forced session restart.</small></span><input id="pref-launch" type="checkbox"></label></div>
-        <div><h3><svg><use href="#backup"/></svg> Recovery snapshots</h3><div id="backups" data-dyn class="backup-list">None yet. State changes are backed up before execution.</div>
-        <h3><svg><use href="#os-web"/></svg> Chromium extension</h3><p class="hint">Included with MiPnP+ PRO for Chrome, Edge and Brave. It clears Zoom-only cookies and site storage when you press it.</p>
-        <div class="ext-row"><button class="secondary" id="open-extension"><svg><use href="#download"/></svg>Open extension folder</button></div>
-        <ol class="ext-steps"><li data-i18n-html>In your browser, open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>).</li><li data-i18n-html>Turn on <strong>Developer mode</strong>.</li><li data-i18n-html>Choose <strong>Load unpacked</strong> and select the folder that opened.</li></ol>
-        <h3><svg><use href="#pulse"/></svg> Device tests</h3><p class="hint">Camera and microphone only switch on when you press them. Press again to stop.</p>
-        <div class="device-actions"><button id="test-camera" class="device-btn" aria-label="Test camera" aria-pressed="false" title="Camera"><svg><use href="#camera"/></svg></button><button id="test-mic" class="device-btn" aria-label="Test microphone" aria-pressed="false" title="Microphone"><svg><use href="#mic"/></svg></button><button id="test-speaker" class="device-btn" aria-label="Play speaker test tone" aria-pressed="false" title="Speaker"><svg><use href="#speaker"/></svg></button></div>
-        <video id="camera-preview" autoplay muted playsinline hidden></video><div class="mic-meter"><div id="mic-value"></div></div><div class="speaker-confirm" id="speaker-confirm" hidden><span>Did you hear the test tone?</span><button class="secondary" id="speaker-yes">Yes</button><button class="secondary" id="speaker-no">No</button></div><span id="media-message" class="hint">Media devices are closed. Results are saved and added to your next report.</span></div></div></div>
+      <div class="extras-body">
+        <div class="extras-tabs" role="tablist" aria-label="Advanced tools">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="snapshots">Recovery snapshots</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="devices">Device check studio</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="defaults">Automation defaults</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="extension">Chromium extension</button>
+        </div>
+        <div class="tab-pane active" id="tab-snapshots" role="tabpanel">
+          <h3><svg><use href="#backup"/></svg> Recovery snapshots</h3>
+          <p class="hint">Every cache or state change is backed up atomically before moving files. Newer files are never overwritten.</p>
+          <div id="backups" data-dyn class="backup-list">None yet. State changes are backed up before execution.</div>
+        </div>
+        <div class="tab-pane" id="tab-devices" role="tabpanel" hidden>
+          <h3><svg><use href="#pulse"/></svg> Device check studio</h3>
+          <p class="hint">Run the 4-second automated check (camera frame, microphone signal, and speaker-to-mic loopback) or test individual devices below.</p>
+          <div class="device-actions"><button type="button" id="test-all-devices" class="secondary device-auto-btn"><svg><use href="#pulse"/></svg><span id="test-all-label">Run Automated Device Test</span></button><button id="test-camera" class="device-btn" aria-label="Test camera" aria-pressed="false" title="Camera"><svg><use href="#camera"/></svg></button><button id="test-mic" class="device-btn" aria-label="Test microphone" aria-pressed="false" title="Microphone"><svg><use href="#mic"/></svg></button><button id="test-speaker" class="device-btn" aria-label="Play speaker test tone" aria-pressed="false" title="Speaker"><svg><use href="#speaker"/></svg></button></div>
+          <div class="device-auto-grid" id="device-auto-grid" data-dyn>
+            <div class="device-card" data-dev="camera"><span class="dc-head"><svg><use href="#camera"/></svg><strong>Camera</strong><span class="dc-state" id="dc-state-camera">NOT TESTED</span></span><small id="dc-detail-camera">Checks live video resolution and closed privacy shutter.</small></div>
+            <div class="device-card" data-dev="mic"><span class="dc-head"><svg><use href="#mic"/></svg><strong>Microphone</strong><span class="dc-state" id="dc-state-mic">NOT TESTED</span></span><small id="dc-detail-mic">Checks unmuted input stream and live audio level.</small></div>
+            <div class="device-card" data-dev="speaker"><span class="dc-head"><svg><use href="#speaker"/></svg><strong>Speaker</strong><span class="dc-state" id="dc-state-speaker">NOT TESTED</span></span><small id="dc-detail-speaker">Plays a short dual-tone chirp and verifies acoustic loopback.</small></div>
+          </div>
+          <video id="camera-preview" autoplay muted playsinline hidden></video><div class="mic-meter"><div id="mic-value"></div></div><div class="speaker-confirm" id="speaker-confirm" hidden><span>Did you hear the test tone? (Headphones will not trigger mic loopback.)</span><button class="secondary" id="speaker-yes">Yes</button><button class="secondary" id="speaker-no">No</button></div><span id="media-message" class="hint">Media devices are closed. Results are saved and added to your next report.</span>
+        </div>
+        <div class="tab-pane" id="tab-defaults" role="tabpanel" hidden>
+          <h3><svg><use href="#sliders"/></svg> Default automations</h3>
+          <p class="hint">All automations are enabled by default. You can still review and untick anything in the start prompt before recovery begins.</p>
+          <label class="switch-row"><span><strong>Automated camera, mic &amp; speaker check</strong><small>Briefly verifies live camera frame, mic signal, and speaker loopback before starting (~4s; camera light turns on briefly).</small></span><input id="pref-devices" type="checkbox"></label>
+          <label class="switch-row"><span><strong>Close Zoom before starting</strong><small>Zoom is asked to quit first. A meeting in progress is protected unless you choose to end it.</small></span><input id="pref-close" type="checkbox"></label>
+          <label class="switch-row"><span><strong>Install official Zoom updates</strong><small>Only installers signed by Zoom are opened. Managed-system policies are respected.</small></span><input id="pref-updates" type="checkbox"></label>
+          <label class="switch-row"><span><strong>Reversible cache refresh</strong><small>Temporary cache moved to a recovery snapshot. Recordings and sign-in data excluded.</small></span><input id="pref-cache" type="checkbox"></label>
+          <label class="switch-row"><span><strong>Advanced Zoom state refresh</strong><small>Resets Zoom's local settings and signs you out. Full recovery snapshot kept.</small></span><input id="pref-deep" type="checkbox"></label>
+          <label class="switch-row"><span><strong>Start Zoom when finished</strong><small>Normal Zoom launch; never a bypass or forced session restart.</small></span><input id="pref-launch" type="checkbox"></label>
+        </div>
+        <div class="tab-pane" id="tab-extension" role="tabpanel" hidden>
+          <h3><svg><use href="#os-web"/></svg> Chromium extension</h3>
+          <p class="hint">Included with MiPnP+ PRO 1132 VETO for Chrome, Edge and Brave. It clears Zoom-only cookies and site storage when you press it.</p>
+          <div class="ext-row"><button class="secondary" id="open-extension"><svg><use href="#download"/></svg>Open extension folder</button></div>
+          <ol class="ext-steps"><li data-i18n-html>In your browser, open <code>chrome://extensions</code> (Edge: <code>edge://extensions</code>).</li><li data-i18n-html>Turn on <strong>Developer mode</strong>.</li><li data-i18n-html>Choose <strong>Load unpacked</strong> and select the folder that opened.</li></ol>
+        </div>
+      </div>
     </details>
   </main>
-  <footer class="foot"><span><span translate="no"><span class="wm-mi">MiPnP+</span> <span class="wm-pro">PRO</span></span> · <span>INDEPENDENT ZOOM READINESS UTILITY</span></span><span><span>LOCAL-FIRST</span> <span class="gold-text">◆</span> <span>NO ACCOUNT-RESTRICTION BYPASS</span></span></footer>
+  <footer class="foot">
+    <span class="foot-brand" translate="no">MiPnP+ PRO 1132 VETO</span>
+    <nav class="foot-links" aria-label="Guides and policies">
+      <button type="button" class="foot-link" data-doc="guide">User Guide</button>
+      <button type="button" class="foot-link" data-doc="prelaunch">Pre-Launch Install Guide</button>
+      <button type="button" class="foot-link" data-doc="privacy">Privacy Policy</button>
+      <button type="button" class="foot-link" data-doc="terms">Terms of Use</button>
+      <button type="button" class="foot-link" data-doc="security">Security Policy</button>
+    </nav>
+  </footer>
 </div>
-<aside id="settings-drawer" class="settings-drawer" hidden><div class="settings-title"><h2><svg><use href="#gear"/></svg> Application settings</h2><button class="icon-btn" id="close-settings" aria-label="Close settings">×</button></div><label class="switch-row theme-row"><span><strong>Appearance</strong><small>Follow device settings or choose a theme.</small></span><select id="pref-theme" aria-label="Appearance"><option value="system">System (Auto)</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="switch-row lang-row"><span><strong>Language</strong><small>Applies straight away to the whole app.</small></span><select id="pref-language" aria-label="Language"></select></label><label class="switch-row"><span><strong>Reports in English</strong><small>Keep the PDF report and “Copy for Zoom Support” in English, so Zoom Support can read them.</small></span><input id="pref-report-en" type="checkbox"></label><label class="switch-row"><span><strong>Run diagnostics when opened</strong><small>Shows the start prompt when the app opens.</small></span><input id="pref-autostart" type="checkbox"></label><label class="switch-row"><span><strong>Background health checks</strong><small>Read-only. Never closes Zoom or changes anything.</small></span><input id="pref-background" type="checkbox"></label><label class="switch-row"><span><strong>Reduced motion</strong><small>Disable nonessential lighting animations.</small></span><input id="pref-reduced" type="checkbox"></label><p class="hint">The full application requires a native installation. Elevated operating-system authentication cannot be replaced with an in-app imitation.</p></aside>
+
+<aside id="history-drawer" class="settings-drawer history-drawer" hidden aria-label="Run history">
+  <div class="settings-title"><h2><svg><use href="#history"/></svg> Run history &amp; trend</h2><button class="icon-btn" id="close-history" aria-label="Close history">×</button></div>
+  <div id="history-trend" class="history-trend" data-dyn></div>
+  <div id="history-list" class="history-list" data-dyn>No previous runs yet.</div>
+</aside>
+
+<aside id="settings-drawer" class="settings-drawer" hidden aria-label="Application settings">
+  <div class="settings-title"><h2><svg><use href="#gear"/></svg> Application settings</h2><button class="icon-btn" id="close-settings" aria-label="Close settings">×</button></div>
+  <label class="switch-row theme-row"><span><strong>Appearance</strong><small>Follow device settings or choose a theme.</small></span><select id="pref-theme" aria-label="Appearance"><option value="system">System (Auto)</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  <label class="switch-row lang-row"><span><strong>Language</strong><small>Applies straight away to the whole app.</small></span><select id="pref-language" aria-label="Language"></select></label>
+  <label class="switch-row"><span><strong>Reports in English</strong><small>Keep the PDF report and “Copy for Zoom Support” in English, so Zoom Support can read them.</small></span><input id="pref-report-en" type="checkbox"></label>
+  <label class="switch-row"><span><strong>Run diagnostics when opened</strong><small>Shows the start prompt when the app opens.</small></span><input id="pref-autostart" type="checkbox"></label>
+  <label class="switch-row"><span><strong>Background health checks</strong><small>Read-only. Never closes Zoom or changes anything.</small></span><input id="pref-background" type="checkbox"></label>
+  <label class="switch-row"><span><strong>Keep running in menu bar / tray</strong><small>Hides the window on close so background health monitoring continues quietly.</small></span><input id="pref-tray" type="checkbox"></label>
+  <label class="switch-row"><span><strong>Reduced motion</strong><small>Disable nonessential lighting animations.</small></span><input id="pref-reduced" type="checkbox"></label>
+  <div class="settings-divider"></div>
+  <button type="button" class="settings-jump-btn" id="open-advanced-controls"><span class="sjb-main"><svg><use href="#sliders"/></svg><span><strong>Advanced controls, recovery &amp; device tests</strong><small>Snapshots, device check studio, automation defaults &amp; browser extension</small></span></span><svg class="sjb-arrow"><use href="#expand"/></svg></button>
+  <p class="hint">The full application requires a native installation. Elevated operating-system authentication cannot be replaced with an in-app imitation.</p>
+</aside>
+
 <div id="notifications" data-dyn class="notifications" aria-live="polite"></div>
-<div class="update-bar" id="update-bar" hidden><svg><use href="#update"/></svg><span id="update-text">A new version of MiPnP+ PRO is available.</span><button class="secondary" id="update-open">Download update</button><button class="text-button" id="update-dismiss">Later</button></div>
+<div class="update-bar" id="update-bar" hidden><svg><use href="#update"/></svg><span id="update-text">A new version of MiPnP+ PRO 1132 VETO is available.</span><button class="secondary" id="update-open">Download update</button><button class="text-button" id="update-dismiss">Later</button></div>
+
 <dialog id="lang-dialog" aria-labelledby="lang-title"><div class="modal lang-modal">
-  <div class="lang-head"><img src="../assets/app-icon.png" class="lang-logo" alt=""><div><h2 id="lang-title">Choose your language</h2><p class="lang-multi" translate="no">Elige tu idioma · Choisissez votre langue · Sprache wählen · 选择语言 · 言語を選択</p></div></div>
+  <div class="lang-head"><img src="../assets/logo.webp" class="lang-logo" alt=""><div><h2 id="lang-title">Choose your language</h2><p class="lang-multi" translate="no">Elige tu idioma · Choisissez votre langue · Sprache wählen · 选择语言 · 言語を選択</p></div></div>
   <div class="lang-grid" id="lang-grid" data-dyn role="group" aria-label="Languages"></div>
   <p class="lang-note"><svg><use href="#gear"/></svg><span>We picked your computer's language. You can change it any time in Settings.</span></p>
   <div class="modal-actions"><button class="primary start-btn" id="lang-continue" type="button" data-dyn>Continue</button></div>
 </div></dialog>
+
 <dialog id="run-dialog" aria-labelledby="run-title"><form method="dialog" class="modal">
-  <h2 id="run-title"><span class="prompt-icon"><svg><use href="#camera"/></svg></span> Ready to start recovery</h2>
-  <p>MiPnP+ PRO will run these steps in order. Untick anything you don't want this time.</p>
+  <h2 id="run-title"><span class="prompt-icon"><svg><use href="#camera"/></svg></span> Choose recovery mode</h2>
+  <p>Select a profile or fine-tune individual automations for this run.</p>
+  <div class="profile-grid" role="radiogroup" aria-label="Recovery profiles">
+    <button type="button" class="profile-card" data-profile="quick"><strong>Quick Preflight</strong><small>Read-only scan · safe before a call</small></button>
+    <button type="button" class="profile-card" data-profile="standard"><strong>Standard Safe</strong><small>Keeps sign-in intact · skips state reset</small></button>
+    <button type="button" class="profile-card active" data-profile="deep"><strong>Deep 1132 Reset</strong><small>Default · all automations enabled</small></button>
+  </div>
   <div class="meeting-warning" id="meeting-warning" hidden><svg><use href="#alert"/></svg><div data-i18n-html><strong>A Zoom meeting appears to be in progress.</strong> Zoom will be left open unless you tick “End the meeting and close Zoom”.</div></div>
   <div class="run-options">
     <label><input type="checkbox" id="run-close"><span><strong>Close Zoom first</strong><small>Zoom is asked to quit normally. If unticked, repairs that need Zoom closed are skipped.</small></span></label>
@@ -137,12 +217,14 @@
     <label><input type="checkbox" id="run-updates"><span><strong>Install official Zoom updates</strong><small>Opens Zoom's signed installer if a newer version exists.</small></span></label>
     <label><input type="checkbox" id="run-cache"><span><strong>Reversible cache refresh</strong><small>Moves temporary cache to a snapshot you can restore.</small></span></label>
     <label><input type="checkbox" id="run-deep"><span><strong>Advanced Zoom state refresh</strong><small>Resets Zoom's local settings and signs you out. A full backup is kept.</small></span></label>
+    <label><input type="checkbox" id="run-devices"><span><strong>Automated camera, mic &amp; speaker check</strong><small>Briefly checks live camera frame, mic signal, and speaker loopback (~4s). Camera light turns on briefly.</small></span></label>
     <label><input type="checkbox" id="run-launch"><span><strong>Start Zoom when finished</strong><small>Opens Zoom normally at the end.</small></span></label>
   </div>
   <div class="modal-actions"><button class="secondary" value="cancel" id="run-cancel">Cancel</button><button class="primary start-btn glow" value="start" id="run-confirm"><svg><use href="#play"/></svg>Start recovery</button></div>
 </form></dialog>
+
 <dialog id="help-dialog" aria-labelledby="help-title"><div class="modal help">
-  <h2 id="help-title"><svg><use href="#help"/></svg> How MiPnP+ PRO works</h2>
+  <h2 id="help-title"><svg><use href="#help"/></svg> How MiPnP+ PRO 1132 VETO works</h2>
   <ol>
     <li data-i18n-html><strong>Start Complete Recovery.</strong> A prompt lists every automation, all ticked. Untick anything you don't want, then start.</li>
     <li data-i18n-html><strong>Zoom is closed first,</strong> so repairs never touch files Zoom is using. If a meeting appears to be in progress, Zoom is left open unless you choose to end it.</li>
@@ -153,9 +235,103 @@
     <li data-i18n-html><strong>Reports</strong> (PDF, text, ANSI and JSON) are saved on this device after every run. <strong>Copy for Zoom Support</strong> copies a short, redacted summary. Snapshots under Advanced controls undo any change.</li>
     <li data-i18n-html><strong>Device tests</strong> (camera, microphone, speaker) are saved and included in your next report.</li>
   </ol>
-  <p class="hint">Error 1132 is often an account-level restriction that only Zoom can lift. MiPnP+ PRO checks and repairs your device; it cannot remove an account restriction.</p>
-  <div class="modal-actions"><button class="text-button" id="help-update">Check for MiPnP+ PRO updates</button><button class="text-button" id="help-1132">Zoom's error 1132 article</button><button class="text-button" id="help-support">Zoom Support</button><button class="primary" id="help-close">Close</button></div>
+  <p class="hint">Error 1132 is often an account-level restriction that only Zoom can lift. MiPnP+ PRO 1132 VETO checks and repairs your device; it cannot remove an account restriction.</p>
+  <div class="modal-actions"><button class="text-button" id="help-prelaunch">Pre-Launch Install Guide</button><button class="text-button" id="help-update">Check for MiPnP+ PRO 1132 VETO updates</button><button class="text-button" id="help-1132">Zoom's error 1132 article</button><button class="text-button" id="help-support">Zoom Support</button><button class="primary" id="help-close">Close</button></div>
 </div></dialog>
+
+<dialog id="docs-dialog" class="docs-dialog" aria-labelledby="docs-title"><div class="modal docs-modal">
+  <div class="docs-head">
+    <h2 id="docs-title"><svg><use href="#shield"/></svg> <span id="docs-heading">User Guide</span></h2>
+    <button type="button" class="icon-btn" id="docs-close" aria-label="Close guide">×</button>
+  </div>
+  <div class="docs-tabs" role="tablist" aria-label="Documentation sections">
+    <button type="button" class="doc-tab active" role="tab" aria-selected="true" data-doc-tab="guide">User Guide</button>
+    <button type="button" class="doc-tab" role="tab" aria-selected="false" data-doc-tab="prelaunch">Pre-Launch Install Guide</button>
+    <button type="button" class="doc-tab" role="tab" aria-selected="false" data-doc-tab="privacy">Privacy Policy</button>
+    <button type="button" class="doc-tab" role="tab" aria-selected="false" data-doc-tab="terms">Terms of Use</button>
+    <button type="button" class="doc-tab" role="tab" aria-selected="false" data-doc-tab="security">Security Policy</button>
+  </div>
+  <div class="docs-body">
+    <section class="doc-pane active" id="doc-pane-guide" role="tabpanel">
+      <h3>Quick Start — Using MiPnP+ PRO 1132 VETO</h3>
+      <ol>
+        <li><strong>Pick your recovery profile:</strong> Press <strong>Start Complete Recovery</strong> and choose <strong>Quick Preflight</strong> (read-only check before a call), <strong>Standard Safe</strong> (recommended — refreshes cache and DNS while keeping your Zoom sign-in), or <strong>Deep 1132 Reset</strong> (full local Zoom state reset with backup; signs you out).</li>
+        <li><strong>Meeting protection:</strong> If you are already in a Zoom call, MiPnP+ PRO 1132 VETO keeps Zoom open unless you explicitly tick “End the meeting and close Zoom”.</li>
+        <li><strong>Inspect any check:</strong> Click any tile in the 20-check <strong>Live preflight</strong> grid to view exact details, remediation advice, and one-click actions.</li>
+        <li><strong>Read the colour-coded console summary:</strong> Watch every task update in place in the process console, followed by a full colour-coded summary report showing your score, root-cause triage, network metrics, and next steps.</li>
+        <li><strong>Automated device testing:</strong> Run the 4-second automated check from the Start prompt or <strong>Advanced controls → Device check studio</strong> to verify your camera frame (including closed privacy shutters), microphone signal, and speaker-to-mic acoustic loopback (with a quick headphone confirmation fallback).</li>
+        <li><strong>Export or restore:</strong> Open your one-page PDF summary, copy the redacted summary for Zoom Support, or undo any local change from <strong>Advanced controls → Recovery snapshots</strong>.</li>
+      </ol>
+      <h3>Understanding Readiness Colours</h3>
+      <ul>
+        <li><strong class="tone-pass">Green (100/100):</strong> Every measured check passed. Join your Zoom session normally.</li>
+        <li><strong class="tone-warn">Yellow (75–99):</strong> Minor warnings or deferred steps. Review highlighted items before joining.</li>
+        <li><strong class="tone-fail">Red (Below 75):</strong> Critical device, clock, TLS, or Zoom network issue detected. Follow the Root-Cause Triage action plan.</li>
+      </ul>
+    </section>
+
+    <section class="doc-pane" id="doc-pane-prelaunch" role="tabpanel" hidden>
+      <h3>Pre-Launch Install Guide (macOS &amp; Windows)</h3>
+      <p>Before official Apple Developer ID notarisation and Windows Authenticode certificates are attached to a preview build, macOS Gatekeeper or Windows Defender SmartScreen may block the installer on first launch. Follow the safe steps below after verifying your download checksum.</p>
+      <div class="doc-callout"><strong>Always verify first:</strong> Download only from the official MiPnP+ PRO 1132 VETO website or GitHub Releases (<code>Mi3LDN/MiPnP-PRO-1132-VETO</code>) and compare the file hash against <code>SHA256SUMS.txt</code>.</div>
+      <h3>macOS — If Blocked by Gatekeeper</h3>
+      <ol>
+        <li>Open the downloaded <code>.dmg</code> and drag <strong>1132 VETO</strong> into your <strong>Applications</strong> folder.</li>
+        <li>If macOS says the app “cannot be opened because the developer cannot be verified” or “is not opened”, click <strong>Done</strong> (do not click Move to Trash).</li>
+        <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the <strong>Security</strong> section, and click <strong>Open Anyway</strong> next to <strong>1132 VETO</strong>.</li>
+        <li>Enter your Mac password or Touch ID when prompted, then click <strong>Open</strong>.</li>
+        <li><strong>Alternative (macOS Sequoia / Terminal):</strong> If macOS still shows a quarantine warning after moving the app to Applications, open <strong>Terminal</strong> and run:<br><code>xattr -dr com.apple.quarantine "/Applications/1132 VETO.app"</code><br>Then open the app normally.</li>
+      </ol>
+      <h3>Windows 10 &amp; 11 — If Blocked by SmartScreen</h3>
+      <ol>
+        <li>Double-click the Setup or Portable <code>.exe</code> you downloaded.</li>
+        <li>When the blue <strong>Windows protected your PC</strong> SmartScreen dialog appears, click <strong>More info</strong> (just below the message text).</li>
+        <li>Confirm the app filename matches the official release, then click <strong>Run anyway</strong>.</li>
+        <li><strong>If Windows blocks the file before opening:</strong> Right-click the downloaded <code>.exe</code> → choose <strong>Properties</strong> → at the bottom of the <strong>General</strong> tab, tick <strong>Unblock</strong> → click <strong>Apply</strong> and <strong>OK</strong>, then run it again.</li>
+        <li>If you are on a work or school PC managed by IT policy, ask your IT administrator to allowlist the SHA-256 hash from <code>SHA256SUMS.txt</code>.</li>
+      </ol>
+      <h3>Verify SHA-256 Checksum Before Running</h3>
+      <ul>
+        <li><strong>macOS (Terminal):</strong> <code>shasum -a 256 ~/Downloads/MiPnP-PRO-1132-VETO-*.dmg</code></li>
+        <li><strong>Windows (PowerShell):</strong> <code>Get-FileHash "$env:USERPROFILE\Downloads\MiPnP-PRO-1132-VETO-*.exe" -Algorithm SHA256</code></li>
+      </ul>
+    </section>
+
+    <section class="doc-pane" id="doc-pane-privacy" role="tabpanel" hidden>
+      <h3>Privacy Policy — Local-First by Design</h3>
+      <p><strong>Short version:</strong> MiPnP+ PRO 1132 VETO runs entirely on your computer. It has no user accounts, no analytics, no advertising, and no telemetry. We never receive your diagnostic results.</p>
+      <ul>
+        <li><strong>Data read locally:</strong> OS version, CPU/RAM/disk/power status, Zoom install and version, Zoom meeting helper presence (only to avoid interrupting active calls), network interface/VPN status (IP and MAC addresses are never saved), and Zoom cache/state paths when you approve a repair.</li>
+        <li><strong>Camera, mic &amp; speaker tests:</strong> Only run when you press the test button. Only pass/fail, resolution, or peak level is recorded — no video or audio is ever recorded or stored.</li>
+        <li><strong>Local storage &amp; redaction:</strong> Reports and audit logs stay on your device (<code>~/Library/Application Support/MiPnP+ PRO - 1132 VETO</code> on macOS, <code>%APPDATA%\MiPnP+ PRO - 1132 VETO</code> on Windows) and prune automatically after 30 days by default. Home folder usernames, IP addresses, email addresses, and auth tokens are masked before saving.</li>
+        <li><strong>External connections:</strong> The app contacts only Zoom endpoints (version check, DNS/TLS/UDP/network tests, and optional signed Zoom installer downloads) and GitHub Releases (<code>api.github.com</code>) to check whether a newer release of MiPnP+ PRO 1132 VETO exists.</li>
+      </ul>
+    </section>
+
+    <section class="doc-pane" id="doc-pane-terms" role="tabpanel" hidden>
+      <h3>Terms of Use &amp; Scope Policy</h3>
+      <ul>
+        <li><strong>Independent utility:</strong> MiPnP+ PRO 1132 VETO is an independent Zoom readiness and recovery tool. It is not made, endorsed, or supported by Zoom Communications, Inc.</li>
+        <li><strong>Error 1132 scope:</strong> MiPnP+ PRO 1132 VETO checks and repairs local device, network, cache, and Zoom client conditions. It cannot bypass, modify, or lift a Zoom account-level restriction.</li>
+        <li><strong>Consent &amp; backups:</strong> Every repair requires your selection before execution. Cache and deep state resets move files to an atomic recovery snapshot first, never overwriting newer files on restore.</li>
+        <li><strong>Licence:</strong> Source code is licensed under the MIT License in the official GitHub repository. Use only on devices you own or are authorised to administer.</li>
+      </ul>
+    </section>
+
+    <section class="doc-pane" id="doc-pane-security" role="tabpanel" hidden>
+      <h3>Security Policy</h3>
+      <ul>
+        <li><strong>Verified Zoom installers:</strong> Zoom installers are fetched only from official Zoom HTTPS domains and opened only after verifying Zoom's Apple Developer ID / Gatekeeper signature (macOS) or Authenticode signature (Windows).</li>
+        <li><strong>Hardened local repairs:</strong> File operations are confined to an explicit allowlist of Zoom cache and settings locations, refuse symbolic links, and use atomic temp-file writes and cross-volume safe backups.</li>
+        <li><strong>Sandboxed UI &amp; local API:</strong> The Electron window runs with <code>contextIsolation</code>, <code>sandbox: true</code>, and a strict Content Security Policy. Browser monitor mode binds strictly to loopback (<code>127.0.0.1</code>) with an <code>HttpOnly; SameSite=Strict</code> session cookie.</li>
+        <li><strong>Vulnerability reporting:</strong> Please report security issues privately via GitHub Security Advisories on <code>Mi3LDN/MiPnP-PRO-1132-VETO</code>.</li>
+      </ul>
+    </section>
+  </div>
+  <div class="modal-actions"><button type="button" class="primary" id="docs-done">Close</button></div>
+</div></dialog>
+
 <dialog id="consent-dialog"><div class="modal"><h2 id="consent-title">Authorise operation</h2><p id="consent-description"></p><label><input type="checkbox" id="consent-checkbox"> I understand and authorise this change.</label><div class="modal-actions"><button class="secondary" id="consent-decline">Cancel</button><button class="primary" id="consent-accept">Authorise</button></div></div></dialog>
-<script src="../core/i18n.js" defer></script><script src="./bridge-browser.js" defer></script><script src="./app.js" defer></script>
+
+<script src="../core/i18n.js" defer></script><script src="./bridge-browser.js" defer></script><script src="./device-autotest.js" defer></script><script src="./app.js" defer></script>
 </body></html>

@@ -10,13 +10,13 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 test('the start button cannot open two start prompts at once', () => {
   const src = read('renderer/app.js');
   const start = src.slice(src.indexOf('async function start()'), src.indexOf('function defaultChoices'));
-  assert.match(start, /if\(!api\|\|busy\|\|starting\)return;/);
-  assert.match(start, /starting=true;/);
-  assert.match(start, /finally\{starting=false;\}/);
+  assert.match(start, /if\s*\(\s*!api\s*\|\|\s*busy\s*\|\|\s*starting\s*\)\s*return;/);
+  assert.match(start, /starting\s*=\s*true;/);
+  assert.match(start, /finally\s*\{\s*starting\s*=\s*false;\s*\}/);
 });
 
 test('browser mode allows the ANSI log export the UI offers', () => {
-  assert.match(read('renderer/bridge-browser.js'), /\['pdf','json','txt','ansi'\]\.includes\(format\)/);
+  assert.match(read('renderer/bridge-browser.js'), /\['pdf',\s*'json',\s*'txt',\s*'ansi'\]\.includes\(format\)/);
 });
 
 test('the Windows source launcher CALLs npm so it returns to the script', () => {
@@ -61,6 +61,7 @@ test('website downloads point at files that are actually published', () => {
 });
 
 test('the local-server test uses its own data folder', () => {
-  assert.match(read('browser-server.js'), /process\.env\.VETO_DATA_DIR/);
+  assert.match(read('core/paths.js'), /VETO_DATA_DIR/);
+  assert.match(read('browser-server.js'), /resolveStateRoot/);
   assert.match(read('tests/local-api.test.js'), /VETO_DATA_DIR/);
 });

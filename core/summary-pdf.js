@@ -9,11 +9,11 @@ const { aiTraces, colourAt, fade } = require('./ai-lines');
 const W_REG=[278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
 const W_BOLD=[278, 333, 474, 556, 556, 889, 722, 238, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 333, 333, 584, 584, 584, 611, 975, 722, 722, 722, 722, 667, 611, 778, 722, 278, 556, 722, 611, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 333, 278, 333, 584, 556, 333, 556, 611, 556, 611, 556, 333, 611, 611, 278, 278, 556, 278, 889, 611, 611, 611, 611, 389, 556, 333, 611, 556, 778, 556, 556, 500, 389, 280, 389, 584];
 const PAGE_W = 792, PAGE_H = 612;
-const COL = { // the app's dark theme: charcoal page, flat matte grey panels, four accents
-  ink: [0.925, 0.933, 0.949], grey: [0.608, 0.631, 0.675], line: [0.255, 0.271, 0.302], paper: [0.122, 0.129, 0.149], white: [1, 1, 1], dark: [0.078, 0.086, 0.102],
-  charcoal: [0.122, 0.129, 0.149], card: [0.173, 0.184, 0.208], card2: [0.212, 0.224, 0.251], rowAlt: [0.192, 0.204, 0.231], panel: [0.173, 0.184, 0.208], silver: [0.91, 0.93, 0.945],
-  cyan: [0.0, 0.898, 1.0], purple: [0.635, 0.420, 1.0], pink: [1.0, 0.373, 0.796], mint: [0.616, 0.949, 0.796], orange: [1.0, 0.373, 0.796],
-  green: [0.616, 0.949, 0.796], amber: [1.0, 0.761, 0.4], red: [1.0, 0.361, 0.486], muted: [0.608, 0.631, 0.675]
+const COL = { // Unified v3.0 industrial dark theme (aligned with core/design-tokens.json)
+  ink: [0.914, 0.929, 0.949], grey: [0.702, 0.733, 0.780], line: [0.255, 0.282, 0.325], paper: [0.086, 0.094, 0.114], white: [1, 1, 1], dark: [0.059, 0.067, 0.082],
+  charcoal: [0.086, 0.094, 0.114], card: [0.125, 0.137, 0.165], card2: [0.149, 0.165, 0.200], rowAlt: [0.110, 0.122, 0.149], panel: [0.125, 0.137, 0.165], silver: [0.914, 0.929, 0.949],
+  accent: [0.992, 0.749, 0.059], info: [0.490, 0.635, 0.784],
+  green: [0.345, 0.835, 0.522], amber: [0.992, 0.749, 0.059], red: [1.0, 0.420, 0.459], muted: [0.537, 0.576, 0.631]
 };
 // Polished chrome and glossy gold (top to bottom), matched to the approved logo and shared with the app and website.
 const CHROME = [[1, 1, 1], [0.933, 0.941, 0.949], [0.541, 0.573, 0.608], [0.851, 0.867, 0.882], [1, 1, 1], [0.698, 0.722, 0.749]];
@@ -104,8 +104,8 @@ function pdfSummary(report, options = {}) {
     else ops.push(`${cx - r * 0.42} ${cy} m ${cx + r * 0.42} ${cy} l S`);
     ops.push('0 J 0 j');
   }
-  // Line icons for section headers (24-unit grid, drawn in gold).
-  function icon(name, x, top, s, col = COL.cyan) {
+  // Line icons for section headers (24-unit grid, drawn in industrial accent yellow).
+  function icon(name, x, top, s, col = COL.accent) {
     const k = s / 24, P = (px, py) => `${(x + px * k).toFixed(2)} ${(Y(top + py * k)).toFixed(2)}`;
     stroke(col); ops.push(`${(1.9 * k).toFixed(2)} w 1 J 1 j`);
     const paths = {
@@ -141,28 +141,19 @@ function pdfSummary(report, options = {}) {
   // ---- page + header band
   rect(0, 0, PAGE_W, PAGE_H, COL.paper);
   rect(0, 0, PAGE_W, 112, COL.charcoal);
-  { // spectrum rule under the band: cyan -> purple -> pink -> pastel green
-    const stops = [COL.cyan, COL.purple, COL.pink, COL.mint], n = 198;
-    for (let i = 0; i < n; i++) { const f = i / (n - 1) * 3, a = Math.min(2, Math.floor(f)), u = f - a;
-      rect(i * PAGE_W / n, 112, PAGE_W / n + 0.3, 3, stops[a].map((v, j) => v + (stops[a + 1][j] - v) * u)); }
-  }
-  // AI lines: faint traces from the logo's edge across the header band (opacity simulated by mixing
-  // the line colour into the band colour, so no transparency groups are needed).
+  rect(0, 112, PAGE_W, 3, COL.accent);
+  // Semi-transparent logo amber (#FDBF0F) AI traces from the logo's edge across the header band
   {
     const X0 = 120, W = PAGE_W - X0, H = 112;
     const mix = (col, a) => COL.charcoal.map((b, i) => b + (col[i] - b) * a);
-    ops.push('0.55 w 1 j 1 J');
+    ops.push('0.60 w 1 j 1 J');
     const dot = (x, y, r, col) => { const k = 0.5523 * r, cx = X0 + x, cy = Y(y); fill(col);
       ops.push(`${cx + r} ${cy} m ${cx + r} ${cy + k} ${cx + k} ${cy + r} ${cx} ${cy + r} c ${cx - k} ${cy + r} ${cx - r} ${cy + k} ${cx - r} ${cy} c ${cx - r} ${cy - k} ${cx - k} ${cy - r} ${cx} ${cy - r} c ${cx + k} ${cy - r} ${cx + r} ${cy - k} ${cx + r} ${cy} c f`); };
-    for (const t of aiTraces(W, H, { n: 12, seed: 1132, lane: 8 })) {
-      // every trace runs through all four accents, each starting from its own one
-      const at = x => mix(colourAt(t, x, 8), fade(x, W));
+    for (const t of aiTraces(W, H, { n: 10, seed: 1132, lane: 8 })) {
+      const at = x => mix(COL.accent, fade(x, W) * 0.72);
       for (let k = 1; k < t.pts.length; k++) {
-        const [ax, ay] = t.pts[k - 1], [bx, by] = t.pts[k], steps = Math.max(1, Math.ceil(Math.abs(bx - ax) / 10));
-        for (let j = 0; j < steps; j++) {   // short pieces so the colour can change along the line
-          const x1 = ax + (bx - ax) * j / steps, y1 = ay + (by - ay) * j / steps, x2 = ax + (bx - ax) * (j + 1) / steps, y2 = ay + (by - ay) * (j + 1) / steps;
-          stroke(at((x1 + x2) / 2)); ops.push(`${(X0 + x1).toFixed(1)} ${Y(y1).toFixed(1)} m ${(X0 + x2).toFixed(1)} ${Y(y2).toFixed(1)} l S`);
-        }
+        const [ax, ay] = t.pts[k - 1], [bx, by] = t.pts[k];
+        stroke(at((ax + bx) / 2)); ops.push(`${(X0 + ax).toFixed(1)} ${Y(ay).toFixed(1)} m ${(X0 + bx).toFixed(1)} ${Y(by).toFixed(1)} l S`);
       }
       const s0 = t.pts[0], e = t.pts[t.pts.length - 1];
       if (t.dotStart) dot(s0[0], s0[1], 1.5, at(s0[0]));
@@ -171,9 +162,7 @@ function pdfSummary(report, options = {}) {
     ops.push('0 J 0 j');
   }
   ops.push(`q 92 0 0 92 26 ${Y(102)} cm /Logo Do Q`);
-  // Main heading: the logo carries the brand; the report title is the headline.
-  // Flat heading, no effects: "Summary" white, "Diagnostics Report" orange.
-  const hw = text(134, 56, 'Summary', 26, COL.white, true); const hw2 = text(134 + hw + 8, 56, 'Diagnostics Report', 26, COL.orange, true);
+  const hw = text(134, 56, 'Summary', 26, COL.white, true); text(134 + hw + 8, 56, 'Diagnostics Report', 26, COL.accent, true);
   text(134, 92, `Local-first report  |  Run ${String(report.run_id || 'unknown').slice(0, 8).toUpperCase()}  |  Full task history in the TXT and JSON files`, 8, COL.muted);
   // readiness banner
   const ot = tone(outcome);
@@ -183,7 +172,11 @@ function pdfSummary(report, options = {}) {
   text(562, 66, fit(outcome, 15, 132, true), 15, toneColour(score === 100 ? 'pass' : ot === 'pass' ? 'warn' : ot), true);
   text(752, 66, score === null ? 'N/A' : `${score}/100`, 15, score === null ? COL.muted : readinessColour(score), true, 'right');
   text(752, 44, 'SCORE', 8.5, COL.muted, true, 'right', 1.2);
-  const explain = report.error ? `Run incomplete: ${report.error}` : outcome === 'Ready' ? 'Diagnostics completed. No outstanding items were found in the measured checks.' : `Diagnostics completed with ${warnChecks + deferred.length} item(s) to review below.`;
+  const triagePrimary = report.triage?.primaryDiagnosis;
+  const explain = report.error ? `Run incomplete: ${report.error}`
+    : triagePrimary && triagePrimary.severity !== 'ok' ? `${triagePrimary.title}: ${triagePrimary.summary}`
+    : outcome === 'Ready' ? 'Diagnostics completed. No outstanding items were found in the measured checks.'
+    : `Diagnostics completed with ${warnChecks + deferred.length} item(s) to review below.`;
   text(26, 133, fit(explain, 9.5, 740), 9.5, COL.ink);
 
   // ---- four cards
@@ -271,6 +264,7 @@ function pdfSummary(report, options = {}) {
 
   // ---- recommended next steps
   const recs = [...new Set([
+    ...(report.triage?.actionPlan || []).map(a => ascii(a.title)),
     ...checks.filter(x => ['fail', 'warn'].includes(x.status) && x.recommendation).map(x => ascii(x.recommendation)),
     ...(deferred.length ? ['Review the deferred items above, then run the recovery again.'] : [])
   ])];
@@ -284,7 +278,7 @@ function pdfSummary(report, options = {}) {
   const rtop = 482, rh = 94;
   rrect(26, rtop, PAGE_W - 52, rh, 6, COL.card);
   rrect(26, rtop, PAGE_W - 52, 22, 6, COL.card2); rect(26, rtop + 16, PAGE_W - 52, 6, COL.card2);
-  icon('target', 35, rtop + 4, 14, COL.cyan); text(56, rtop + 15, 'Recommended Next Steps', 10.5, COL.white, true);
+  icon('target', 35, rtop + 4, 14, COL.accent); text(56, rtop + 15, 'Recommended Next Steps', 10.5, COL.white, true);
   const colW = (PAGE_W - 52) / 3;
   recs.slice(0, 3).forEach((r, i) => {
     const cx = 26 + i * colW;
@@ -298,7 +292,7 @@ function pdfSummary(report, options = {}) {
   // ---- footer
   hline(26, PAGE_W - 26, 588, COL.line, 1);
   text(26, 601, fit(`Report ID: ${report.run_id || 'unknown'}   |   Generated: ${String(report.finished_at || report.started_at || '').slice(0, 10)} ${clock(report.finished_at || report.started_at)} UTC   |   Device: ${report.system?.os || 'Unknown'}`, 7.6, 560), 7.6, COL.grey);
-  const fw = width('MiPnP+', 8, true); text(PAGE_W - 26 - width('PRO  |  1132 VETO', 8, true) - fw - 4, 601, 'MiPnP+', 8, COL.grey, true); text(PAGE_W - 26, 601, 'PRO  |  1132 VETO', 8, COL.green, true, 'right');
+  const fw = width('MiPnP+', 8, true); text(PAGE_W - 26 - width('PRO 1132 VETO  .  ZOOM HEALTH CHECK', 8, true) - fw - 4, 601, 'MiPnP+', 8, COL.grey, true); text(PAGE_W - 26, 601, 'PRO 1132 VETO  .  ZOOM HEALTH CHECK', 8, COL.accent, true, 'right');
 
   // ---- assemble PDF objects
   const objects = []; const add = o => (objects.push(Buffer.isBuffer(o) ? o : Buffer.from(o, 'latin1')), objects.length);

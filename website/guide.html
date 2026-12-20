@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#16181D">
+<title>User Guide &amp; Pre-Launch Install Guide — MiPnP+ PRO 1132 VETO</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" type="image/png" href="./assets/favicon-64.png"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="shell">
+<header>
+ <a class="brand" href="./index.html"><img src="./assets/veto-icon.webp" alt="MiPnP+ PRO 1132 VETO emblem"><span class="brand-text" translate="no"><span class="brand-byline"><span class="wm-mi">MiPnP+</span><svg class="wm-pro-badge" viewBox="0 0 43 17" role="img" aria-label="PRO"><defs><mask id="pro-cutout"><rect width="43" height="17" rx="2" fill="#fff"/><text x="21.5" y="13.2" text-anchor="middle" font-family="'Share Tech Mono', monospace" font-weight="400" font-size="14.5" letter-spacing="0.6" fill="#000">PRO</text></mask></defs><rect width="43" height="17" rx="2" fill="#FFFFFF" mask="url(#pro-cutout)"/></svg></span><span class="wm-line"><span class="wm-1132">1132</span><span class="wm-veto">VETO</span></span><span class="brand-tag"><span>ZOOM</span><span>HEALTH</span><span>CHECK</span></span></span></a>
+ <nav class="topnav" aria-label="Guides and policies"><a href="./index.html">Home</a><a href="./guide.html">User Guide</a><a href="./guide.html#pre-launch">Pre-Launch Install</a><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./security.html">Security</a></nav>
+</header>
+<main class="policy">
+<h1>User Guide &amp; Pre-Launch Install Guide</h1>
+<p class="updated">Last updated: 19 December 2026 · Applies to MiPnP+ PRO 1132 VETO v3.0 (desktop app, website and Chromium extension)</p>
+
+<h2 id="user-guide">Simple User Guide</h2>
+<ol>
+  <li><strong>Choose your recovery profile:</strong> Open <strong>MiPnP+ PRO 1132 VETO</strong> and click <strong>Start Complete Recovery</strong>. Pick one of three profiles:
+    <ul>
+      <li><strong>Quick Preflight:</strong> Read-only scan across all 20 checks — safe to run right before joining a call.</li>
+      <li><strong>Standard Safe (Recommended):</strong> Refreshes DNS and recoverable Zoom caches while keeping your Zoom sign-in intact.</li>
+      <li><strong>Deep 1132 Reset:</strong> Resets Zoom's local settings and state (signs you out of Zoom) after saving an atomic backup snapshot.</li>
+    </ul>
+  </li>
+  <li><strong>Meeting safety guard:</strong> If a Zoom call is active, MiPnP+ PRO 1132 VETO keeps Zoom open unless you explicitly tick <em>End the meeting and close Zoom</em>.</li>
+  <li><strong>Inspect any check:</strong> Click any of the 20 tiles in <em>Live preflight</em> to see its exact measurement, explanation, and one-click action.</li>
+  <li><strong>Review the colour-coded console summary:</strong> Watch every task update in place in the process console, followed by a colour-coded summary report showing your score (Green 100, Yellow 75–99, Red below 75), Root-Cause Triage diagnosis, network telemetry, and recommended next steps.</li>
+  <li><strong>Export or restore:</strong> Open the one-page PDF summary, press <em>Copy for Zoom Support</em> for a short redacted summary, or restore any snapshot from <em>Advanced controls → Recovery snapshots</em>.</li>
+</ol>
+
+<h2 id="pre-launch">Pre-Launch Install Guide (macOS &amp; Windows)</h2>
+<p>Preview and pre-launch builds published before Apple Developer ID notarisation and Windows Authenticode certificates are attached may trigger a security warning on first launch. Always verify your download checksum against <code>SHA256SUMS.txt</code> first, then follow the steps for your operating system below.</p>
+
+<h3>Step 1 — Verify Your Download (SHA-256)</h3>
+<ul>
+  <li><strong>macOS (Terminal):</strong> <code>shasum -a 256 ~/Downloads/MiPnP-PRO-1132-VETO-*.dmg</code></li>
+  <li><strong>Windows (PowerShell):</strong> <code>Get-FileHash "$env:USERPROFILE\Downloads\MiPnP-PRO-1132-VETO-*.exe" -Algorithm SHA256</code></li>
+</ul>
+<p>Confirm the output matches the corresponding line in <code>SHA256SUMS.txt</code> from the official GitHub release. If it does not match, delete the file and do not open it.</p>
+
+<h3>Step 2 — Installing on macOS (Bypassing Gatekeeper for Pre-Launch Builds)</h3>
+<ol>
+  <li>Open the downloaded <code>.dmg</code> and drag <strong>1132 VETO</strong> into your <strong>Applications</strong> folder.</li>
+  <li>Open the app once. If macOS displays <em>"1132 VETO cannot be opened because Apple cannot check it for malicious software"</em> or <em>"Not Opened"</em>, click <strong>Done</strong> (do not click Move to Trash).</li>
+  <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down to the <strong>Security</strong> section, and click <strong>Open Anyway</strong> next to <em>1132 VETO</em>.</li>
+  <li>Authenticate with Touch ID or your Mac password, then click <strong>Open</strong>.</li>
+  <li><strong>If macOS still blocks launch (macOS Sequoia / Terminal method):</strong> Open <strong>Terminal</strong> and remove the download quarantine attribute from the installed app bundle:<br><code>xattr -dr com.apple.quarantine "/Applications/1132 VETO.app"</code><br>Then launch the app from Applications normally.</li>
+</ol>
+
+<h3>Step 3 — Installing on Windows 10 &amp; 11 (Bypassing SmartScreen for Pre-Launch Builds)</h3>
+<ol>
+  <li>Double-click the Setup or Portable <code>.exe</code> installer you downloaded.</li>
+  <li>When the blue <strong>Windows protected your PC</strong> SmartScreen prompt appears, click <strong>More info</strong>.</li>
+  <li>Verify the application filename matches the official MiPnP+ PRO 1132 VETO release, then click <strong>Run anyway</strong>.</li>
+  <li><strong>If Windows blocks execution before SmartScreen appears:</strong> Right-click the <code>.exe</code> file → select <strong>Properties</strong> → at the bottom of the <em>General</em> tab, tick <strong>Unblock</strong> → click <strong>Apply</strong> and <strong>OK</strong>, then double-click again.</li>
+  <li><strong>Managed work or school PCs:</strong> If your organisation restricts unsigned installers via Windows Defender Application Control or Intune, share the official <code>SHA256SUMS.txt</code> hash with your IT administrator for allowlisting.</li>
+</ol>
+</main>
+<footer>
+ <span>MiPnP+ PRO 1132 VETO</span>
+ <nav class="legal" aria-label="Guides and policies"><a href="./guide.html">User Guide</a><a href="./guide.html#pre-launch">Pre-Launch Install Guide</a><a href="./privacy.html">Privacy Policy</a><a href="./terms.html">Terms of Use</a><a href="./security.html">Security</a></nav>
+ <span>Independent third-party utility · Not affiliated with or endorsed by Zoom Communications, Inc.</span>
+</footer>
+</div>
+</body>
+</html>

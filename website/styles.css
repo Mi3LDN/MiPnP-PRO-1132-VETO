@@ -1,49 +1,52 @@
-/* MiPnP+ PRO — website, matching the app.
-   Flat matte greys on a charcoal base.
-   Accents: cyan #00E5FF · purple #A26BFF · pink #FF5FCB · pastel green #9DF2CB, used on their own and as one gradient.
-   A faint 1132 code pattern sits behind the page. */
-@font-face{font-family:"MiPnP Display";src:url("./assets/fonts/Montserrat-ExtraBold.woff2") format("woff2");font-weight:800;font-style:normal;font-display:swap}
+/* MiPnP+ PRO — website, aligned with the v3.0 industrial ANSI desktop engine (core/design-tokens.json). */
+@font-face{font-family:"Barlow Condensed";src:url("./assets/fonts/BarlowCondensed-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("./assets/fonts/BarlowCondensed-Medium.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("./assets/fonts/BarlowCondensed-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url("./assets/fonts/BarlowCondensed-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Share Tech Mono";src:url("./assets/fonts/ShareTechMono-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 :root{
-  --bg:#1F2126; --surface:#2C2F35; --surface-2:#363940; --surface-3:#41454D; --inset:#17191D; --line:#41454D;
-  --text:#ECEEF2; --muted:#A3A9B3; --faint:#737983;
-  --cyan:#00E5FF; --purple:#A26BFF; --pink:#FF5FCB; --green:#9DF2CB;
-  --cyan-soft:rgba(0,229,255,.12);
-  --spectrum:linear-gradient(90deg,var(--cyan),var(--purple) 38%,var(--pink) 70%,var(--green));
-  --spectrum-ring:linear-gradient(135deg,var(--cyan),var(--purple) 38%,var(--pink) 70%,var(--green));
-  --pass:#9DF2CB; --warn:#FFC266; --fail:#FF5C7C; --on-accent:#14161A;
-  --radius:18px; --radius-sm:12px;
-  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --bg:#16181D; --surface:#20232A; --surface-2:#262A33; --surface-3:#323741; --inset:#14161A; --line:#414853;
+  --text:#E9EDF2; --muted:#B3BBC7; --faint:#8993A1;
+  --cyan:#FDBF0F; --purple:#7DA2C8; --pink:#FDBF0F; --green:#58D585;
+  --cyan-soft:rgba(253,191,15,.14);
+  --spectrum:linear-gradient(90deg,#FDBF0F,#FDBF0F 55%,#58D585);
+  --spectrum-ring:linear-gradient(135deg,#FDBF0F,#7DA2C8 55%,#58D585);
+  --pass:#58D585; --warn:#FDBF0F; --fail:#FF6B75; --on-accent:#0F1115;
+  --radius:10px; --radius-sm:6px;
+  --font:"Barlow Condensed",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",sans-serif;
+  --display:"Share Tech Mono","Barlow Condensed",ui-monospace,monospace;
   color-scheme:dark;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg) url("./assets/code-1132.svg") 0 0/520px auto repeat;color:var(--text);font:16px/1.55 var(--font);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:18px/1.48 var(--font);letter-spacing:.01em;-webkit-font-smoothing:antialiased}
 a{color:var(--cyan);text-decoration:none}
 a:hover{text-decoration:underline}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
 h1,h2,h3,p{margin:0}
 .sprite{position:absolute;width:0;height:0;overflow:hidden}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 .shell{max-width:1180px;margin:0 auto;padding:0 24px}
 main{display:grid;gap:20px;padding-bottom:28px}
-.eyebrow{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.08em;color:var(--green);margin-bottom:10px}
+.eyebrow{display:inline-block;font:400 12px var(--display);letter-spacing:.08em;color:var(--green);margin-bottom:10px}
 
-/* ---------- header: logo + wordmark, AI lines running to the far edge ---------- */
+/* ---------- header: logo + wordmark ---------- */
 header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;height:78px;margin:0 -24px 24px;padding:0 24px;background:var(--bg);overflow:hidden}
-header::before{content:"";position:absolute;inset:0 0 0 78px;background:url("./assets/ai-lines.svg") left center/auto 100% no-repeat;pointer-events:none}
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--spectrum);opacity:.45}
 .brand,.topnav{position:relative;z-index:1}
 .brand{display:flex;align-items:center;gap:12px;color:var(--text)}
 .brand:hover{text-decoration:none}
-.brand img{width:52px;height:52px;object-fit:contain}
-.brand-text{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
-.wm-line{font:800 23px/1 "MiPnP Display",var(--font);letter-spacing:-.03em;word-spacing:-.06em;white-space:nowrap}
+.brand img{width:54px;height:54px;object-fit:contain}
+.brand-text{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;width:130px}
+.brand-byline{display:flex;align-items:center;justify-content:space-between;width:100%;font:400 22px/.85 var(--display);color:var(--text);letter-spacing:.03em;white-space:nowrap}
 .wm-mi{color:var(--text)}
-.wm-pro{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
-.wm-plate{font:800 11.5px/1 "MiPnP Display",var(--font);letter-spacing:.04em;background:var(--green);color:var(--on-accent);padding:3px 8px;border-radius:4px;white-space:nowrap}
-.brand-tag{display:block;width:146px;height:10px;fill:var(--green);stroke:none;font:700 11px var(--font);opacity:.9}
+.wm-pro{color:var(--cyan)}
+.wm-pro-badge{width:43px;height:17px;display:block;flex-shrink:0;fill:none;stroke:none;stroke-width:0}
+.wm-line{display:flex;align-items:baseline;justify-content:space-between;width:100%;font:400 25px/.82 var(--display);letter-spacing:.04em;white-space:nowrap;color:var(--text)}
+.wm-1132{color:var(--cyan)}
+.wm-veto{color:var(--text)}
+.brand-tag{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:2px;font:400 13.5px/1 var(--display);letter-spacing:.015em;color:var(--muted);opacity:.92;white-space:nowrap}
 .topnav{display:flex;align-items:center;gap:4px}
 .topnav a{color:var(--text);font-size:14.5px;font-weight:500;padding:8px 12px;border-radius:10px;transition:background .15s}
 .topnav a:hover{background:rgba(255,255,255,.06);text-decoration:none}
@@ -163,9 +166,9 @@ section{scroll-margin-top:20px}
 .disclaimer a{color:var(--muted)}
 
 /* footer */
-footer{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 0 34px;font-size:13px;color:var(--faint)}
+footer{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:22px 0 34px;font-size:13px;color:var(--muted)}
 footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--spectrum);opacity:.35}
-footer>span:first-child{font-weight:700;color:var(--muted)}
+footer>span:first-child{font-weight:500;color:var(--muted)}
 .legal{display:flex;gap:16px}
 .legal a{color:var(--muted)}
 
@@ -179,7 +182,7 @@ footer>span:first-child{font-weight:700;color:var(--muted)}
 .policy ul,.policy ol{padding-inline-start:22px;margin:0 0 12px}
 .policy li{margin:5px 0}
 .policy strong{color:var(--text)}
-.policy code{font:13.5px var(--mono);background:var(--inset);color:var(--green);padding:2px 6px;border-radius:6px}
+.policy code{font:400 13px var(--display);background:var(--inset);color:var(--cyan);padding:2px 6px;border-radius:6px}
 .updated{color:var(--muted);font-size:14px;margin-bottom:22px}
 .fill{background:rgba(255,95,203,.16);color:#FFB8E8;padding:0 5px;border-radius:5px}
 

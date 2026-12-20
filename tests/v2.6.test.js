@@ -49,7 +49,8 @@ test('Zoom is left open during a meeting unless the user ticked "end the meeting
 });
 
 test('network quality grades latency, jitter and download speed against Zoom guidance', async () => {
-  assert.deepEqual(stats([40, 50, 45, 60, 42]), { median: 45, jitter: 12, samples: 5 });
+  const s = stats([40, 50, 45, 60, 42]);
+  assert.equal(s.median, 45); assert.equal(s.jitter, 12); assert.equal(s.samples, 5); assert.equal(s.lossPct, 0);
   const good = await networkQuality({ probe: async () => 40, fetcher: async () => ({ mbps: 80 }) });
   assert.deepEqual(good.checks.map(c => c.status), ['pass', 'pass', 'pass']); assert.equal(good.metrics.download_mbps, 80);
   let n = 0; const shaky = await networkQuality({ probe: async () => [100, 220, 90, 260, 110][n++], fetcher: async () => ({ mbps: 1.2 }) });
@@ -96,9 +97,9 @@ test('UI: industrial controls, spinner state, live feed, ANSI console and help/s
   assert.match(html, /<symbol id="play"[^>]*><path[^>]*fill="currentColor"/); assert.match(html, /<symbol id="spinner"/);
   assert.match(js, /Recovery in Progress\.\.\./); assert.match(js, /liveFeed\(/);
   // Industrial theme: yellow-accented help and neutral settings; loading checks still pulse.
-  assert.match(css, /\.help-btn\{background:var\(--surface-2\);color:var\(--accent\)/); assert.match(css, /\.settings-btn\{background:var\(--surface-2\)/);
+  assert.match(css, /\.help-btn\s*\{[^}]*color:\s*var\(--accent\)/); assert.match(css, /\.settings-btn\s*\{[^}]*background:\s*var\(--surface-2\)/);
   assert.match(css, /@keyframes loading/); assert.doesNotMatch(css, /@keyframes start-glow/);
-  assert.match(js, /\[ \$\{tag\} \]/, 'console uses terminal-style status tags');
+  assert.match(js, /\[ \$\{TAGS\[stat\]\} \]/, 'console uses terminal-style status tags');
   assert.doesNotMatch(html, /class="sep">\//, 'no slash before AUTONOMOUS RECOVERY ENGINE');
   assert.doesNotMatch(html, /\sstyle="/);
   for (const id of ['copy-support', 'export-ansi', 'meeting-warning', 'run-end-meeting', 'speaker-confirm', 'update-bar']) assert.ok(html.includes(`id="${id}"`), id);
