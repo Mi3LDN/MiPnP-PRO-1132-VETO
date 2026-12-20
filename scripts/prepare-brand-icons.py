@@ -7,14 +7,14 @@ from pathlib import Path
 from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets" / "logo.webp"
+SOURCE = ROOT / "assets" / "brand-source" / "MiPnP-PRO-icon-2026.png"
 OUT = ROOT / "assets"
 
 def main():
     with Image.open(SOURCE) as img:
         rgba = img.convert("RGBA")
-        if rgba.width < 64 or rgba.height < 64:
-            raise SystemExit("Emblem is too small for icon preparation.")
+        if rgba.width < 512 or rgba.height < 512:
+            raise SystemExit("Official 1132 VETO icon master must be at least 512px.")
         master = ImageOps.contain(rgba, (1024, 1024), Image.Resampling.LANCZOS)
         canvas = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
         canvas.alpha_composite(master, ((1024-master.width)//2,(1024-master.height)//2))
