@@ -116,7 +116,8 @@
     "electron-winstaller": true
   },
   "mipnp": {
-    "updateRepo": "Mi3LDN/MiPnP-PRO-1132-VETO"
+    "updateRepo": "Mi3LDN/MiPnP-PRO-1132-VETO",
+    "updateChannel": "preview"
   },
   "repository": {
     "type": "git",

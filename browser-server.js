@@ -26,7 +26,7 @@ const store = new Store(basedir);
 const clients = new Set();
 const MAX_BODY = 16384;
 const ROOT = __dirname;
-const MIME = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.ico':'image/x-icon','.woff2':'font/woff2' };
+const MIME = { '.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.ico':'image/x-icon','.woff2':'font/woff2','.ttf':'font/ttf' };
 function emit(type, data) { const event = `event: ${type}\ndata: ${JSON.stringify(sanitized(data))}\n\n`; for(const res of clients) {try{res.write(event);}catch{clients.delete(res);}} }
 function audit(type, label, detail = '') { store.record({ type, label, detail }); emit('manual', { at:new Date().toISOString(),type,label,status:'passed' }); }
 function openLocalFile(target) {

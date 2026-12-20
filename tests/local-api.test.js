@@ -21,6 +21,15 @@ test('local browser app serves real diagnostics, secured APIs and PDF reports', 
   ]);
   const base=url.replace(/renderer\/index\.html\?.*/, ''); const secret=new URL(url).searchParams.get('t');
   const html=await fetch(url).then(r=>r.text()); assert.match(html,/Built-in process console/);assert.match(html,/bridge-browser\.js/);
+  // The fallback browser UI must serve the official theme artwork, not a broken image.
+  for(const name of ['theme-logo-light.webp','theme-logo-dark.webp']){
+    const image=await fetch(base+'assets/'+name);
+    assert.equal(image.status,200,name);
+    assert.match(image.headers.get('content-type')||'',/^image\/webp/,name);
+    const data=Buffer.from(await image.arrayBuffer());
+    assert.equal(data.toString('ascii',0,4),'RIFF',name);
+    assert.equal(data.toString('ascii',8,12),'WEBP',name);
+  }
   const denied=await fetch(base+'api/bootstrap',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
   assert.equal(denied.status,403);
   const deniedOrigin=await fetch(base+'api/bootstrap?t='+secret,{method:'POST',headers:{'Origin':'https://other.invalid','Content-Type':'application/json'},body:'{}'});
