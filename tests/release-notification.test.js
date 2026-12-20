@@ -53,13 +53,17 @@ test('preview version order and current-state reporting are numeric',async()=>{
   assert.equal(result.latest,'2.10.0');
 });
 
-test('local desktop-browser server registers its image and bundled font types',()=>{
-  const text=fs.readFileSync(path.join(__dirname,'../browser-server.js'),'utf8');
-  assert.match(text,/'\.webp':'image\/webp'/);
-  assert.match(text,/'\.ttf':'font\/ttf'/);
+test('local desktop-browser server serves v3 branding and bundled fonts',()=>{
+  const server=fs.readFileSync(path.join(__dirname,'../browser-server.js'),'utf8');
+  assert.match(server,/'\\.webp':'image\\/webp'/);
+  assert.match(server,/'\\.ttf':'font\\/ttf'/);
+  assert.match(server,/'\\.woff2':'font\\/woff2'/);
   const html=fs.readFileSync(path.join(__dirname,'../renderer/index.html'),'utf8');
-  assert.match(html,/theme-logo-light\.webp/);
-  assert.match(html,/theme-logo-dark\.webp/);
+  assert.match(html,/\\.\\.\\/assets\\/logo\\.webp/);
   const css=fs.readFileSync(path.join(__dirname,'../renderer/styles.css'),'utf8');
-  assert.match(css,/JetBrainsMono-Regular\.ttf/);
+  assert.match(css,/BarlowCondensed-Regular\\.woff2/);
+  assert.match(css,/ShareTechMono-Regular\\.woff2/);
+  for(const name of ['logo.webp','fonts/BarlowCondensed-Regular.woff2','fonts/ShareTechMono-Regular.woff2']){
+    assert.ok(fs.statSync(path.join(__dirname,'../assets',name)).size>1000,name);
+  }
 });
