@@ -1,3 +1,84 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MiPnP+ PRO</title><style>
-:root{color-scheme:dark;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}body{margin:0;background:linear-gradient(140deg,#14171a,#24282b);color:#e8e8e8;min-width:330px}main{padding:20px}.top{font-weight:700;font-size:18px;letter-spacing:.2px}.silver{color:#eceef2}.gold{color:#ffc329}.sub{font-size:11px;letter-spacing:2px;color:#c5b37a}p{line-height:1.45;color:#c3c7ca;font-size:13px}.status{padding:10px;background:#272b30;border:1px solid #5b5334;border-radius:8px;font-size:12px;margin:13px 0}.warning{color:#f6c64c}button{border:0;border-radius:9px;padding:13px;width:100%;background:linear-gradient(#f6d16d,#bf8b19);color:#17191a;font-size:14px;font-weight:800;cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}#console{font:11px ui-monospace,Consolas,monospace;line-height:1.6;background:#101315;border:1px solid #444;border-radius:7px;padding:10px;max-height:180px;overflow:auto;white-space:pre-wrap;margin-top:14px}.footer{color:#9c9c9c;font-size:10px;text-align:center;margin-top:12px}
-</style></head><body><main><div class="top"><span class="silver">MiPnP+</span> <span class="gold">PRO</span></div><div class="sub">1132 VETO / ZOOM SITE RESET</div><div class="status" id="status">Checking active tab...</div><p><strong class="warning">Heads up:</strong> This signs you out of Zoom in your browser. It clears cookies for Zoom domains and storage for the active Zoom origin. It cannot change Zoom account restrictions.</p><button disabled id="fix">FIX ZOOM SITE DATA</button><div id="console" role="log" aria-live="polite">Ready to log every operation.</div><div class="footer">LOCAL ONLY - NO DIAGNOSTIC UPLOADS</div></main><script src="popup.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MiPnP+ PRO 1132 VETO — Zoom Health Check</title>
+<style>
+:root{
+  --bg:#16181D;
+  --surface:#20232A;
+  --surface-2:#262A33;
+  --inset:#14161A;
+  --line:#414853;
+  --text:#E9EDF2;
+  --muted:#B3BBC7;
+  --faint:#8993A1;
+  --accent:#FDBF0F;
+  --on-accent:#0F1115;
+  --pass:#58D585;
+  --fail:#FF6B75;
+  --font:"Barlow Condensed",-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",sans-serif;
+  --display:"Share Tech Mono","Barlow Condensed",ui-monospace,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){
+  :root{
+    --bg:#E3E6EA;
+    --surface:#EFF1F4;
+    --surface-2:#D6DBE2;
+    --inset:#F7F8FA;
+    --line:#B7BEC9;
+    --text:#14161A;
+    --muted:#404954;
+    --faint:#637080;
+    --accent:#FDBF0F;
+    --on-accent:#0F1115;
+    --pass:#187A40;
+    --fail:#C33243;
+    color-scheme:light;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.45 var(--font);min-width:340px;-webkit-font-smoothing:antialiased}
+main{padding:16px}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.brand-wrap{display:flex;align-items:center;gap:10px}
+.brand-logo{width:38px;height:38px;object-fit:contain;flex-shrink:0}
+.brand{display:flex;flex-direction:column;gap:2px}
+.top{font:400 16px/1 var(--display);letter-spacing:.03em}
+.silver{color:var(--text)}
+.pro{color:var(--accent)}
+.sub{font-family:var(--display);font-size:10px;letter-spacing:.08em;color:var(--faint)}
+.plate{font-family:var(--display);font-size:10.5px;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:3px 7px;white-space:nowrap}
+.status{padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:4px;font-size:14px;margin:12px 0;color:var(--text)}
+p{line-height:1.45;color:var(--muted);font-size:14.5px;margin:0 0 12px}
+.warning{color:var(--text);font-weight:700}
+button{border:1px solid var(--accent);border-radius:4px;padding:11px 14px;width:100%;background:var(--accent);color:var(--on-accent);font:700 14.5px/1 var(--font);letter-spacing:.05em;text-transform:uppercase;cursor:pointer;transition:filter .12s ease}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:disabled{opacity:.48;cursor:not-allowed}
+#console{font:11.5px/1.55 var(--display);font-variant-numeric:tabular-nums;background:var(--inset);color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:10px;max-height:180px;overflow:auto;white-space:pre-wrap;margin-top:12px}
+.footer{color:var(--muted);font-family:var(--font);font-size:12.5px;font-weight:500;letter-spacing:.03em;text-align:center;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="head">
+    <div class="brand-wrap">
+      <img src="icon-48.png" alt="MiPnP+ PRO 1132 VETO emblem" class="brand-logo">
+      <div class="brand">
+        <div class="top"><span class="silver">MiPnP+</span> <span class="pro">PRO</span></div>
+        <div class="sub">1132 VETO · ZOOM HEALTH CHECK</div>
+      </div>
+    </div>
+    <span class="plate">1132 VETO</span>
+  </div>
+  <div class="status" id="status">Checking active tab...</div>
+  <p><strong class="warning">Heads up:</strong> This signs you out of Zoom in your browser. It clears cookies for Zoom domains and storage for the active Zoom origin. It cannot change Zoom account restrictions.</p>
+  <button disabled id="fix">Fix Zoom Site Data</button>
+  <div id="console" role="log" aria-live="polite">Ready to log every operation.</div>
+  <div class="footer">MiPnP+ PRO 1132 VETO</div>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

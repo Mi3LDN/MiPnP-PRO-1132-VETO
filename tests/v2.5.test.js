@@ -34,7 +34,7 @@ test('closeZoom asks Zoom to quit first and only forces it when it will not clos
   assert.equal(r1.method, 'quit'); assert.equal(calls.length, 1); assert.match(calls[0].join(' '), /osascript.*quit/);
   const seen = []; let stubborn = true;
   const r2 = await closeZoom({ platform: 'win32', run: async (f, a) => { seen.push(a.join(' ')); if (a.includes('/F')) stubborn = false; }, isRunning: async () => stubborn, graceMs: 30, forceMs: 50, pollMs: 5 });
-  assert.equal(r2.method, 'force'); assert.deepEqual(seen, ['/IM Zoom.exe /T', '/F /IM Zoom.exe /T']);
+  assert.equal(r2.method, 'force'); assert.deepEqual(seen, ['/IM Zoom.exe /T', '/F /IM Zoom.exe /T', '/F /IM ZoomWebviewHost.exe /T', '/F /IM zTscoder.exe /T']);
   const r3 = await closeZoom({ platform: 'darwin', run: async () => {}, isRunning: async () => true, graceMs: 20, forceMs: 20, pollMs: 5 });
   assert.equal(r3.status, 'failed');
   const r4 = await closeZoom({ isRunning: async () => false });
@@ -113,15 +113,15 @@ test('OS shows its product name and version, plus processor details', () => {
   assert.equal(processorLabel([{ model: 'Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz' }, {}], 'x64'), 'Intel Core i7-8700B, x64, 2 cores');
 });
 
-test('existing installs are migrated so every automation starts ticked', () => {
+test('existing installs are migrated to settingsVersion 4 with all automation defaults enabled', () => {
   const dir = tmp(); try {
     fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify({ automaticZoomUpdates: false, advancedResetEnabled: false, startZoomAfterCare: false, backups: [], history: [] }));
     const s = new Store(dir).get();
-    assert.equal(s.automaticZoomUpdates, true); assert.equal(s.advancedResetEnabled, true); assert.equal(s.closeZoomFirst, true); assert.equal(s.settingsVersion, 2);
+    assert.equal(s.autoDeviceTest, true); assert.equal(s.automaticZoomUpdates, true); assert.equal(s.automaticSafeMaintenance, true); assert.equal(s.advancedResetEnabled, true); assert.equal(s.closeZoomFirst, true); assert.equal(s.startZoomAfterCare, true); assert.equal(s.recoveryProfile, 'deep'); assert.equal(s.settingsVersion, 4);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 
-test('summary PDF is one landscape ANSI A page with a transparent logo, flat white/pink heading and colour-coded content', () => {
+test('summary PDF is one landscape ANSI A page with a transparent logo, flat white/yellow heading and colour-coded content', () => {
   const p = pdfSummary({ run_id: 'abc', outcome: 'Ready', readiness_score: 100, started_at: '2026-12-17T10:00:00Z', finished_at: '2026-12-17T10:01:00Z', system: { os: 'macOS 15.6' },
     tasks: [{ id: 'close-zoom', label: 'Close Zoom', status: 'passed', started_at: '2026-12-17T10:00:01Z' }], checks: [check('dns', 'DNS', 'pass', 'ok')] });
   const s = p.toString('latin1');
@@ -129,19 +129,19 @@ test('summary PDF is one landscape ANSI A page with a transparent logo, flat whi
   const content = s.match(/<< \/Filter \/FlateDecode \/Length (\d+) >>\nstream\n/);
   const start = s.indexOf(content[0]) + content[0].length;
   const ops = zlib.inflateSync(p.subarray(start, start + Number(content[1]))).toString('latin1');
-  assert.match(ops, /1\.000 1\.000 1\.000 rg\nBT \/FB 26 Tf [^\n]*\(Summary\) Tj/); assert.match(ops, /1\.000 0\.373 0\.796 rg\nBT \/FB 26 Tf [^\n]*\(Diagnostics Report\) Tj/, 'flat pink heading'); assert.doesNotMatch(ops, /7 Tr \/FB 26 Tf/, 'no metallic effect on the heading'); assert.doesNotMatch(ops, /SUMMARY DIAGNOSTICS REPORT/);
+  assert.match(ops, /1\.000 1\.000 1\.000 rg\nBT \/FB 26 Tf [^\n]*\(Summary\) Tj/); assert.match(ops, /0\.992 0\.749 0\.059 rg\nBT \/FB 26 Tf [^\n]*\(Diagnostics Report\) Tj/, 'flat logo amber heading'); assert.doesNotMatch(ops, /7 Tr \/FB 26 Tf/, 'no metallic effect on the heading'); assert.doesNotMatch(ops, /SUMMARY DIAGNOSTICS REPORT/);
   assert.doesNotMatch(ops, /\(MiPnP\+\) Tj ET q BT 7 Tr/, 'brand title is no longer repeated in the header');
-  assert.match(ops, /0\.616 0\.949 0\.796 rg/, 'pastel green used for passed items');
+  assert.match(ops, /0\.345 0\.835 0\.522 rg/, 'industrial green used for passed items');
 });
 
-test('logo assets are built from the approved artwork, with transparent corners', () => {
-  assert.ok(fs.statSync(path.join(root, 'assets', 'brand-source', 'MiPnP-PRO-reference.png')).size > 500_000);
+test('logo assets are built from the unified emblem artwork, with transparent corners', () => {
+  assert.ok(fs.statSync(path.join(root, 'assets', 'brand-source', 'MiPnP-PRO-icon-2026.png')).size > 100_000);
   const png = fs.readFileSync(path.join(root, 'assets', 'app-icon.png'));
   assert.equal(png[25], 6, 'app icon PNG has an alpha channel');
   const { decodePng } = require('../core/summary-pdf');
   const icon = decodePng(png);
-  assert.equal(icon.alpha[0], 0, 'corner is transparent'); assert.equal(icon.alpha[(icon.h >> 1) * icon.w + (icon.w >> 1)], 255, 'centre is opaque');
-  for (const f of ['wordmark.png', 'identity-horizontal.png', 'report-logo.png', 'app-icon.icns', 'app-icon.ico']) assert.ok(fs.existsSync(path.join(root, 'assets', f)), f);
+  assert.equal(icon.alpha[0], 0, 'corner is transparent'); assert.ok(icon.alpha[(icon.h >> 1) * icon.w + (icon.w >> 1)] >= 250, 'centre is opaque');
+  for (const f of ['logo.webp', 'report-logo.png', 'app-icon.icns', 'app-icon.ico']) assert.ok(fs.existsSync(path.join(root, 'assets', f)), f);
 });
 
 test('renderer: CSP-safe markup, start prompt, help, icon device buttons and an icon for every preflight check', () => {
@@ -151,9 +151,9 @@ test('renderer: CSP-safe markup, start prompt, help, icon device buttons and an 
   for (const id of ['run-dialog', 'help-button', 'help-dialog', 'os-name', 'os-cpu', 'meter', 'sum-system', 'sum-zoom', 'sum-exec']) assert.ok(html.includes(`id="${id}"`), id);
   for (const id of ['test-camera', 'test-mic', 'test-speaker']) assert.match(html, new RegExp(`id="${id}" class="device-btn"`));
   for (const s of ['st-pass', 'st-fail', 'os-darwin', 'os-win32']) assert.ok(html.includes(`<symbol id="${s}"`), s);
-  const cellList = js.match(/const CELLS=\[(.*?)\];/)[1];
-  const cells = [...cellList.matchAll(/\['([a-z-]+)','[^']+'\]/g)].map(m => m[1]);
-  assert.ok(cells.length >= 14);
+  const cellList = js.match(/const CELLS\s*=\s*\[([\s\S]*?)\];/)[1];
+  const cells = [...cellList.matchAll(/\['([a-z-]+)',\s*'[^']+'\]/g)].map(m => m[1]);
+  assert.ok(cells.length >= 20);
   for (const c of cells) assert.ok(html.includes(`<symbol id="i-${c}"`), `icon for ${c}`);
   assert.match(js, /n >= 100 \? 'pass' : n >= 75 \? 'warn' : 'fail'/, 'ring and bar colour thresholds');
   assert.doesNotMatch(html, /<em>|font-style:\s*italic/);

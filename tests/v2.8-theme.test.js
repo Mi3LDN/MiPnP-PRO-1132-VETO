@@ -15,7 +15,7 @@ test('industrial renderer has one source stylesheet and adaptive light/dark pale
   assert.match(css, /--surface:#20232A/);
   assert.match(css, /--bg:#E3E6EA/);
   assert.match(css, /--surface:#EFF1F4/);
-  assert.match(css, /--accent:#FACC15/);
+  assert.match(css, /--accent:#FDBF0F/);
   assert.match(css, /prefers-color-scheme:light/);
   assert.match(css, /:root\[data-theme="light"\]/);
   assert.doesNotMatch(css, /#00E5FF|#A26BFF|#FF5FCB|#9DF2CB|ai-lines\.svg|code-1132\.svg/);
@@ -23,15 +23,15 @@ test('industrial renderer has one source stylesheet and adaptive light/dark pale
   for(const mode of ['system','light','dark']) assert.match(html,new RegExp('value="'+mode+'"'));
 });
 
-test('no added CSS layer: renderer still loads its original single stylesheet', () => {
+test('no added CSS layer: renderer still loads its original single stylesheet with bundled WOFF2 fonts', () => {
   const html=read('renderer/index.html');
   assert.equal((html.match(/<link[^>]+rel="stylesheet"/g)||[]).length,1);
   assert.match(html,/href="\.\/styles\.css"/);
   const css=read('renderer/styles.css');
   assert.match(css,/font-family:var\(--font\)/);
-  assert.match(css,/JetBrainsMono-Regular\.ttf/);
-  assert.match(css,/JetBrainsMono-Bold\.ttf/);
-  assert.doesNotMatch(css,/MiPnP Display|Montserrat/);
+  assert.match(css,/BarlowCondensed-Regular\.woff2/);
+  assert.match(css,/ShareTechMono-Regular\.woff2/);
+  assert.doesNotMatch(css,/MiPnP Display|Montserrat|JetBrains Mono|--mono/);
 });
 
 test('approved logo and app icon variants remain intact', () => {

@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "1132 VETO by MiPnP+ PRO (Zoom Site Reset)",
-  "version": "2.8.0",
+  "name": "MiPnP+ PRO 1132 VETO — Zoom Health Check",
+  "version": "3.0.0",
   "description": "Consent-based Zoom-only cookie and active-origin storage reset.",
   "permissions": [
     "activeTab",
@@ -15,7 +15,7 @@
     "https://*.zoom.com/*"
   ],
   "action": {
-    "default_title": "1132 VETO — Zoom Site Reset",
+    "default_title": "MiPnP+ PRO 1132 VETO — Zoom Health Check",
     "default_popup": "popup.html"
   },
   "icons": {

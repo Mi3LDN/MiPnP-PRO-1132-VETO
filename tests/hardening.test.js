@@ -49,9 +49,10 @@ test('actual DNS repair triggers a second scan and comparison in the final repor
 test('local launch mode bundles only built-in Node dependencies and metallic assets',()=>{
  const root=path.join(__dirname,'..');const server=fs.readFileSync(path.join(root,'browser-server.js'),'utf8');
  const html=fs.readFileSync(path.join(root,'renderer/index.html'),'utf8');
- assert.match(server,/listen\(0,'127\.0\.0\.1'/);assert.match(server,/crypto\.randomBytes\(32\)/);assert.match(server,/Non-local host rejected/);
+ assert.match(server,/listen\(0,\s*'127\.0\.0\.1'/);assert.match(server,/crypto\.randomBytes\(32\)/);assert.match(server,/Non-local host rejected/);
  assert.match(html,/bridge-browser\.js/);assert.match(html,/connect-src 'self'/);
  assert.ok(fs.statSync(path.join(root,'assets','app-icon.png')).size>100_000);for(const s of [16,32,48,64,128,256,512])assert.ok(fs.existsSync(path.join(root,'assets','icons',`${s}x${s}.png`)));
- assert.ok(fs.existsSync(path.join(root,'assets','identity-horizontal.png')));
+ assert.ok(fs.existsSync(path.join(root,'assets','logo.webp')));
+ assert.ok(!fs.existsSync(path.join(root,'assets','identity-horizontal.png')));
  assert.doesNotMatch(fs.readFileSync(path.join(root,'renderer/styles.css'),'utf8'),/font-family:\s*ESP/i);
 });

@@ -1,32 +1,43 @@
 {
   "name": "mipnp-pro-1132-veto",
   "productName": "1132 VETO",
-  "version": "2.8.0",
+  "version": "3.0.0",
   "private": true,
-  "description": "Autonomous Zoom meeting-readiness, diagnostics, audited recovery and report suite for macOS and Windows",
+  "description": "Autonomous Zoom meeting-readiness, root-cause triage, audited recovery and report suite for macOS and Windows",
   "main": "main.js",
   "author": "MiPnP+ PRO",
   "license": "MIT",
   "scripts": {
-    "start": "electron .",
+    "dev": "tsx server.ts",
+    "start": "tsx server.ts",
+    "start:desktop": "electron .",
+    "start:local": "node browser-server.js",
     "diagnose": "node cli.js --open-report",
-    "dev": "electron . --dev",
-    "test": "node --test",
-    "check": "node scripts/check-syntax.js && npm test",
+    "build": "node scripts/check-syntax.js && npm run lint && npm test",
+    "lint": "tsc --noEmit",
+    "test": "node --test tests/*.test.js",
+    "check": "node scripts/check-syntax.js && npm run lint && npm test",
     "dist:mac": "electron-builder --mac dmg zip --x64 --arm64",
     "dist:win": "electron-builder --win nsis portable --x64 --arm64",
     "dist:linux": "electron-builder --linux AppImage --x64",
     "install:electron": "install-electron --no",
-    "start:local": "node browser-server.js",
-    "prepare:font": "node scripts/prepare-jetbrains-font.js",
+    "prepare:font": "node scripts/verify-fonts.js",
     "predist:mac": "npm run prepare:font && npm run prepare:icons",
     "predist:win": "npm run prepare:font && npm run prepare:icons",
     "predist:linux": "npm run prepare:font && npm run prepare:icons",
     "prepare:icons": "python scripts/prepare-brand-icons.py"
   },
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^4.21.2"
+  },
   "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.14.0",
     "electron": "45.8.0",
-    "electron-builder": "^26.4.0"
+    "electron-builder": "^26.4.0",
+    "tsx": "^4.21.0",
+    "typescript": "^7.0.2"
   },
   "build": {
     "appId": "app.mipnp.pro.1132veto",
@@ -43,13 +54,12 @@
       "core/**/*",
       "renderer/**/*",
       "locales/*.js",
+      "assets/logo.webp",
       "assets/app-icon.png",
       "assets/report-logo.png",
       "assets/fonts/**/*",
       "assets/brands/**/*",
-      "!**/*.map",
-      "assets/theme-logo-dark.webp",
-      "assets/theme-logo-light.webp"
+      "!**/*.map"
     ],
     "asar": true,
     "compression": "normal",
@@ -116,8 +126,7 @@
     "electron-winstaller": true
   },
   "mipnp": {
-    "updateRepo": "Mi3LDN/MiPnP-PRO-1132-VETO",
-    "updateChannel": "preview"
+    "updateRepo": "Mi3LDN/MiPnP-PRO-1132-VETO"
   },
   "repository": {
     "type": "git",

@@ -12,7 +12,7 @@ function result(id, name, status, detail, recommendation = '') {
 function platformReadiness(platform = process.platform, release = os.release()) {
   const major = Number(String(release).split('.')[0]);
   if (platform === 'darwin') {
-    if (!Number.isFinite(major)) return result('os-support', 'Operating-system compatibility', 'info', 'macOS version could not be classified automatically.', 'Verify current Zoom and MiPnP+ PRO system requirements.');
+    if (!Number.isFinite(major)) return result('os-support', 'Operating-system compatibility', 'info', 'macOS version could not be classified automatically.', 'Verify current Zoom and MiPnP+ PRO 1132 VETO system requirements.');
     if (major < 19) return result('os-support', 'Operating-system compatibility', 'warn', 'This macOS release is older than the minimum for current Zoom Workplace.', 'Update macOS to a supported version before installing a current Zoom release.');
     if (major < 22) return result('os-support', 'Operating-system compatibility', 'warn', 'This operating-system release may not be supported by the current desktop utility.', 'Check both the Zoom and platform fixer compatibility requirements.');
     return result('os-support', 'Operating-system compatibility', 'pass', 'macOS release meets the supported app minimum (macOS 13+).');
@@ -21,7 +21,7 @@ function platformReadiness(platform = process.platform, release = os.release()) 
     if (major < 10) return result('os-support', 'Operating-system compatibility', 'warn', 'Current Zoom Workplace requires Windows 10/11, not an earlier Windows release.', 'Upgrade Windows to a supported desktop edition.');
     return result('os-support', 'Operating-system compatibility', 'pass', 'Windows kernel version is compatible with Windows 10/11; edition and S Mode are not independently verified.');
   }
-  return result('os-support', 'Operating-system compatibility', 'info', 'This MiPnP+ PRO recovery build targets Windows and macOS.', 'Use an officially supported Zoom client for this operating system.');
+  return result('os-support', 'Operating-system compatibility', 'info', 'This MiPnP+ PRO 1132 VETO recovery build targets Windows and macOS.', 'Use an officially supported Zoom client for this operating system.');
 }
 function hardwareReadiness({ memoryGb, logicalCores } = {}) {
   const mem = Number(memoryGb), cores = Number(logicalCores);

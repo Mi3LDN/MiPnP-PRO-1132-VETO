@@ -7,20 +7,29 @@
  *  Items whose backup copy does not exist (the move never happened) are left out when it is read back. */
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
+
 const MANIFEST = 'manifest.json';
 const KINDS = { recovery: 'cache', 'advanced-recovery': 'deep' };
 const validId = id => typeof id === 'string' && /^[0-9a-f-]{36}$/i.test(id);
 
 function writeJsonAtomic(file, data) {
-  const tmp = `${file}.${process.pid}.tmp`;
+  fs.mkdirSync(path.dirname(file), { recursive: true, mode: 0o700 });
+  const tmp = `${file}.${process.pid}.${crypto.randomBytes(4).toString('hex')}.tmp`;
   const fd = fs.openSync(tmp, 'w', 0o600);
-  try { fs.writeSync(fd, JSON.stringify(data, null, 2)); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
+  try {
+    fs.writeSync(fd, JSON.stringify(data, null, 2));
+    fs.fsyncSync(fd);
+  } finally {
+    fs.closeSync(fd);
+  }
   fs.renameSync(tmp, file);
 }
 
 class Journal {
   constructor(root, meta) {
-    this.root = root; this.file = path.join(root, MANIFEST);
+    this.root = root;
+    this.file = path.join(root, MANIFEST);
     this.data = { ...meta, moved: [], complete: false };
     fs.mkdirSync(root, { recursive: true, mode: 0o700 });
     this.write();
@@ -40,28 +49,61 @@ function removeSnapshotFolder(root) {
   try { fs.rmdirSync(root); } catch { /* not empty: leave it for inspection */ }
 }
 
-/** Move src to dest, failing (EEXIST / ENOTEMPTY) rather than replacing anything already at dest. */
-function moveNoReplace(src, dest, platform = process.platform) {
-  const st = fs.lstatSync(src);
+/** Cross-volume safe directory move: copies to a sibling staging dir, atomically claims dest, then deletes src. */
+function copyDirectoryNoReplace(src, dest, platform, fileSystem) {
+  const stage = `${dest}.exdev-${process.pid}-${crypto.randomBytes(4).toString('hex')}`;
+  try {
+    fileSystem.cpSync(src, stage, { recursive: true, force: false, errorOnExist: true, verbatimSymlinks: true });
+    if (platform === 'win32') {
+      if (fileSystem.existsSync(dest)) throw Object.assign(new Error(`${dest} already exists`), { code: 'EEXIST' });
+      fileSystem.renameSync(stage, dest);
+    } else {
+      fileSystem.mkdirSync(dest);
+      try { fileSystem.renameSync(stage, dest); }
+      catch (err) { try { fileSystem.rmdirSync(dest); } catch { /* not ours */ } throw err; }
+    }
+    fileSystem.rmSync(src, { recursive: true, force: true });
+  } catch (err) {
+    try { fileSystem.rmSync(stage, { recursive: true, force: true }); } catch { /* best effort */ }
+    throw err;
+  }
+}
+
+/** Move src to dest, failing (EEXIST / ENOTEMPTY) rather than replacing anything already at dest.
+ *  Handles cross-volume EXDEV moves safely for both files and directories. */
+function moveNoReplace(src, dest, platform = process.platform, fileSystem = fs) {
+  const st = fileSystem.lstatSync(src);
   if (st.isDirectory()) {
     if (platform === 'win32') {
-      // Windows never replaces an existing directory on rename; the check gives a clearer error.
-      if (fs.existsSync(dest)) throw Object.assign(new Error(`${dest} already exists`), { code: 'EEXIST' });
-      fs.renameSync(src, dest); return;
+      if (fileSystem.existsSync(dest)) throw Object.assign(new Error(`${dest} already exists`), { code: 'EEXIST' });
+      try { fileSystem.renameSync(src, dest); return; }
+      catch (err) {
+        if (err && err.code === 'EXDEV') { copyDirectoryNoReplace(src, dest, platform, fileSystem); return; }
+        throw err;
+      }
     }
     // POSIX rename() can replace an empty directory. Claim the name first (mkdir fails if anything is there);
     // the rename can then only replace our own empty claim, and fails if anything was written into it.
-    fs.mkdirSync(dest);
-    try { fs.renameSync(src, dest); } catch (error) { try { fs.rmdirSync(dest); } catch { /* not ours to remove */ } throw error; }
-    return;
+    fileSystem.mkdirSync(dest);
+    try {
+      fileSystem.renameSync(src, dest);
+      return;
+    } catch (error) {
+      try { fileSystem.rmdirSync(dest); } catch { /* not ours to remove */ }
+      if (error && error.code === 'EXDEV') {
+        copyDirectoryNoReplace(src, dest, platform, fileSystem);
+        return;
+      }
+      throw error;
+    }
   }
   // Files: a hard link fails with EEXIST if dest exists, on every platform.
-  try { fs.linkSync(src, dest); }
+  try { fileSystem.linkSync(src, dest); }
   catch (error) {
     if (error.code === 'EEXIST') throw error;
-    fs.copyFileSync(src, dest, fs.constants.COPYFILE_EXCL); // file systems without hard links
+    fileSystem.copyFileSync(src, dest, fileSystem.constants.COPYFILE_EXCL); // EXDEV or file systems without hard links
   }
-  fs.unlinkSync(src);
+  fileSystem.unlinkSync(src);
 }
 
 /** Every snapshot on disk, including ones whose record was never saved. */
@@ -80,7 +122,14 @@ function discoverSnapshots(baseDir) {
       const inside = p => path.resolve(String(p)).startsWith(path.resolve(root) + path.sep);
       const moved = data.moved.filter(i => i && typeof i.from === 'string' && typeof i.to === 'string' && inside(i.to) && fs.existsSync(i.to));
       if (!moved.length) continue;
-      found.push({ id, type, at: data.at || null, label: data.label || (type === 'deep' ? 'Advanced Zoom local-state reset' : 'Zoom cache refresh'), moved, interrupted: data.complete !== true });
+      found.push({
+        id,
+        type,
+        at: data.at || null,
+        label: data.label || (type === 'deep' ? 'Advanced Zoom local-state reset' : 'Zoom cache refresh'),
+        moved,
+        interrupted: data.complete !== true
+      });
     }
   }
   return found;

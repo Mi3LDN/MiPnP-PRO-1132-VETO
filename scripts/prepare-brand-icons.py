@@ -1,26 +1,20 @@
 #!/usr/bin/env python3
-"""Generate native + website icons from the approved dark 1132 VETO emblem.
+"""Generate native + website icons from the unified MiPnP+ PRO 1132 VETO emblem.
 
-Light logo is UI-only. The dark logo is the permanent installed app identity.
 Run during CI build before electron-builder (Pillow is a build dependency).
 """
 from pathlib import Path
-from PIL import Image, ImageOps, ImageFilter
+from PIL import Image, ImageOps
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets" / "theme-logo-dark.webp"
-LIGHT = ROOT / "assets" / "theme-logo-light.webp"
+SOURCE = ROOT / "assets" / "logo.webp"
 OUT = ROOT / "assets"
 
 def main():
-    # Check both theme assets can be decoded; packaging must never ship broken logos.
-    with Image.open(LIGHT) as alternate:
-        alternate.load()
-        if alternate.width < 64: raise SystemExit("Light emblem is not valid.")
     with Image.open(SOURCE) as img:
         rgba = img.convert("RGBA")
         if rgba.width < 64 or rgba.height < 64:
-            raise SystemExit("Dark emblem is too small for icon preparation.")
+            raise SystemExit("Emblem is too small for icon preparation.")
         master = ImageOps.contain(rgba, (1024, 1024), Image.Resampling.LANCZOS)
         canvas = Image.new("RGBA", (1024, 1024), (0, 0, 0, 0))
         canvas.alpha_composite(master, ((1024-master.width)//2,(1024-master.height)//2))

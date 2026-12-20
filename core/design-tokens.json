@@ -1,0 +1,56 @@
+{
+  "version": "3.0.0",
+  "brand": {
+    "appName": "1132 VETO",
+    "brandName": "MiPnP+ PRO 1132 VETO",
+    "fullTitle": "MiPnP+ PRO 1132 VETO — Zoom Health Check"
+  },
+  "typography": {
+    "ui": "\"Barlow Condensed\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"Noto Sans\", sans-serif",
+    "display": "\"Share Tech Mono\", \"Barlow Condensed\", ui-monospace, monospace"
+  },
+  "radius": {
+    "panel": "6px",
+    "control": "4px"
+  },
+  "themes": {
+    "dark": {
+      "bg": "#16181D",
+      "surface": "#20232A",
+      "surface2": "#262A33",
+      "surface3": "#323741",
+      "inset": "#14161A",
+      "line": "#414853",
+      "metalEdge": "#707A86",
+      "text": "#E9EDF2",
+      "muted": "#B3BBC7",
+      "faint": "#8993A1",
+      "accent": "#FDBF0F",
+      "accentSoft": "rgba(253,191,15,.14)",
+      "onAccent": "#0F1115",
+      "pass": "#58D585",
+      "warn": "#FDBF0F",
+      "fail": "#FF6B75",
+      "info": "#7DA2C8"
+    },
+    "light": {
+      "bg": "#E3E6EA",
+      "surface": "#EFF1F4",
+      "surface2": "#D6DBE2",
+      "surface3": "#C5CAD3",
+      "inset": "#F7F8FA",
+      "line": "#B7BEC9",
+      "metalEdge": "#8993A0",
+      "text": "#14161A",
+      "muted": "#404954",
+      "faint": "#637080",
+      "accent": "#FDBF0F",
+      "accentSoft": "rgba(253,191,15,.16)",
+      "onAccent": "#0F1115",
+      "pass": "#187A40",
+      "warn": "#B88400",
+      "fail": "#C33243",
+      "info": "#2E6091"
+    }
+  }
+}

@@ -6,8 +6,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
-// the app's dark theme: charcoal page, flat matte grey panels, four accents
-const COL = { ink: '#ECEEF2', grey: '#9BA1AC', line: '#41454D', paper: '#1F2126', card: '#2C2F35', card2: '#363940', rowAlt: '#31343B', dark: '#14161A', charcoal: '#1F2126', orange: '#FF5FCB', cyan: '#00E5FF', green: '#9DF2CB', amber: '#FFC266', red: '#FF5C7C', muted: '#9BA1AC' };
+// Unified v3.0 industrial dark theme (aligned with core/design-tokens.json)
+const COL = { ink: '#E9EDF2', grey: '#B3BBC7', line: '#414853', paper: '#16181D', card: '#20232A', card2: '#262A33', rowAlt: '#1C1F26', dark: '#0F1115', charcoal: '#16181D', accent: '#FDBF0F', info: '#7DA2C8', green: '#58D585', amber: '#FDBF0F', red: '#FF6B75', muted: '#8993A1' };
 const { aiLinesSvg } = require('./ai-lines');
 const tone = s => ['pass', 'passed', 'ready'].includes(String(s).toLowerCase()) ? 'pass'
   : ['fail', 'failed', 'incomplete'].includes(String(s).toLowerCase()) ? 'fail'
@@ -49,7 +49,11 @@ function summaryHtml(report, L, options = {}) {
   const passedChecks = checks.filter(x => x.status === 'pass').length, warnChecks = checks.filter(x => x.status === 'warn' || x.status === 'fail').length;
   const ot = tone(outcomeEn), bannerTone = score === 100 ? 'pass' : ot === 'pass' ? 'warn' : ot;
   const scoreCol = score === null ? COL.muted : score === 100 ? COL.green : score >= 75 ? COL.amber : COL.red;
-  const explain = report.error ? t('Run incomplete: {0}', tr(report.error)) : outcomeEn === 'Ready' ? t('Diagnostics completed. No outstanding items were found in the measured checks.') : t('Diagnostics completed with {0} item(s) to review below.', warnChecks + deferred.length);
+  const triagePrimary = report.triage?.primaryDiagnosis;
+  const explain = report.error ? t('Run incomplete: {0}', tr(report.error))
+    : triagePrimary && triagePrimary.severity !== 'ok' ? `${tr(triagePrimary.title)}: ${tr(triagePrimary.summary)}`
+    : outcomeEn === 'Ready' ? t('Diagnostics completed. No outstanding items were found in the measured checks.')
+    : t('Diagnostics completed with {0} item(s) to review below.', warnChecks + deferred.length);
   const nm = t('Not measured');
   const dev = (() => { const d = report.device_tests || {}; const k = ['camera', 'mic', 'speaker'].filter(x => d[x]); if (!k.length) return [t('Not tested yet'), 'none']; const bad = k.filter(x => d[x].status === 'fail'); return bad.length ? [t('Problem: {0}', bad.map(x => t(x === 'mic' ? 'microphone' : x)).join(', ')), 'fail'] : [t('{0}/3 tested OK', k.length), 'pass']; })();
   const close = tasks.find(x => x.id === 'close-zoom');
@@ -88,6 +92,7 @@ function summaryHtml(report, L, options = {}) {
   ];
   const seen = new Set(), uniq = items.filter(i => { const k = i.title + i.detail; if (seen.has(k)) return false; seen.add(k); return true; });
   const recs = [...new Set([
+    ...(report.triage?.actionPlan || []).map(a => tr(a.title)),
     ...checks.filter(x => ['fail', 'warn'].includes(x.status) && x.recommendation).map(x => tr(x.recommendation)),
     ...(deferred.length ? [t('Review the deferred items above, then run the recovery again.')] : [])
   ])];
@@ -95,7 +100,7 @@ function summaryHtml(report, L, options = {}) {
   if (recs.length < 3) recs.push(t('Re-run diagnostics after any change to confirm a Ready status.'));
   if (recs.length < 3 && score !== 100) recs.push(t('Keep this report in case Zoom Support asks for it.'));
 
-  const head = (title, ic) => `<div class="sh">${icon(ic, 15, COL.cyan)}<span>${esc(t(title))}</span></div>`;
+  const head = (title, ic) => `<div class="sh">${icon(ic, 15, COL.accent)}<span>${esc(t(title))}</span></div>`;
   const cardHtml = ([title, ic, rs], i) => `<div class="card" style="inset-inline-start:${26 + i * 188}pt">${head(title, ic)}${rs.map(([label, value, st]) => {
     const tt = st ? tone(st) : null, strong = Boolean(tt && tt !== 'none');
     return `<div class="kv"><span class="k">${esc(t(label))}</span><span class="v${strong ? ' b' : ''}" style="color:${strong ? toneColour(tt) : COL.ink}">${esc(value)}</span>${tt ? statusIcon(tt, 10.4) : ''}</div>`;
@@ -111,12 +116,12 @@ html,body{width:792pt;height:612pt;overflow:hidden}
 body{position:relative;background:${COL.paper};color:${COL.ink};font-family:"Helvetica Neue",Helvetica,Arial,"Segoe UI","Noto Sans","Noto Sans Arabic","Noto Sans Devanagari","PingFang SC","Microsoft YaHei","Hiragino Sans","Yu Gothic","Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .abs{position:absolute}
 .band{left:0;right:0;top:0;height:112pt;background:${COL.charcoal}}
-.bandline{left:0;right:0;top:112pt;height:3pt;background:linear-gradient(90deg,#00E5FF,#A26BFF 33%,#FF5FCB 66%,#9DF2CB)}
-.lines{top:0;left:120pt;width:672pt;height:112pt}.lines svg{width:100%;height:100%;display:block}
+.bandline{left:0;right:0;top:112pt;height:3pt;background:${COL.accent}}
+.lines{top:0;left:120pt;width:672pt;height:112pt;opacity:.35}.lines svg{width:100%;height:100%;display:block}
 [dir=rtl] .lines{left:0;transform:scaleX(-1)}
 .logo{top:10pt;inset-inline-start:26pt;width:92pt;height:92pt}
 .title{top:30pt;inset-inline-start:134pt;font-size:26pt;font-weight:700;line-height:1.1;white-space:nowrap;padding-bottom:4pt}
-.title .w{color:#fff}.title .o{color:${COL.orange}}
+.title .w{color:#fff}.title .o{color:${COL.accent}}
 .sub{top:84pt;inset-inline-start:134pt;font-size:8pt;color:${COL.muted};white-space:nowrap}
 .banner{top:22pt;inset-inline-start:512pt;width:254pt;height:66pt;border-radius:10pt;background:${COL.card};display:flex;align-items:center;gap:9pt;padding:0 14pt}
 .banner .mid{flex:1;min-width:0}.banner .lbl{font-size:7.6pt;font-weight:700;color:${COL.muted};letter-spacing:.8pt;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -168,8 +173,8 @@ ${hidden > 0 ? `<div class="more">${esc(t('+ {0} more task(s) (including skipped
 ${uniq.length ? uniq.slice(0, 4).map(it => `<div class="item">${statusIcon(it.t, 16)}<div class="body"><div class="tt">${esc(tr(it.title))}</div><div class="dd">${esc(tr(it.detail || ''))}</div></div><span class="tag" style="color:${toneColour(it.t)};border-color:${toneColour(it.t)};background:${it.t === 'fail' ? '#4A2932' : '#4A402B'}">${esc(t(it.t === 'fail' ? 'Failed' : 'Warning'))}</span></div>`).join('')
   : `<div class="ok">${statusIcon('pass', 18)}<div><b>${esc(t('Nothing needs attention.'))}</b><span>${esc(t('All measured checks passed.'))}</span></div></div>`}
 ${uniq.length > 4 ? `<div class="more">${esc(t('+ {0} more in the TXT / JSON files.', uniq.length - 4))}</div>` : ''}</div>
-<div class="abs next"><div class="nh">${icon('target', 14, COL.cyan)}<span>${esc(t('Recommended Next Steps'))}</span></div><div class="cols">${recs.slice(0, 3).map((r, i) => `<div class="col"><span class="num">${i + 1}</span><span class="txt">${esc(r)}</span></div>`).join('')}</div></div>
-<div class="abs foot"><span class="id">${esc(t('Report ID: {0} | Generated: {1} | Device: {2}', report.run_id || 'unknown', generated, report.system?.os || t('Unknown')))}</span><span class="brand">MiPnP+ <span class="p">PRO | 1132 VETO</span></span></div>
+<div class="abs next"><div class="nh">${icon('target', 14, COL.accent)}<span>${esc(t('Recommended Next Steps'))}</span></div><div class="cols">${recs.slice(0, 3).map((r, i) => `<div class="col"><span class="num">${i + 1}</span><span class="txt">${esc(r)}</span></div>`).join('')}</div></div>
+<div class="abs foot"><span class="id">${esc(t('Report ID: {0} | Generated: {1} | Device: {2}', report.run_id || 'unknown', generated, report.system?.os || t('Unknown')))}</span><span class="brand">MiPnP+ <span class="p">PRO 1132 VETO · ZOOM HEALTH CHECK</span></span></div>
 </body></html>`;
 }
 module.exports = { summaryHtml };

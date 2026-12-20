@@ -8,20 +8,17 @@ It does **not** load any former theme skin or layering overrides.
 - **System (Auto)** — default. Follows macOS/Windows light/dark setting, including live changes.
 - **Light** — bead-blasted silver aluminium (`#E3E6EA`, panels `#EFF1F4`).
 - **Dark** — anodised gunmetal (`#16181D`, panels `#20232A`).
-- Both use precise edges, restrained metallic surface gradients, 3–4 px radii and safety yellow `#FACC15`.
-- State colours remain meaningful (green success, yellow warning, red error); status is never colour-only.
+- Both use precise edges, restrained metallic surface gradients, 3–4 px radii and logo amber `#FDBF0F`.
+- State colours remain meaningful (green success, amber warning `#FDBF0F`, red error); status is never colour-only.
 - Choose **Settings → Appearance**. Selection persists in `state.json` as `theme`.
 
 ## Typography
 
-**JetBrains Mono** is the only named UI font family in the desktop stylesheet.
-Regular and Bold are fetched from the official JetBrains release **v2.304** at build-time by
-`scripts/prepare-jetbrains-font.js`, with the distribution SHA-256 checked before
-extraction and the OFL licence copied to the package. No ad hoc font substitutes are
-declared in app styles. Native fallback for glyphs outside JetBrains Mono's coverage may
-be provided by the operating system, notably in some of the fourteen translations.
+**Barlow Condensed** (Regular, Medium, SemiBold, Bold) is the tall, narrow industrial UI font family across the desktop app, footer links, dialogs, and website.
+**Share Tech Mono** is used for narrow ANSI headers (`MiPnP+ PRO 1132 VETO` / `ZOOM HEALTH CHECK`), badges, readiness meter telemetry, and the process console, with `1132` in logo amber `#FDBF0F` and `PRO` as a transparent cutout inside a white filled box.
+All WOFF2 font files are bundled locally in `assets/fonts/` and `website/assets/fonts/` and verified by `scripts/verify-fonts.js`.
 
-The ANSI terminal logo and ANSI export remain separate and unchanged.
+The ANSI terminal logo and ANSI export use the exact logo colour `#FDBF0F` (`253;191;15`).
 
 ## Scope
 

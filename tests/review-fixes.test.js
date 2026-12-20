@@ -38,9 +38,13 @@ test('Windows installer check matches the Organisation field exactly and accepts
   assert.equal(windowsSubjectOk(''), false);
 });
 
-test('every automation is on by default; the pre-run prompt is where the user unticks', () => {
-  const root = tmp(); try { const s = new Store(root).get(); for (const k of ['automaticZoomUpdates','automaticSafeMaintenance','maintenanceConsent','advancedResetEnabled','startZoomAfterCare','closeZoomFirst']) assert.equal(s[k], true, k); }
-  finally { fs.rmSync(root, { recursive: true, force: true }); }
+test('all recovery automation defaults are enabled by default while start prompt still lets users review', () => {
+  const root = tmp(); try {
+    const s = new Store(root).get();
+    for (const k of ['autoDeviceTest', 'automaticZoomUpdates', 'automaticSafeMaintenance', 'maintenanceConsent', 'advancedResetEnabled', 'startZoomAfterCare', 'closeZoomFirst']) assert.equal(s[k], true, k);
+    assert.equal(s.recoveryProfile, 'deep');
+    assert.equal(s.settingsVersion, 4);
+  } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 
 test('unattended background runs never prompt, open installers or launch Zoom', async () => {

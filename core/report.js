@@ -63,14 +63,14 @@ function simplePdf(lines) {
     const contentLines = [
       '0.10 0.12 0.14 rg 0 763 612 79 re f',
       '0.84 0.66 0.17 rg 0 760 612 4 re f',
-      '0.95 0.85 0.57 rg BT /F2 16 Tf 38 806 Td (MiPnP+ PRO  /  1132 VETO) Tj ET',
-      '0.67 0.67 0.66 rg BT /F1 9 Tf 38 787 Td (AUTONOMOUS RECOVERY ENGINE  -  LOCAL DIAGNOSTIC REPORT) Tj ET',
+      '0.95 0.85 0.57 rg BT /F2 16 Tf 38 806 Td (MiPnP+ PRO 1132 VETO) Tj ET',
+      '0.67 0.67 0.66 rg BT /F1 9 Tf 38 787 Td (ZOOM HEALTH CHECK  -  LOCAL DIAGNOSTIC REPORT) Tj ET',
       '0.16 0.19 0.22 rg BT /F1 9 Tf 38 738 Td 13 TL'
     ];
     for (const line of pages[n]) contentLines.push(`(${escPdf(line)}) Tj T*`);
     contentLines.push('ET');
     contentLines.push(`0.75 0.59 0.19 rg 38 59 536 1 re f`);
-    contentLines.push(`0.35 0.37 0.40 rg BT /F1 8 Tf 38 42 Td (MiPnP+ PRO  /  PRIVATE DIAGNOSTIC REPORT) Tj ET`);
+    contentLines.push(`0.35 0.37 0.40 rg BT /F1 8 Tf 38 42 Td (MiPnP+ PRO 1132 VETO  .  ZOOM HEALTH CHECK) Tj ET`);
     contentLines.push(`0.35 0.37 0.40 rg BT /F1 8 Tf 525 42 Td (PAGE ${n + 1}/${pages.length}) Tj ET`);
     const content = contentLines.join('\n');
     const bytes = Buffer.byteLength(content, 'latin1');
@@ -113,19 +113,29 @@ function ansiTone(line) {
 function reportAnsi(report) { return require('./ansi-logo').ansiBanner({ version: report.system?.appVersion || '' }) + '\n\n' + reportLines(report).map(ansiTone).join('\n') + '\n' + ANSI.reset; }
 function reportLines(report) {
   const lines = [
-    'MiPnP+ PRO - 1132 VETO | AUTONOMOUS DIAGNOSTIC REPORT',
-    '=======================================================',
-    `Run ID: ${report.run_id}`, `Started: ${report.started_at}`, `Finished: ${report.finished_at || 'Interrupted'}`,
+    'MiPnP+ PRO 1132 VETO | ZOOM HEALTH CHECK — DIAGNOSTIC REPORT',
+    '============================================================',
+    `Run ID: ${report.run_id} | Profile: ${report.profile || 'standard'} | Schema: v${report.schema_version || 2}`,
+    `Started: ${report.started_at}`, `Finished: ${report.finished_at || 'Interrupted'}`,
     `Result: ${report.outcome || 'Incomplete'} | Readiness: ${report.readiness_score ?? 'N/A'}/100`,
-    `Baseline readiness: ${report.baseline_readiness_score ?? 'N/A'}/100 | Post-repair readiness: ${report.post_readiness_score ?? 'Not run'}`, 
+    `Baseline readiness: ${report.baseline_readiness_score ?? 'N/A'}/100 | Post-repair readiness: ${report.post_readiness_score ?? 'Not run'}`,
     `System: ${report.system?.os || 'Unverified'} | Architecture: ${report.system?.arch || 'N/A'}`,
     `Zoom: ${report.zoom?.installed ? 'Installed' : 'Not detected'} | Version: ${report.zoom?.version || 'Unknown'} | Running: ${report.zoom?.running ? 'Yes' : 'No'}`,
     `Update check: ${report.zoom?.update?.status || 'Not checked'} | Latest release: ${report.zoom?.update?.latestVersion || 'Unverified'}`,
-    `Network to Zoom: latency ${report.network_quality?.latency_ms ?? 'n/a'} ms | jitter ${report.network_quality?.jitter_ms ?? 'n/a'} ms | download ${report.network_quality?.download_mbps ?? 'n/a'} Mbps`,
+    `Network to Zoom: latency ${report.network_quality?.latency_ms ?? 'n/a'} ms | jitter ${report.network_quality?.jitter_ms ?? 'n/a'} ms | download ${report.network_quality?.download_mbps ?? 'n/a'} Mbps${Number.isFinite(report.network_quality?.loss_pct) && report.network_quality.loss_pct > 0 ? ` | loss ${report.network_quality.loss_pct}%` : ''}`,
     `Device tests: ${['camera', 'mic', 'speaker'].map(k => { const d = report.device_tests?.[k]; return `${k === 'mic' ? 'microphone' : k} ${d ? (d.status === 'pass' ? 'OK' : 'problem') : 'not tested'}`; }).join(' | ')}`,
-    `Meeting check: ${report.meeting ? (report.meeting.in_meeting ? 'a meeting appeared to be in progress' : 'no meeting detected') : 'not needed (Zoom was not running)'}`,
-    '', 'TASK-BY-TASK AUDIT', '------------------'
+    `Meeting check: ${report.meeting ? (report.meeting.in_meeting ? 'a meeting appeared to be in progress' : 'no meeting detected') : 'not needed (Zoom was not running)'}`
   ];
+  if (report.triage?.primaryDiagnosis) {
+    lines.push('', 'ROOT-CAUSE TRIAGE', '-----------------');
+    lines.push(`Primary diagnosis (${report.triage.primaryDiagnosis.confidence}): ${redact(report.triage.primaryDiagnosis.title)}`);
+    lines.push(`Summary: ${redact(report.triage.primaryDiagnosis.summary)}`);
+    lines.push(`Error 1132 assessment: ${redact(report.triage.error1132Assessment || '')}`);
+    for (const c of report.triage.correlations || []) {
+      lines.push(`- [${String(c.severity || 'info').toUpperCase()}] ${redact(c.title)}: ${redact(c.summary)}`);
+    }
+  }
+  lines.push('', 'TASK-BY-TASK AUDIT', '------------------');
   for (const task of report.tasks || []) lines.push(`${String(task.status).toUpperCase().padEnd(9)} ${String(task.label).slice(0, 28).padEnd(29)} ${task.elapsed_ms ?? 0}ms | ${redact(task.detail || '')}`);
   lines.push('', 'DIAGNOSTIC DETAILS', '------------------');
   for (const c of report.checks || []) {
@@ -146,6 +156,27 @@ function reportLines(report) {
   lines.push('', '1132 GUIDANCE', '-------------', 'Error 1132 may require Zoom Support. This utility does not change account restrictions.', 'If error 1132 persists, use the Report to Zoom option at the error dialog and confirm the subsequent email.', 'https://support.zoom.com/hc/en/article?id=zm_kb&sysparm_article=KB0069762', '', 'PRIVACY', '-------', 'Locally generated report. Private addresses, emails and system usernames are masked.', 'No credentials, meeting/chat content, or Zoom logs are included.', `Audit event chain: ${report.audit_hash || 'N/A'}`);
   return lines;
 }
+
+function pruneManualLog(filePath, days = 30, maxEntries = 500) {
+  if (!fs.existsSync(filePath)) return 0;
+  const cutoff = Date.now() - Math.max(7, days) * 86400_000;
+  const raw = fs.readFileSync(filePath, 'utf8').trim();
+  if (!raw) return 0;
+  const kept = [];
+  for (const line of raw.split('\n')) {
+    if (!line.trim()) continue;
+    try {
+      const entry = JSON.parse(line);
+      if (!entry.at || Date.parse(entry.at) >= cutoff) kept.push(line);
+    } catch { /* drop malformed lines */ }
+  }
+  const trimmed = kept.slice(-maxEntries);
+  const tmp = `${filePath}.${process.pid}.tmp`;
+  fs.writeFileSync(tmp, trimmed.length ? trimmed.join('\n') + '\n' : '', { mode: 0o600 });
+  fs.renameSync(tmp, filePath);
+  return trimmed.length;
+}
+
 class ReportStore {
   constructor(baseDir) { this.root = path.join(baseDir, 'runs'); fs.mkdirSync(this.root, { recursive: true, mode: 0o700 }); }
   folder(runId) { return path.join(this.root, safeRunId(runId)); }
@@ -153,7 +184,7 @@ class ReportStore {
   event(runId, event) { fs.appendFileSync(path.join(this.folder(runId), 'audit.jsonl'), JSON.stringify(event) + '\n', { encoding: 'utf8', mode: 0o600 }); }
   save(report) {
     const dir = this.folder(report.run_id); fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
-    const file = path.join(dir, 'report.json'); const tmp = file + '.tmp';
+    const file = path.join(dir, 'report.json'); const tmp = `${file}.${process.pid}.tmp`;
     fs.writeFileSync(tmp, JSON.stringify(sanitized(report), null, 2), { mode: 0o600 }); fs.renameSync(tmp, file);
   }
   complete(report) {
@@ -181,9 +212,28 @@ class ReportStore {
     return { valid: stored.audit_hash === previous, events: events.length, reason: stored.audit_hash === previous ? 'Verified chain' : 'Final hash mismatch', final_hash: previous };
   }
   list() {
-    return fs.readdirSync(this.root, { withFileTypes: true }).filter(e => e.isDirectory() && /^[0-9a-f-]{36}$/i.test(e.name)).map(e => { try { const r = this.get(e.name); return { id: r.run_id, started_at: r.started_at, finished_at: r.finished_at, outcome: r.outcome, readiness_score: r.readiness_score, task_count: r.tasks?.length || 0 }; } catch { return null; } }).filter(Boolean).sort((a,b) => b.started_at.localeCompare(a.started_at));
+    return fs.readdirSync(this.root, { withFileTypes: true })
+      .filter(e => e.isDirectory() && /^[0-9a-f-]{36}$/i.test(e.name))
+      .map(e => {
+        try {
+          const r = this.get(e.name);
+          return {
+            id: r.run_id,
+            started_at: r.started_at,
+            finished_at: r.finished_at,
+            outcome: r.outcome,
+            readiness_score: r.readiness_score,
+            baseline_readiness_score: r.baseline_readiness_score ?? null,
+            profile: r.profile || 'standard',
+            diagnosis: r.triage?.primaryDiagnosis?.title || null,
+            task_count: r.tasks?.length || 0
+          };
+        } catch { return null; }
+      })
+      .filter(Boolean)
+      .sort((a, b) => b.started_at.localeCompare(a.started_at));
   }
-  exportFile(runId, format) { if (!['pdf','txt','json','ansi'].includes(format)) throw new Error('Unsupported report format.'); return path.join(this.folder(runId), format === 'json' ? 'report.json' : `summary.${format}`); }
+  exportFile(runId, format) { if (!['pdf', 'txt', 'json', 'ansi'].includes(format)) throw new Error('Unsupported report format.'); return path.join(this.folder(runId), format === 'json' ? 'report.json' : `summary.${format}`); }
   prune(days = 30) {
     const cutoff = Date.now() - Math.max(7, days) * 86400_000;
     for (const item of this.list()) {
@@ -192,4 +242,4 @@ class ReportStore {
     }
   }
 }
-module.exports = { ReportStore, reportLines, reportAnsi, simplePdf, sanitized, redact };
+module.exports = { ReportStore, reportLines, reportAnsi, simplePdf, sanitized, redact, pruneManualLog };

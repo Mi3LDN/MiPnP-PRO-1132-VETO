@@ -1,11 +1,10 @@
 'use strict';
-// "AI lines": faint circuit traces that start at the logo's edge (x = 0) and run toward the far end of a header,
-// drawn like a circuit board: straight runs, angled jogs between lanes, round dot terminals, and a few loose
-// segments with a dot at each end. Every trace carries all four accents (cyan, purple, pink, pastel green) as its
-// own gradient, each trace starting from a different accent, so the whole bundle mixes all four.
+// "AI lines": faint semi-transparent logo amber (#FDBF0F) circuit traces that start at the logo's edge (x = 0)
+// and run toward the far end of a header, drawn like a circuit board: straight runs, angled jogs between lanes,
+// round dot terminals, and a few loose segments with a dot at each end.
 // One source for everything: the app/website SVGs (scripts/brand/ai-lines.js) and both PDF renderers.
 
-const HEX = { cyan: '#00E5FF', purple: '#A26BFF', pink: '#FF5FCB', green: '#9DF2CB' };
+const HEX = { cyan: '#FDBF0F', purple: '#FDBF0F', pink: '#FDBF0F', green: '#FDBF0F' };
 const HUES = Object.keys(HEX);
 const RGB = Object.fromEntries(HUES.map(h => [h, [1, 3, 5].map(i => parseInt(HEX[h].slice(i, i + 2), 16) / 255)]));
 const SLOPE = 1.7; // jog: horizontal distance per unit of vertical change
@@ -65,11 +64,11 @@ function colourAt(t, x, lane = 8) {
   const s = stopsFor(t), i = Math.min(2, Math.floor(f)), u = f - i;
   return RGB[s[i]].map((v, j) => v + (RGB[s[i + 1]][j] - v) * u);
 }
-// Opacity along the width: strongest at the logo, fading toward the far end.
-const fade = (x, W) => { const f = Math.min(1, Math.max(0, x / W)); return f < 0.35 ? 0.6 - (0.32 * f / 0.35) : 0.28 - 0.16 * (f - 0.35) / 0.65; };
+// Opacity along the width: semi-transparent yellow strongest near the logo, fading smoothly outward.
+const fade = (x, W) => { const f = Math.min(1, Math.max(0, x / W)); return f < 0.35 ? 0.44 - (0.24 * f / 0.35) : 0.20 - 0.12 * (f - 0.35) / 0.65; };
 
 /** Complete SVG markup. Used for the app/website files and inline in HTML reports. */
-function aiLinesSvg(W, H, { traces = {}, stroke = 1.2, dot = 2, id = 'al', mirror = false, opacity = 1, pulses = 0, slice = false } = {}) {
+function aiLinesSvg(W, H, { traces = {}, stroke = 1.2, dot = 2, id = 'al', mirror = false, opacity = 0.78, pulses = 0, slice = false } = {}) {
   const tr = aiTraces(W, H, traces), lane = traces.lane || 8;
   const defs = tr.map((t, k) => { const a = extent(t)[0];
     return `<linearGradient id="${id}${k}" gradientUnits="userSpaceOnUse" spreadMethod="reflect" x1="${a.toFixed(1)}" y1="0" x2="${(a + period(t, lane)).toFixed(1)}" y2="0">` +

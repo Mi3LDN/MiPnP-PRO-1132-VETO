@@ -135,7 +135,7 @@ test('verified Zoom installer staging is logged and never misreported as install
 });
 test('locked-down builder configuration has the gold assets and valid signed-package targets',()=>{
   const pkg=require('../package.json');
-  assert.equal(pkg.version,'2.8.0');assert.equal(pkg.devDependencies.electron,'45.8.0');
+  assert.equal(pkg.version,'3.0.0');assert.equal(pkg.devDependencies.electron,'45.8.0');
   assert.ok(pkg.build.files.includes('core/**/*'));
   assert.ok(!Object.hasOwn(pkg.build.mac, 'identity'), 'Signing is controlled by build credentials rather than hard-disabled');
   for(const file of ['app-icon.png','app-icon.ico','app-icon.icns']) assert.ok(fs.statSync(path.join(__dirname,'../assets',file)).size>100);
