@@ -137,6 +137,14 @@ class Store {
   addBackup(b) { this.data.backups.push(b); this.save(); }
   // Latest camera / microphone / speaker test result, included in the next report.
   setDeviceTest(device, status, detail) {
+    // An unconfirmed headphone check must not reuse an earlier speaker pass.
+    if (device === 'speaker' && status === 'needs-confirm') {
+      const tests = { ...this.data.deviceTests };
+      delete tests.speaker;
+      this.data.deviceTests = tests;
+      this.save();
+      return tests;
+    }
     if (!['camera', 'mic', 'speaker'].includes(device) || !['pass', 'fail'].includes(status)) {
       throw new Error('Invalid device test.');
     }

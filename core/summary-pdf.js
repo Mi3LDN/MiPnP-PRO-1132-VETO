@@ -242,6 +242,8 @@ function pdfSummary(report, options = {}) {
   const ax = 484, aw = PAGE_W - 26 - ax;
   rrect(ax, ttop, aw, th, 6, COL.card); sectionHead(ax, ttop, aw, 'Items Requiring Attention', 'alert');
   const items = [
+    ...['camera','mic','speaker'].filter(k => report.device_tests?.[k]?.status === 'fail')
+      .map(k => ({ t: 'fail', title: k === 'mic' ? 'microphone' : k, detail: report.device_tests[k].detail })),
     ...checks.filter(x => x.status === 'fail').map(x => ({ t: 'fail', title: x.name, detail: x.detail })),
     ...tasks.filter(x => x.status === 'failed' && !/^(health-|post-health-)/.test(x.id)).map(x => ({ t: 'fail', title: x.label, detail: x.detail })),
     ...checks.filter(x => x.status === 'warn').map(x => ({ t: 'warn', title: x.name, detail: x.detail })),
@@ -249,6 +251,7 @@ function pdfSummary(report, options = {}) {
     ...deferred.map(d => ({ t: 'warn', title: 'Deferred', detail: d }))
   ];
   const seen = new Set(), uniq = items.filter(i => { const k = ascii(i.title + i.detail); if (seen.has(k)) return false; seen.add(k); return true; });
+  if (!uniq.length && outcome !== 'Ready') uniq.push({ t: 'warn', title: outcome, detail: report.error || 'Review the full task history before joining.' });
   if (!uniq.length) { statusIcon(ax + 22, ttop + 50, 9, 'pass'); text(ax + 38, ttop + 53, 'Nothing needs attention.', 9.5, COL.green, true); text(ax + 38, ttop + 66, 'All measured checks passed.', 8, COL.grey); }
   uniq.slice(0, 4).forEach((it, i) => {
     const top = ttop + 32 + i * 35;
@@ -256,9 +259,9 @@ function pdfSummary(report, options = {}) {
     statusIcon(ax + 19, top + 12, 8, it.t);
     text(ax + 34, top + 11, fit(it.title, 8.6, aw - 122, true), 8.6, COL.ink, true);
     wrap(it.detail || '', 7.4, aw - 46, 2).forEach((l, j) => text(ax + 34, top + 21 + j * 9, l, 7.4, COL.grey));
-    const tag = it.t === 'fail' ? 'Failed' : 'Warning', tw2 = width(tag, 7.4, true) + 14;
-    rrect(ax + aw - 10 - tw2, top + 3, tw2, 12, 6, it.t === 'fail' ? [0.29, 0.16, 0.20] : [0.29, 0.25, 0.17], toneColour(it.t), 0.6);
-    text(ax + aw - 10 - tw2 / 2, top + 11.6, tag, 7.4, toneColour(it.t), true, 'center');
+    const tag = it.t === 'fail' ? 'FAILED' : 'WARNING', tw2 = 58.5;
+    rrect(ax + aw - 10 - tw2, top + 1, tw2, 15, 7.5, it.t === 'fail' ? [0.29, 0.16, 0.20] : [0.29, 0.25, 0.17], toneColour(it.t), 0.6);
+    text(ax + aw - 10 - tw2 / 2, top + 11.1, tag, 7.4, toneColour(it.t), true, 'center');
   });
   if (uniq.length > 4) text(ax + 10, ttop + th - 6, `+ ${uniq.length - 4} more in the TXT / JSON files.`, 7, COL.grey);
 
@@ -271,7 +274,7 @@ function pdfSummary(report, options = {}) {
   const badDevices = ['camera', 'mic', 'speaker'].filter(k => report.device_tests?.[k]?.status === 'fail').map(k => k === 'mic' ? 'microphone' : k);
   if (badDevices.length) recs.push(`Fix the ${badDevices.join(' and ')} (connected, selected in Zoom, allowed in privacy settings), then test again.`);
   // "No action needed" only for a Ready result; anything else points at the items that need attention.
-  if (outcome === 'Ready') { if (!recs.length) recs.push('No action needed. Join your Zoom meeting as normal.'); }
+  if (outcome === 'Ready' && !uniq.length) { if (!recs.length) recs.push('No action needed. Join your Zoom meeting as normal.'); }
   else if (!recs.some(r => /^Review the /.test(r))) recs.unshift('Review the items marked for attention above, then run the recovery again.');
   if (recs.length < 3) recs.push('Re-run diagnostics after any change to confirm a Ready status.');
   if (recs.length < 3 && score !== 100) recs.push('Keep this report in case Zoom Support asks for it.');
@@ -291,8 +294,8 @@ function pdfSummary(report, options = {}) {
 
   // ---- footer
   hline(26, PAGE_W - 26, 588, COL.line, 1);
-  text(26, 601, fit(`Report ID: ${report.run_id || 'unknown'}   |   Generated: ${String(report.finished_at || report.started_at || '').slice(0, 10)} ${clock(report.finished_at || report.started_at)} UTC   |   Device: ${report.system?.os || 'Unknown'}`, 7.6, 560), 7.6, COL.grey);
-  const fw = width('MiPnP+', 8, true); text(PAGE_W - 26 - width('PRO 1132 VETO  .  ZOOM HEALTH CHECK', 8, true) - fw - 4, 601, 'MiPnP+', 8, COL.grey, true); text(PAGE_W - 26, 601, 'PRO 1132 VETO  .  ZOOM HEALTH CHECK', 8, COL.accent, true, 'right');
+  text(26, 601, fit(`Report ID: ${report.run_id || 'unknown'}   |   Generated: ${String(report.finished_at || report.started_at || '').slice(0, 10)} ${clock(report.finished_at || report.started_at)} UTC   |   Device: ${report.system?.os || 'Unknown'}`, 7.6, 520), 7.6, COL.grey);
+  const fw = width('MiPnP+', 8, true); text(PAGE_W - 26 - width('PRO 1132 VETO  .  ZOOM HEALTH CHECK', 8, true) - fw - 4, 601, 'MiPnP+', 8, COL.grey, true); text(PAGE_W - 26, 601, 'PRO 1132 VETO  .  ZOOM HEALTH CHECK', 8, COL.grey, true, 'right');
 
   // ---- assemble PDF objects
   const objects = []; const add = o => (objects.push(Buffer.isBuffer(o) ? o : Buffer.from(o, 'latin1')), objects.length);

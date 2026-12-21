@@ -200,6 +200,7 @@
   let meterAnimFrame = null;
   let meterDisplayedScore = null;
 
+  let softwareRendering = false;
   function prefersReducedMotion() {
     return document.body.classList.contains('reduced-motion')
       || (typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -915,7 +916,7 @@
     for (const [id, key] of Object.entries(preferenceKeys)) {
       if ($(id)) $(id).checked = !!prefs[key];
     }
-    document.body.classList.toggle('reduced-motion', !!prefs.reduceMotion);
+    document.body.classList.toggle('reduced-motion', softwareRendering || !!prefs.reduceMotion);
     const sel = $('pref-language');
     sel.innerHTML = I18N.LANGS.map(l =>
       `<option value="${l.code}"${l.code === L.code ? ' selected' : ''}>${escapeHTML(l.name)}${l.code === L.code ? '' : ' · ' + escapeHTML(t(l.english))}</option>`
@@ -997,9 +998,17 @@
   }
 
   async function recordDevice(device, status, detail) {
-    setDeviceCard(device, status, detail);
+    setDeviceCard(device, status === 'needs-confirm' ? 'warn' : status, detail);
     if (!api?.recordDeviceTest) return null;
-    const saved = await safeCall(() => api.recordDeviceTest(device, status, detail), 'Device test result could not be saved');
+    const saved = await safeCall(async () => {
+      let timer;
+      try {
+        return await Promise.race([
+          api.recordDeviceTest(device, status, detail),
+          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('Device save timed out')), 3000); })
+        ]);
+      } finally { clearTimeout(timer); }
+    }, 'Device test result could not be saved');
     if (saved) prefs.deviceTests = saved;
     return saved;
   }
@@ -1072,7 +1081,7 @@
       if (result.speaker.status === 'pass' || result.speaker.status === 'fail') {
         await recordDevice('speaker', result.speaker.status, result.speaker.detail);
       } else {
-        setDeviceCard('speaker', 'warn', result.speaker.detail);
+        await recordDevice('speaker', 'needs-confirm', result.speaker.detail);
         $('speaker-confirm').hidden = false;
       }
 
@@ -1395,6 +1404,7 @@
 
     const data = await safeCall(() => api.bootstrap(), 'Could not access the diagnostic service');
     if (!data) return;
+    softwareRendering = !!data.softwareRendering;
     prefs = data.settings || {};
     historyItems = data.reports || [];
 

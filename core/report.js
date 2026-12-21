@@ -126,6 +126,10 @@ function reportLines(report) {
     `Device tests: ${['camera', 'mic', 'speaker'].map(k => { const d = report.device_tests?.[k]; return `${k === 'mic' ? 'microphone' : k} ${d ? (d.status === 'pass' ? 'OK' : 'problem') : 'not tested'}`; }).join(' | ')}`,
     `Meeting check: ${report.meeting ? (report.meeting.in_meeting ? 'a meeting appeared to be in progress' : 'no meeting detected') : 'not needed (Zoom was not running)'}`
   ];
+  for (const key of ['camera', 'mic', 'speaker']) {
+    const test = report.device_tests?.[key];
+    if (test?.detail) lines.push(`  ${key === 'mic' ? 'microphone' : key}: ${redact(test.detail)}${test.at ? ' (' + test.at + ')' : ''}`);
+  }
   if (report.triage?.primaryDiagnosis) {
     lines.push('', 'ROOT-CAUSE TRIAGE', '-----------------');
     lines.push(`Primary diagnosis (${report.triage.primaryDiagnosis.confidence}): ${redact(report.triage.primaryDiagnosis.title)}`);

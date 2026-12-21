@@ -1,5 +1,6 @@
 'use strict';
-const { app, BrowserWindow, ipcMain, dialog, shell, session, Notification, Tray, Menu, nativeImage } = require('electron');
+const { fitWindow, watchDisplays } = require('./core/display-fit');
+const { screen, nativeTheme, app, BrowserWindow, ipcMain, dialog, shell, session, Notification, Tray, Menu, nativeImage } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 const { osSummary, detectZoom, supportGuidance, zoomRunning } = require('./core/diagnostics');
@@ -20,6 +21,8 @@ const { sanitized, pruneManualLog } = require('./core/report');
 
 // Preserve existing settings/backups while changing the visible app name.
 const SETTINGS_HOME = path.join(app.getPath('appData'), DESKTOP_SETTINGS_DIR_NAME);
+// Opt-in recovery for legacy GPU drivers. Keep Chromium's GPU blocklist enabled.
+if (process.argv.includes('--software-rendering')) app.disableHardwareAcceleration();
 app.setPath('userData', SETTINGS_HOME);
 const gotSingleInstanceLock = app.requestSingleInstanceLock();
 if (!gotSingleInstanceLock) app.quit();
@@ -103,12 +106,12 @@ function setupTray() {
 }
 
 function buildWindow() {
+  const area = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
   window = new BrowserWindow({
     title: APP_NAME,
-    width: 1400,
-    height: 920,
-    minWidth: 900,
-    minHeight: 660,
+    ...fitWindow(area),
+    minWidth: Math.min(900, area.width),
+    minHeight: Math.min(660, area.height),
     backgroundColor: '#16181D',
     autoHideMenuBar: true,
     show: false,
@@ -122,6 +125,7 @@ function buildWindow() {
       devTools: process.argv.includes('--dev')
     }
   });
+  watchDisplays(window, screen);
   window.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   window.once('ready-to-show', () => window.show());
   window.on('close', event => {
@@ -139,8 +143,8 @@ function systemLocales() {
   try { return app.getPreferredSystemLanguages(); } catch { return [app.getLocale()]; }
 }
 
-// Translated summary PDF: Chromium prints an HTML copy of the same one-page layout, so every script is
-// shaped correctly. The original English PDF is kept next to it as summary.en.pdf.
+// Desktop reports share a single themed print layout. The dependency-free PDF
+// remains available if Chromium fails, or as summary.en.pdf for translations.
 const localizing = new Map();
 function reportLanguage() {
   const s = store.get();
@@ -149,13 +153,15 @@ function reportLanguage() {
 
 async function localizeReport(report) {
   const code = reportLanguage();
-  if (code === 'en' || !report?.run_id) return;
+  if (!report?.run_id) return;
   const dir = engine.reports.folder(report.run_id);
   const pdf = path.join(dir, 'summary.pdf');
   if (!fs.existsSync(pdf)) return;
-  const L = i18n.translator(require(`./locales/${code}.js`));
+  const L = i18n.translator(code === 'en' ? null : require(`./locales/${code}.js`));
+  const preference = store.get().theme;
+  const theme = preference === 'system' ? (nativeTheme.shouldUseDarkColors ? 'dark' : 'light') : preference;
   const page = path.join(dir, 'summary.print.html');
-  fs.writeFileSync(page, summaryHtml(sanitized(report), L), { mode: 0o600 });
+  fs.writeFileSync(page, summaryHtml(sanitized(report), L, { theme }), { mode: 0o600 });
   const printer = new BrowserWindow({
     show: false,
     width: 1056,
@@ -163,19 +169,26 @@ async function localizeReport(report) {
     webPreferences: { javascript: false, sandbox: true, contextIsolation: true, nodeIntegration: false }
   });
   printer.webContents.on('will-navigate', e => e.preventDefault());
+  let timer;
+  const temp = pdf + '.tmp';
   try {
-    await printer.loadFile(page);
-    const data = await printer.webContents.printToPDF({
+    const print = printer.loadFile(page).then(() => printer.webContents.printToPDF({
       landscape: true,
       pageSize: 'Letter',
       printBackground: true,
-      margins: { marginType: 'none' },
+      margins: { top: 0, bottom: 0, left: 0, right: 0 },
       preferCSSPageSize: true
-    });
-    fs.copyFileSync(pdf, path.join(dir, 'summary.en.pdf'));
-    fs.writeFileSync(pdf, data, { mode: 0o600 });
+    }));
+    const data = await Promise.race([print, new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('PDF rendering timed out')), 15000);
+    })]);
+    if (code !== 'en') fs.copyFileSync(pdf, path.join(dir, 'summary.en.pdf'));
+    fs.writeFileSync(temp, data, { mode: 0o600 });
+    fs.renameSync(temp, pdf);
   } finally {
-    printer.destroy();
+    clearTimeout(timer);
+    if (!printer.isDestroyed()) printer.destroy();
+    fs.rmSync(temp, { force: true });
     fs.rmSync(page, { force: true });
   }
 }
@@ -262,6 +275,8 @@ function register() {
     appVersion: app.getVersion(),
     system: osSummary(),
     settings: store.get(),
+    softwareRendering: process.argv.includes('--software-rendering') ||
+      /^(disabled|unavailable|software)/.test(app.getGPUFeatureStatus().gpu_compositing || ''),
     reports: engine.reports.list().slice(0, 25),
     currentRun: engine.getCurrent(),
     guidance: supportGuidance(),
@@ -284,7 +299,7 @@ function register() {
   handler('device:record', (device, status, detail) => {
     if (typeof detail !== 'string') throw new Error('Invalid device test.');
     const result = store.setDeviceTest(device, status, detail);
-    logManual('device-test', `${device} test ${status === 'pass' ? 'passed' : 'failed'}`, {});
+    if (status !== 'needs-confirm') logManual('device-test', `${device} test ${status === 'pass' ? 'passed' : 'failed'}`, {});
     return result;
   });
   handler('extension:open', async () => {

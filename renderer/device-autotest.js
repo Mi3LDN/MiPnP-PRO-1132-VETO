@@ -13,6 +13,20 @@
 
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
 
+  // A permission prompt can resolve after the UI has already timed out.
+  async function openStream(pending, ms, label) {
+    try {
+      return await withTimeout(pending, ms, label);
+    } catch (error) {
+      Promise.resolve(pending).then(stream => {
+        for (const track of stream.getTracks()) {
+          try { track.stop(); } catch { /* already released */ }
+        }
+      }, () => {});
+      throw error;
+    }
+  }
+
   function withTimeout(promise, ms, label) {
     let timer;
     return Promise.race([
@@ -113,12 +127,10 @@
     const deltaA = Number((activeA - baselineA).toFixed(1));
     const deltaB = Number((activeB - baselineB).toFixed(1));
     const bestDelta = Math.max(deltaA, deltaB);
-    // Detected if either chirp rose clearly above ambient (>= 9 dB) or both rose >= 6 dB
-    // while reaching an audible absolute floor (> -78 dB).
-    const strongSingle = (deltaA >= 9 && activeA > -78) || (deltaB >= 9 && activeB > -78);
+    // A single transient or one unrelated frequency cannot verify a speaker.
     const dualMatch = deltaA >= 6 && deltaB >= 6 && activeA > -82 && activeB > -82;
     return {
-      detected: strongSingle || dualMatch,
+      detected: dualMatch,
       deltaA,
       deltaB,
       bestDelta
@@ -143,7 +155,7 @@
   /**
    * Stage 1: Silent hardware enumeration & permission status (never lights up camera LED).
    */
-  async function probeInventory(nav) {
+  async function probeInventory(nav, limit = 1500) {
     const n = nav || (typeof navigator !== 'undefined' ? navigator : null);
     const out = {
       supported: Boolean(n?.mediaDevices?.enumerateDevices),
@@ -155,7 +167,7 @@
     };
     if (!out.supported) return out;
     try {
-      const list = await n.mediaDevices.enumerateDevices();
+      const list = await withTimeout(n.mediaDevices.enumerateDevices(), limit);
       for (const d of list || []) {
         if (d.kind === 'videoinput') out.cameras++;
         else if (d.kind === 'audioinput') out.mics++;
@@ -166,7 +178,7 @@
     if (n.permissions?.query) {
       for (const perm of ['camera', 'microphone']) {
         try {
-          const st = await n.permissions.query({ name: perm });
+          const st = await withTimeout(n.permissions.query({ name: perm }), Math.min(500, limit));
           if (st?.state) out.permissions[perm] = st.state;
         } catch { /* Safari / Electron may throw for camera/mic permission queries */ }
       }
@@ -197,14 +209,14 @@
 
     try {
       try {
-        stream = await withTimeout(
+        stream = await openStream(
           md.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 360 } }, audio: false }),
           timeoutMs,
           'Camera did not respond in time'
         );
       } catch (e) {
         if (e?.name === 'OverconstrainedError') {
-          stream = await withTimeout(md.getUserMedia({ video: true, audio: false }), timeoutMs, 'Camera did not respond in time');
+          stream = await openStream(md.getUserMedia({ video: true, audio: false }), timeoutMs, 'Camera did not respond in time');
         } else {
           throw e;
         }
@@ -226,12 +238,15 @@
         if (previewEl) previewEl.hidden = false;
         else createdOwnPreview = true;
         videoEl.srcObject = stream;
-        try { await videoEl.play?.(); } catch { /* autoplay policy fallback */ }
+        await withTimeout(videoEl.play?.(), Math.min(timeoutMs, 2500), 'Camera playback timed out');
 
         // Wait up to 1.8s for first decoded frame
         const startWait = Date.now();
         while ((videoEl.readyState < 2 || !videoEl.videoWidth) && Date.now() - startWait < 1800) {
           await sleep(60);
+        }
+        if (videoEl.readyState < 2 || !videoEl.videoWidth) {
+          return { status: 'fail', detail: 'Camera opened but no video frame arrived.' };
         }
         width = width || videoEl.videoWidth || 0;
         height = height || videoEl.videoHeight || 0;
@@ -340,14 +355,14 @@
     try {
       if (md?.getUserMedia) {
         try {
-          micStream = await withTimeout(
+          micStream = await openStream(
             md.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }, video: false }),
             timeoutMs,
             'Microphone did not respond in time'
           );
         } catch (e) {
           if (e?.name === 'OverconstrainedError') {
-            micStream = await withTimeout(md.getUserMedia({ audio: true, video: false }), timeoutMs, 'Microphone did not respond in time');
+            micStream = await openStream(md.getUserMedia({ audio: true, video: false }), timeoutMs, 'Microphone did not respond in time');
           } else {
             micResult = { status: 'fail', detail: friendlyMediaError(e, 'mic') };
           }
@@ -368,8 +383,8 @@
       }
 
       ctx = new AudioCtx();
-      if (ctx.state === 'suspended' && ctx.resume) {
-        try { await ctx.resume(); } catch { /* ignore */ }
+      if (['suspended', 'interrupted'].includes(ctx.state) && ctx.resume) {
+        await withTimeout(ctx.resume(), Math.min(timeoutMs, 2000), 'Audio startup timed out');
       }
 
       let analyser = null;
@@ -392,8 +407,7 @@
         const freqBuf = new Float32Array(analyser.frequencyBinCount);
         const stepMs = 45;
         const loops = Math.max(3, Math.floor(micSampleMs / stepMs));
-        let baseSumA = 0;
-        let baseSumB = 0;
+        // Compare against the loudest ambient sample, including intermittent noise.
 
         for (let i = 0; i < loops; i++) {
           analyser.getByteTimeDomainData(timeBuf);
@@ -405,13 +419,11 @@
 
           if (analyser.getFloatFrequencyData) {
             analyser.getFloatFrequencyData(freqBuf);
-            baseSumA += bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_A_HZ);
-            baseSumB += bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_B_HZ);
+            baselineA = Math.max(baselineA, bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_A_HZ));
+            baselineB = Math.max(baselineB, bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_B_HZ));
           }
           await sleep(stepMs);
         }
-        baselineA = baseSumA / loops;
-        baselineB = baseSumB / loops;
 
         if (!micTrack || micTrack.readyState !== 'live') {
           micResult = { status: 'fail', detail: 'Microphone track is not live.' };
@@ -438,15 +450,15 @@
       if (analyser && analyser.getFloatFrequencyData) {
         const freqBuf = new Float32Array(analyser.frequencyBinCount);
         const timeBuf = new Uint8Array(analyser.fftSize);
-        let activeA = -140;
-        let activeB = -140;
+        const levelsA = [];
+        const levelsB = [];
 
         // Listen during Tone A
         const samplesA = Math.max(3, Math.floor(toneMs / 55));
         for (let i = 0; i < samplesA; i++) {
           await sleep(55);
           analyser.getFloatFrequencyData(freqBuf);
-          activeA = Math.max(activeA, bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_A_HZ));
+          levelsA.push(bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_A_HZ));
           analyser.getByteTimeDomainData(timeBuf);
           onLevel(analyzeAudioSignal(timeBuf).peakPct);
         }
@@ -456,13 +468,15 @@
         for (let i = 0; i < samplesB; i++) {
           await sleep(55);
           analyser.getFloatFrequencyData(freqBuf);
-          activeB = Math.max(activeB, bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_B_HZ));
+          levelsB.push(bandPeakDb(freqBuf, ctx.sampleRate, analyser.fftSize, TONE_B_HZ));
           analyser.getByteTimeDomainData(timeBuf);
           onLevel(analyzeAudioSignal(timeBuf).peakPct);
         }
 
-        const lb = detectLoopbackTone(baselineA, activeA, baselineB, activeB);
-        if (lb.detected) {
+        // Require each band to rise in at least two separate samples.
+        const sustained = levels => levels.sort((a, b) => b - a)[1] ?? -140;
+        const lb = detectLoopbackTone(baselineA, sustained(levelsA), baselineB, sustained(levelsB));
+        if (lb.detected && micTrack?.readyState === 'live' && !micTrack.muted) {
           speakerResult = {
             status: 'pass',
             method: 'loopback',
@@ -506,7 +520,7 @@
         }
       }
       if (ctx) {
-        try { await ctx.close(); } catch { /* ignore */ }
+        try { await withTimeout(ctx.close(), Math.min(timeoutMs, 800)); } catch { /* ignore */ }
       }
     }
   }
@@ -517,7 +531,7 @@
   async function runAutomatedDeviceTest(opts = {}) {
     const onProgress = typeof opts.onProgress === 'function' ? opts.onProgress : () => {};
     onProgress({ stage: 'inventory', device: null, state: 'running', detail: 'Scanning available camera, microphone, and speaker hardware…' });
-    const inventory = await probeInventory(opts.navigator);
+    const inventory = await probeInventory(opts.navigator, opts.inventoryTimeoutMs);
 
     let camera;
     if (inventory.supported && inventory.cameras === 0 && inventory.labelsVisible) {

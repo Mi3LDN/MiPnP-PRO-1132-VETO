@@ -1,7 +1,7 @@
 {
   "name": "mipnp-pro-1132-veto",
   "productName": "1132 VETO",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "private": true,
   "description": "Autonomous Zoom meeting-readiness, root-cause triage, audited recovery and report suite for macOS and Windows",
   "main": "main.js",
