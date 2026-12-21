@@ -53,11 +53,11 @@ test('pull-request builds never receive signing secrets', () => {
 test('website downloads point at files that are actually published', () => {
   const html = read('website/index.html');
   assert.doesNotMatch(html, /href="\.\/downloads\//);
-  assert.match(html, /href="https:\/\/github\.com\/Mi3LDN\/MiPnP-PRO-1132-VETO\/releases\/latest\/download\/MiPnP-PRO-1132-VETO-Chromium-Extension\.zip"/);
-  assert.match(html, /releases\/latest\/download\/SHA256SUMS\.txt/);
+  assert.match(html, /href="https:\/\/github\.com\/Mi3LDN\/MiPnP-PRO-1132-VETO\/releases\/download\/v3\.0\.1\/1132-VETO-Chromium-Extension\.zip"/);
+  assert.match(html, /releases\/download\/v3\.0\.1\/SHA256SUMS\.txt/);
   // the release workflow must still publish those exact names
   const yml = read('.github/workflows/build.yml');
-  assert.match(yml, /MiPnP-PRO-1132-VETO-Chromium-Extension\.zip/); assert.match(yml, /SHA256SUMS\.txt/);
+  assert.match(yml, /dist\/1132-VETO-Chromium-Extension\.zip/); assert.match(yml, /SHA256SUMS\.txt/);
 });
 
 test('the local-server test uses its own data folder', () => {

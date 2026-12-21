@@ -8,7 +8,7 @@ Every release includes `SHA256SUMS.txt`.
 - macOS: `shasum -a 256 <file>`
 - Windows (PowerShell): `Get-FileHash <file> -Algorithm SHA256`
 
-The result must match the published line. Official macOS builds are Developer ID-signed and notarised; Windows builds carry an Authenticode signature.
+The result must match the published line. The 3.0.1 preview is unsigned on both platforms and is not notarised by Apple. A matching checksum confirms file integrity, not publisher identity.
 
 ## Built-in protections
 - Zoom installers are downloaded only from Zoom and opened only if signed by Zoom (Apple Team ID `BJ4HAAB9B3` and Gatekeeper on Mac; Authenticode organisation check on Windows).
