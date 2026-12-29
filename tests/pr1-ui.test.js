@@ -52,9 +52,10 @@ test('pull-request builds never receive signing secrets', () => {
 
 test('website downloads point at files that are actually published', () => {
   const html = read('website/index.html');
+  const v = require('../package.json').version;
   assert.doesNotMatch(html, /href="\.\/downloads\//);
-  assert.match(html, /href="https:\/\/github\.com\/Mi3LDN\/MiPnP-PRO-1132-VETO\/releases\/download\/v3\.0\.1\/1132-VETO-Chromium-Extension\.zip"/);
-  assert.match(html, /releases\/download\/v3\.0\.1\/SHA256SUMS\.txt/);
+  assert.ok(html.includes(`href="https://github.com/Mi3LDN/MiPnP-PRO-1132-VETO/releases/download/v${v}/1132-VETO-Chromium-Extension.zip"`));
+  assert.ok(html.includes(`releases/download/v${v}/SHA256SUMS.txt`));
   // the release workflow must still publish those exact names
   const yml = read('.github/workflows/build.yml');
   assert.match(yml, /dist\/1132-VETO-Chromium-Extension\.zip/); assert.match(yml, /SHA256SUMS\.txt/);

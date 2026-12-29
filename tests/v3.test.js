@@ -352,7 +352,7 @@ test('v3.0: unified design tokens, clean website hygiene, extension parity, and 
 
   const site = fs.readFileSync(path.join(root, 'website', 'index.html'), 'utf8');
   assert.doesNotMatch(site, /claude:search/i, 'leaked claude:search meta tag must be removed');
-  assert.match(site, /1132 VETO v3\.0/);
+  assert.ok(site.includes(`1132 VETO v${require('../package.json').version}`));
 
   const html = fs.readFileSync(path.join(root, 'renderer', 'index.html'), 'utf8');
   for (const id of ['st-warn', 'st-info', 'i-clock-skew', 'i-tls-issuer', 'i-media-udp', 'check-inspector', 'triage-panel', 'history-button', 'history-drawer', 'pref-tray']) {

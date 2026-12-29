@@ -2,6 +2,25 @@
 
 All notable changes to MiPnP+ PRO - 1132 VETO.
 
+## 3.1.0
+
+### Safety, Security & Accuracy
+- **Safe-by-default profile:** Standard Repair is now the default profile (`settingsVersion: 5`); Deep Reset is strictly opt-in so local Zoom settings/sessions are never reset unexpectedly.
+- **Accurate VPN & Wi-Fi detection:** macOS link-local `utun` interfaces (`fe80::`) no longer trigger false-positive VPN warnings; Windows `Wi-Fi`/`WLAN` and major VPN adapters (Tailscale, WireGuard, NordLynx, GlobalProtect, AnyConnect, OpenVPN) are accurately classified.
+- **Hardened local servers & zero production dependencies:** Allowlisted static paths in `browser-server.js`; added `Host`/`Origin` validation, `X-Frame-Options: DENY`, and session token auth to `server.ts`; moved dev-preview-only `express`/`dotenv` into `devDependencies`.
+- **PDF race fix, installer pruning & PII redaction:** Export/Open PDF now awaits in-flight Chromium localization; `stageZoomInstaller()` prunes stale installers; `redact()` now strips IPv6 addresses and case-insensitive Windows home paths.
+- **Window state persistence:** Desktop window size and position are persisted safely within display `workArea`.
+
+### Smart Triage & Reactive Engine
+- **Registry-wired, isolated probes:** `CheckRegistry` and `RepairRegistry` are now wired directly into `scan()` and `AutonomousEngine` with per-plugin error isolation, per-check timeouts, non-blocking async memory/disk probes, cleared DNS timeouts, and `AbortSignal` cancellation.
+- **More accurate network & clock diagnostics:** Severe clock drift is inferred from TLS `CERT_NOT_YET_VALID`/`CERT_HAS_EXPIRED` when HTTPS fails; STUN UDP probe supports IPv6 fallback; latency/jitter now measures pure single-RTT TCP connect time.
+- **Weighted, history-aware triage & batched saves:** Root causes are ranked by severity and weight; multi-run history detects readiness drops, latency spikes, and repeated clean-device Error 1132 runs; `report.json` writes are checkpointed per phase to cut disk churn.
+
+### Modularity, CLI & CI
+- **Modular renderer & live download progress:** Extracted UMD helpers (`renderer/modules/ui-helpers.js`, `triage-renderer.js`) and wired real-time Zoom installer download percentage/MB progress into the UI.
+- **MDM-ready CLI:** Added `--json`, `--quiet`, `--help`, and structured exit codes (`0` Ready, `2` Needs attention/Deferred, `1` Incomplete/Error).
+- **Strict TypeScript & cross-OS CI:** Enabled `"strict": true` in `tsconfig.json`, expanded CI tests to `ubuntu-latest`, `macos-15`, and `windows-latest`, and enforced production `npm audit`.
+
 ## 2.8.0
 
 ### Flat matte grey look
