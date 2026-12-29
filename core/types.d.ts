@@ -17,8 +17,11 @@ export interface CheckResult {
 export interface TriageCorrelation {
   id: string;
   severity: 'ok' | 'warn' | 'critical';
+  weight?: number;
   confidence: 'high' | 'medium' | 'low';
   category: string;
+  i18n_key?: string;
+  i18n_params?: Record<string, string | number>;
   title: string;
   summary: string;
   evidence: string[];
@@ -26,6 +29,7 @@ export interface TriageCorrelation {
 
 export interface TriageAction {
   id: string;
+  i18n_key?: string;
   title: string;
   detail: string;
   actionType?: 'link' | 'repair' | 'copy' | 'update' | 'profile';
@@ -35,6 +39,8 @@ export interface TriageAction {
 export interface TriageResult {
   primaryDiagnosis: {
     id: string;
+    i18n_key?: string;
+    i18n_params?: Record<string, string | number>;
     title: string;
     summary: string;
     severity: 'ok' | 'warn' | 'critical';
@@ -45,6 +51,18 @@ export interface TriageResult {
   recommendedProfile: RecoveryProfile;
   actionPlan: TriageAction[];
   error1132Assessment: string;
+  trend?: {
+    baselineScore: number | null;
+    consecutiveCleanRuns: number;
+    regressionCount: number;
+  };
+}
+
+export interface WindowBounds {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 }
 
 export interface Settings {
@@ -66,6 +84,7 @@ export interface Settings {
   theme: ThemePreference;
   backgroundMonitoring: boolean;
   logRetentionDays: number;
+  windowBounds?: WindowBounds | null;
   history: Array<{ at: string; type: string; label: string; [k: string]: unknown }>;
   backups: Array<{ id: string; type: 'cache' | 'deep'; at: string; label: string; moved: Array<{ from: string; to: string }> }>;
   deviceTests?: Record<string, { status: 'pass' | 'fail'; detail: string; at: string }>;

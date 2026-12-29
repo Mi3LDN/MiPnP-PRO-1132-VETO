@@ -113,11 +113,11 @@ test('OS shows its product name and version, plus processor details', () => {
   assert.equal(processorLabel([{ model: 'Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz' }, {}], 'x64'), 'Intel Core i7-8700B, x64, 2 cores');
 });
 
-test('existing installs are migrated to settingsVersion 4 with all automation defaults enabled', () => {
+test('existing installs are migrated to settingsVersion 5 with safe-by-default standard profile and opt-in deep reset', () => {
   const dir = tmp(); try {
-    fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify({ automaticZoomUpdates: false, advancedResetEnabled: false, startZoomAfterCare: false, backups: [], history: [] }));
+    fs.writeFileSync(path.join(dir, 'state.json'), JSON.stringify({ automaticZoomUpdates: false, advancedResetEnabled: true, startZoomAfterCare: false, backups: [], history: [] }));
     const s = new Store(dir).get();
-    assert.equal(s.autoDeviceTest, true); assert.equal(s.automaticZoomUpdates, true); assert.equal(s.automaticSafeMaintenance, true); assert.equal(s.advancedResetEnabled, true); assert.equal(s.closeZoomFirst, true); assert.equal(s.startZoomAfterCare, true); assert.equal(s.recoveryProfile, 'deep'); assert.equal(s.settingsVersion, 4);
+    assert.equal(s.autoDeviceTest, true); assert.equal(s.automaticZoomUpdates, true); assert.equal(s.automaticSafeMaintenance, true); assert.equal(s.advancedResetEnabled, false); assert.equal(s.closeZoomFirst, true); assert.equal(s.startZoomAfterCare, true); assert.equal(s.recoveryProfile, 'standard'); assert.equal(s.settingsVersion, 5);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 

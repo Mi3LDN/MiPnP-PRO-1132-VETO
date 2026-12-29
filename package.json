@@ -1,7 +1,7 @@
 {
   "name": "mipnp-pro-1132-veto",
   "productName": "1132 VETO",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "private": true,
   "description": "Autonomous Zoom meeting-readiness, root-cause triage, audited recovery and report suite for macOS and Windows",
   "main": "main.js",
@@ -27,15 +27,14 @@
     "predist:linux": "npm run prepare:font && npm run prepare:icons",
     "prepare:icons": "python scripts/prepare-brand-icons.py"
   },
-  "dependencies": {
-    "dotenv": "^17.2.3",
-    "express": "^4.21.2"
-  },
+  "dependencies": {},
   "devDependencies": {
     "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
+    "dotenv": "^17.2.3",
     "electron": "45.8.0",
     "electron-builder": "^26.4.0",
+    "express": "^4.21.2",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2"
   },

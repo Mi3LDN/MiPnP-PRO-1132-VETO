@@ -10,7 +10,7 @@ const { steps: workflowSteps, summary: workflowSummary } = require('./workflow-m
 const { ReportStore, sanitized } = require('./report');
 const { OperationLock } = require('./lock');
 const { RECOVERY_PROFILES } = require('./store');
-const { ACTION_IDS, MUTATING_REPAIR_ACTIONS } = require('./registry');
+const { ACTION_IDS, MUTATING_REPAIR_ACTIONS, RepairRegistry } = require('./registry');
 const { analyzeReport } = require('./triage');
 
 class AutonomousEngine extends EventEmitter {
@@ -25,13 +25,23 @@ class AutonomousEngine extends EventEmitter {
       processes, interfaceStatus, systemPrivileges, identityCompatibility, localStateInventory, launchCompatibility,
       ...deps
     };
+    this.repairs = new RepairRegistry();
+    this.repairs.register({ id: ACTION_IDS.CACHE_REFRESH, risk: 'reversible', run: ctx => this.deps.backupCache(ctx.baseDir) });
+    this.repairs.register({ id: ACTION_IDS.DEEP_RESET, risk: 'advanced', run: ctx => this.deps.backupDeepState(ctx.baseDir) });
+    this.repairs.register({ id: ACTION_IDS.DNS_FLUSH, risk: 'system', run: () => this.deps.flushDns() });
     this.active = false;
     this.cancelRequested = false;
+    this.abortController = null;
     this.current = null;
   }
 
   getCurrent() { return this.current ? sanitized(this.current) : null; }
-  cancel() { if (!this.active) return false; this.cancelRequested = true; return true; }
+  cancel() {
+    if (!this.active) return false;
+    this.cancelRequested = true;
+    try { this.abortController?.abort(); } catch {}
+    return true;
+  }
 
   /** Stores a recovery snapshot in the user's list. If saving state.json fails, the snapshot is STILL safe on disk. */
   saveSnapshot(report, backup) {
@@ -53,11 +63,13 @@ class AutonomousEngine extends EventEmitter {
     const release = this.lock.acquire('A recovery run');
     this.active = true;
     this.cancelRequested = false;
+    this.abortController = new AbortController();
     try {
       return await this._execute(options);
     } finally {
       this.active = false;
       this.cancelRequested = false;
+      this.abortController = null;
       release();
     }
   }
@@ -171,7 +183,7 @@ class AutonomousEngine extends EventEmitter {
             null,
             plannedTaskCount
           );
-        });
+        }, { signal: this.abortController?.signal || null, existingZoom: report.zoom });
         report.checks = result.checks;
         report.zoom = result.zoom;
         report.network_quality = result.network || null;
@@ -281,7 +293,7 @@ class AutonomousEngine extends EventEmitter {
         if (!approved.deep && (!this.deps.authorizeDeepReset || !await this.deps.authorizeDeepReset(preview))) {
           return { status: 'deferred', detail: 'Explicit authorisation not granted; no state changed.' };
         }
-        const backup = await this.deps.backupDeepState(this.reports.root.replace(/[/\\]runs$/, ''));
+        const backup = await this.repairs.execute(ACTION_IDS.DEEP_RESET, { baseDir: this.reports.root.replace(/[/\\]runs$/, '') });
         const listed = this.saveSnapshot(report, backup);
         report.changes.push({ action_id: ACTION_IDS.DEEP_RESET, action: 'Authorised Zoom local-state refresh', backup_id: backup.id, detail: `${backup.moved.length} files moved to protected recovery.` });
         return { status: listed ? 'passed' : 'warning', backup_id: backup.id, detail: `${backup.moved.length} allowlisted local-state item(s) moved to recovery snapshot.` };
@@ -296,7 +308,7 @@ class AutonomousEngine extends EventEmitter {
           return { status: 'deferred', detail: 'Zoom is running; no cache data changed.' };
         }
         if (!this.deps.eligibleCachePaths().length) return { status: 'skipped', detail: 'No eligible cache to refresh.' };
-        const backup = await this.deps.backupCache(this.reports.root.replace(/[/\\]runs$/, ''));
+        const backup = await this.repairs.execute(ACTION_IDS.CACHE_REFRESH, { baseDir: this.reports.root.replace(/[/\\]runs$/, '') });
         const listed = this.saveSnapshot(report, backup);
         report.changes.push({ action_id: ACTION_IDS.CACHE_REFRESH, action: 'Temporary Zoom cache refresh', backup_id: backup.id, detail: `${backup.moved.length} cache directories safely moved to recovery.` });
         return { status: listed ? 'passed' : 'warning', backup_id: backup.id, detail: `Safely refreshed ${backup.moved.length} temporary cache directories. Recovery snapshot ${backup.id.slice(0, 8)} available.` };
@@ -308,7 +320,7 @@ class AutonomousEngine extends EventEmitter {
         if (installerOpened) return INSTALLER_WAIT;
         if (!cfg.maintenanceConsent || !cfg.automaticSafeMaintenance) return { status: 'deferred', detail: 'DNS resolution failed; manual approval required for maintenance.' };
         if (running || await this.deps.zoomRunning()) return { status: 'deferred', detail: 'DNS refresh deferred while Zoom is running.' };
-        const result = await this.deps.flushDns();
+        const result = await this.repairs.execute(ACTION_IDS.DNS_FLUSH, {});
         report.changes.push({ action_id: ACTION_IDS.DNS_FLUSH, action: 'DNS resolver refresh', detail: result.detail || `${result.results.length} approved system commands completed.` });
         if (result.partial && result.requiresAdmin) {
           report.deferred.push(result.detail || 'macOS mDNSResponder refresh requires administrator privileges.');
@@ -335,7 +347,7 @@ class AutonomousEngine extends EventEmitter {
               null,
               plannedTaskCount
             );
-          });
+          }, { signal: this.abortController?.signal || null });
           report.post_checks = results.checks;
           report.post_readiness_score = score(results.checks);
           const before = report.baseline_readiness_score ?? 0;
@@ -373,7 +385,8 @@ class AutonomousEngine extends EventEmitter {
       });
 
       await task('triage', 'Root-cause triage & correlation', async () => {
-        report.triage = analyzeReport(report);
+        const recentHistory = this.reports.list().slice(0, 6);
+        report.triage = analyzeReport(report, { history: recentHistory });
         const p = report.triage.primaryDiagnosis;
         return {
           status: p.severity === 'critical' ? 'warning' : 'passed',
@@ -395,7 +408,7 @@ class AutonomousEngine extends EventEmitter {
     } finally {
       report.finished_at = new Date().toISOString();
       report.outcome ||= this.outcome(report);
-      report.triage ||= analyzeReport(report);
+      report.triage ||= analyzeReport(report, { history: this.reports.list().slice(0, 6) });
       if (report.outcome !== 'Ready' && report.readiness_score !== null) report.readiness_score = this.readiness(report);
       this.record(report, 'report', 'Final diagnostic summary', 'passed', `Outcome ${report.outcome}. Local PDF, TXT and JSON generated.`, 'read-only', 0, null, plannedTaskCount);
       report.artifacts = {
@@ -467,7 +480,10 @@ class AutonomousEngine extends EventEmitter {
       if (recent) Object.assign(recent, { status, detail, elapsed_ms, backup_id });
       else report.tasks.push({ id, label, status, detail, elapsed_ms, risk, backup_id, started_at: payload.timestamp_utc });
     }
-    this.reports.save(report);
+    // Always append events.jsonl above; checkpoint report.json only on completed top-level phases to avoid ~60x disk churn.
+    if (status !== 'running' && !id.startsWith('health-') && !id.startsWith('post-health-')) {
+      this.reports.save(report);
+    }
     this.emit('event', publicEvent);
   }
 }

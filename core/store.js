@@ -37,8 +37,8 @@ const RECOVERY_PROFILES = Object.freeze({
   })
 });
 
-// All 6 recovery automations are enabled by default (profile: 'deep'), while the start prompt
-// always lets the user review and untick anything before execution begins.
+// Safe-by-default: Standard Repair is selected out of the box; Deep Reset is strictly opt-in.
+// The start prompt always lets the user review and adjust automations before execution begins.
 const DEFAULTS = {
   notifications: true,
   diagnosticsAtLaunch: true,
@@ -46,18 +46,19 @@ const DEFAULTS = {
   reduceMotion: false,
   automaticSafeMaintenance: true,
   maintenanceConsent: true,
-  advancedResetEnabled: true,
+  advancedResetEnabled: false,
   startZoomAfterCare: true,
   closeZoomFirst: true,
   autoDeviceTest: true,
-  recoveryProfile: 'deep',
+  recoveryProfile: 'standard',
   minimizeToTray: false,
-  settingsVersion: 4,
+  settingsVersion: 5,
   language: null,
   reportsInEnglish: false,
   theme: 'system',
   backgroundMonitoring: false,
   logRetentionDays: 30,
+  windowBounds: null,
   history: [],
   backups: []
 };
@@ -94,19 +95,19 @@ class Store {
           history: Array.isArray(val.history) ? val.history.slice(-60) : [],
           backups: Array.isArray(val.backups) ? val.backups : []
         };
-        // v3.0 migration (settingsVersion 4): enable all 6 recovery automation defaults;
-        // the start prompt always asks the user to review before executing.
-        if ((val.settingsVersion || 1) < 4) {
+        // v3.1 migration (settingsVersion 5): safe-by-default Standard Repair profile;
+        // Deep Reset is strictly opt-in so local Zoom preferences/sessions are never reset unexpectedly.
+        if ((val.settingsVersion || 1) < 5) {
           Object.assign(this.data, {
             autoDeviceTest: true,
             automaticZoomUpdates: true,
             automaticSafeMaintenance: true,
             maintenanceConsent: true,
-            advancedResetEnabled: true,
+            advancedResetEnabled: false,
             startZoomAfterCare: true,
             closeZoomFirst: true,
-            recoveryProfile: 'deep',
-            settingsVersion: 4
+            recoveryProfile: 'standard',
+            settingsVersion: 5
           });
         }
       }
@@ -125,6 +126,12 @@ class Store {
     if (typeof settings.language === 'string' && isSupported(settings.language)) this.data.language = settings.language;
     if (Number.isInteger(settings.logRetentionDays) && settings.logRetentionDays >= 7 && settings.logRetentionDays <= 365) {
       this.data.logRetentionDays = settings.logRetentionDays;
+    }
+    if (settings.windowBounds && typeof settings.windowBounds === 'object' && !Array.isArray(settings.windowBounds)) {
+      const { x, y, width, height } = settings.windowBounds;
+      if ([x, y, width, height].every(n => Number.isFinite(n)) && width >= 640 && height >= 480 && width <= 8192 && height <= 8192) {
+        this.data.windowBounds = { x: Math.round(x), y: Math.round(y), width: Math.round(width), height: Math.round(height) };
+      }
     }
     this.save();
     return this.get();

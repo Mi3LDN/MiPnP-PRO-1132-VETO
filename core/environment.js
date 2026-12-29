@@ -5,13 +5,38 @@ const path = require('node:path');
 const { execFile } = require('node:child_process');
 const { promisify } = require('node:util');
 const exec = promisify(execFile);
-function inspectNetwork() {
-  const all = os.networkInterfaces();
-  const adapters = Object.entries(all).map(([name, list]) => ({
-    label: /^(en|eth|Ethernet)/i.test(name) ? 'Ethernet / Wi-Fi' : /^(utun|tun|tap|ppp|wg)/i.test(name) ? 'Tunnel / VPN' : /^(lo|Loopback)/i.test(name) ? 'Loopback' : 'Network adapter',
-    active: (list || []).some(x => !x.internal),
-    family: [...new Set((list || []).map(x => x.family))]
-  }));
+const PHYSICAL_ADAPTER_RE = /^(?:en\d+|eth\d+|wlan\d*|wlp\w+|enp\w+|Ethernet|Wi-?Fi|WLAN|Wireless)/i;
+const VPN_ADAPTER_RE = /^(?:utun\d*|tun\d*|tap\d*|ppp\d*|wg\d*|ipsec\d*)|(?:tailscale|wireguard|nordlynx|zerotier|openvpn|anyconnect|globalprotect|pan-?gp|fortinet|zscaler|cloudflarewarp|warp|proton|mullvad|expressvpn|surfshark|vpn)/i;
+const LOOPBACK_ADAPTER_RE = /^(?:lo\d*|Loopback)/i;
+
+function isLinkLocal(address) {
+  const addr = String(address || '').toLowerCase();
+  return addr.startsWith('fe80:') || addr.startsWith('169.254.') || addr === '::1' || addr.startsWith('127.');
+}
+
+function classifyAdapter(name) {
+  if (LOOPBACK_ADAPTER_RE.test(name)) return 'Loopback';
+  if (VPN_ADAPTER_RE.test(name)) return 'Tunnel / VPN';
+  if (PHYSICAL_ADAPTER_RE.test(name)) return 'Ethernet / Wi-Fi';
+  return 'Network adapter';
+}
+
+function inspectNetwork(interfaces = os.networkInterfaces()) {
+  const all = interfaces || {};
+  const adapters = Object.entries(all).map(([name, list]) => {
+    const entries = Array.isArray(list) ? list : [];
+    const label = classifyAdapter(name);
+    const hasExternal = entries.some(x => !x.internal);
+    // On macOS, idle system utun interfaces carry link-local fe80:: addresses; only treat a tunnel
+    // as an active VPN when it carries a routable (non-link-local) IPv4 or IPv6 address.
+    const hasRoutable = entries.some(x => !x.internal && !isLinkLocal(x.address));
+    const active = label === 'Tunnel / VPN' ? hasRoutable : hasExternal;
+    return {
+      label,
+      active,
+      family: [...new Set(entries.map(x => x.family))]
+    };
+  });
   const physicalActive = adapters.some(x => x.active && x.label === 'Ethernet / Wi-Fi');
   const vpnDetected = adapters.some(x => x.active && x.label === 'Tunnel / VPN');
   const proxyVars = ['HTTPS_PROXY', 'HTTP_PROXY', 'ALL_PROXY', 'https_proxy', 'http_proxy'].some(x => Boolean(process.env[x]));

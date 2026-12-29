@@ -125,8 +125,9 @@ async function checkZoomUpdate(zoom, options = {}) {
   }
 }
 
-function downloadFile(url, destination, redirects = 0, get = https.get) {
+function downloadFile(url, destination, redirects = 0, get = https.get, { onProgress = null, signal = null } = {}) {
   return new Promise((resolve, reject) => {
+    if (signal?.aborted) { reject(Object.assign(new Error('Zoom installer download cancelled.'), { code: 'CANCELLED' })); return; }
     let parsed;
     try { parsed = assertOfficialUrl(url); } catch (error) { reject(error); return; }
     if (redirects > MAX_REDIRECTS) { reject(new Error('Zoom installer download exceeded the redirect limit.')); return; }
@@ -137,7 +138,7 @@ function downloadFile(url, destination, redirects = 0, get = https.get) {
         let next;
         try { next = assertOfficialUrl(res.headers.location, parsed); }
         catch (error) { reject(new Error(`Zoom redirected the installer download to an untrusted or invalid address (${error.message}).`)); return; }
-        downloadFile(next.toString(), destination, redirects + 1, get).then(resolve, reject);
+        downloadFile(next.toString(), destination, redirects + 1, get, { onProgress, signal }).then(resolve, reject);
         return;
       }
       if (res.statusCode !== 200) {
@@ -151,14 +152,36 @@ function downloadFile(url, destination, redirects = 0, get = https.get) {
       }
       const output = fs.createWriteStream(destination, { mode: 0o600, flags: 'w' });
       let received = 0;
+      let lastReportAt = 0;
+      const onAbort = () => {
+        req.destroy();
+        res.destroy();
+        output.destroy();
+        try { fs.rmSync(destination, { force: true }); } catch {}
+        reject(Object.assign(new Error('Zoom installer download cancelled.'), { code: 'CANCELLED' }));
+      };
+      if (signal) signal.addEventListener('abort', onAbort, { once: true });
+      const cleanupAbort = () => { if (signal) signal.removeEventListener('abort', onAbort); };
       res.on('data', chunk => {
         received += chunk.length;
-        if (received > MAX_INSTALLER_BYTES) res.destroy(new Error('Zoom installer exceeded the permitted download size.'));
+        if (received > MAX_INSTALLER_BYTES) { res.destroy(new Error('Zoom installer exceeded the permitted download size.')); return; }
+        if (typeof onProgress === 'function') {
+          const now = Date.now();
+          if (now - lastReportAt >= 150 || (expected > 0 && received >= expected)) {
+            lastReportAt = now;
+            const pct = expected > 0 ? Math.min(100, Math.round((received / expected) * 100)) : null;
+            try { onProgress({ received, total: expected || null, pct }); } catch {}
+          }
+        }
       });
-      res.on('error', error => { output.destroy(); reject(error); });
-      output.on('error', reject);
+      res.on('error', error => { cleanupAbort(); output.destroy(); reject(error); });
+      output.on('error', error => { cleanupAbort(); reject(error); });
       output.on('finish', () => output.close(() => {
+        cleanupAbort();
         if (!received) { reject(new Error('Zoom returned an empty installer file.')); return; }
+        if (typeof onProgress === 'function') {
+          try { onProgress({ received, total: expected || received, pct: 100 }); } catch {}
+        }
         resolve({ bytes: received, path: destination });
       }));
       res.pipe(output);
@@ -235,12 +258,27 @@ async function verifyInstaller(filePath, platform = process.platform) {
   throw new Error('Installer signature verification is unsupported on this platform.');
 }
 
+function pruneOldInstallers(directory, keepFile = '') {
+  const keepName = keepFile ? path.basename(keepFile) : '';
+  let removed = 0;
+  try {
+    for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+      if (!entry.isFile()) continue;
+      if (!/^Zoom-.*\.(?:pkg|exe)$/i.test(entry.name)) continue;
+      if (entry.name === keepName) continue;
+      try { fs.rmSync(path.join(directory, entry.name), { force: true }); removed++; } catch {}
+    }
+  } catch {}
+  return removed;
+}
+
 async function stageZoomInstaller(userDataPath, update, options = {}) {
   if (!update || update.status !== 'update-available' || !update.downloadUrl || !update.latestVersion) {
     throw new Error('There is no verified Zoom update ready to download.');
   }
   const platform = options.platform || process.platform;
   const arch = options.arch || process.arch;
+  const dlOpts = { onProgress: options.onProgress || null, signal: options.signal || null };
   const extension = platform === 'darwin' ? 'pkg' : platform === 'win32' ? 'exe' : '';
   if (!extension) throw new Error('Automatic Zoom updates are supported on macOS and Windows.');
   const directory = path.join(userDataPath, 'zoom-updates');
@@ -249,7 +287,7 @@ async function stageZoomInstaller(userDataPath, update, options = {}) {
   let downloaded = false;
   if (!fs.existsSync(destination) || fs.statSync(destination).size < 1024 * 1024) {
     try { fs.rmSync(destination, { force: true }); } catch {}
-    await downloadFile(update.downloadUrl, destination);
+    await downloadFile(update.downloadUrl, destination, 0, options.get || https.get, dlOpts);
     downloaded = true;
   }
   let stat = fs.statSync(destination);
@@ -259,11 +297,12 @@ async function stageZoomInstaller(userDataPath, update, options = {}) {
   catch (error) {
     if (downloaded) throw error;
     fs.rmSync(destination, { force: true });
-    await downloadFile(update.downloadUrl, destination);
+    await downloadFile(update.downloadUrl, destination, 0, options.get || https.get, dlOpts);
     stat = fs.statSync(destination);
     signature = await verifyInstaller(destination, platform);
   }
+  pruneOldInstallers(directory, destination);
   return { path: destination, version: update.latestVersion, bytes: stat.size, signature, stagedAt: new Date().toISOString() };
 }
 
-module.exports = { macSignatureOk, windowsSubjectOk, parseDistinguishedName, downloadFile, ZOOM_APPLE_TEAM_ID, installerEndpoint, extractVersionFromUrl, versionParts, compareVersions, resolveLatestZoom, checkZoomUpdate, stageZoomInstaller, verifyInstaller, assertOfficialUrl };
+module.exports = { macSignatureOk, windowsSubjectOk, parseDistinguishedName, downloadFile, pruneOldInstallers, ZOOM_APPLE_TEAM_ID, installerEndpoint, extractVersionFromUrl, versionParts, compareVersions, resolveLatestZoom, checkZoomUpdate, stageZoomInstaller, verifyInstaller, assertOfficialUrl };

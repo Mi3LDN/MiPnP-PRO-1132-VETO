@@ -68,16 +68,61 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '32kb' }));
 
-app.use((_req, res, next) => {
+const crypto = require('node:crypto') as typeof import('node:crypto');
+const sessionSecret = crypto.randomBytes(32).toString('hex');
+const tokenValid = (t: unknown): boolean => typeof t === 'string'
+  && t.length === sessionSecret.length
+  && crypto.timingSafeEqual(Buffer.from(t), Buffer.from(sessionSecret));
+
+function parseCookies(header: string | undefined): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const part of String(header || '').split(';')) {
+    const idx = part.indexOf('=');
+    if (idx < 0) continue;
+    const k = part.slice(0, idx).trim();
+    const v = part.slice(idx + 1).trim();
+    if (k) { try { out[k] = decodeURIComponent(v); } catch { out[k] = v; } }
+  }
+  return out;
+}
+
+const ALLOWED_HOSTS = new Set([`127.0.0.1:${PORT}`, `localhost:${PORT}`]);
+const ALLOWED_ORIGINS = new Set([`http://127.0.0.1:${PORT}`, `http://localhost:${PORT}`]);
+
+app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader('X-Frame-Options', 'DENY');
+  const host = String(req.headers.host || '');
+  if (!ALLOWED_HOSTS.has(host)) {
+    res.status(403).json({ error: 'Non-local host rejected.' });
+    return;
+  }
+  const origin = req.headers.origin;
+  if (origin && !ALLOWED_ORIGINS.has(origin)) {
+    res.status(403).json({ error: 'Cross-origin request rejected.' });
+    return;
+  }
+  if (tokenValid(req.query.t)) {
+    res.setHeader('Set-Cookie', `veto_preview=${sessionSecret}; HttpOnly; SameSite=Strict; Path=/`);
+  }
   next();
 });
+
+function requireSession(req: express.Request, res: express.Response, next: express.NextFunction): void {
+  const cookies = parseCookies(req.headers.cookie);
+  const token = req.query.t || req.headers['x-veto-token'] || cookies.veto_preview;
+  if (!tokenValid(token)) {
+    res.status(403).json({ error: 'Unauthorised local preview session.' });
+    return;
+  }
+  next();
+}
 
 const SAFE_ID = /^[a-f0-9]{8}-[a-f0-9-]{27,36}$/i;
 const FILES: Record<string, string> = { pdf: 'summary.pdf', txt: 'summary.txt', json: 'report.json', ansi: 'summary.ansi' };
 
-app.get('/events', (req, res) => {
+app.get('/events', requireSession, (req, res) => {
   res.writeHead(200, {
     'Content-Type': 'text/event-stream; charset=utf-8',
     'Cache-Control': 'no-store',
@@ -89,7 +134,7 @@ app.get('/events', (req, res) => {
   req.on('close', () => clients.delete(res));
 });
 
-app.get('/api/report', (req, res) => {
+app.get('/api/report', requireSession, (req, res) => {
   const id = String(req.query.id || '');
   const format = String(req.query.format || '');
   if (!SAFE_ID.test(id) || !Object.prototype.hasOwnProperty.call(FILES, format)) {
@@ -154,7 +199,7 @@ async function dispatch(op: string, arg: Record<string, unknown> = {}): Promise<
   }
 }
 
-app.post('/api/:op', async (req, res) => {
+app.post('/api/:op', requireSession, async (req, res) => {
   try {
     const result = await dispatch(req.params.op, req.body || {});
     res.json({ ok: true, result: sanitized(result) });
@@ -163,19 +208,19 @@ app.post('/api/:op', async (req, res) => {
   }
 });
 
-// Static assets (renderer, assets, core/i18n, locales, website)
+// Static assets (renderer, assets, core/i18n.js only, locales, website)
 app.use('/renderer', express.static(path.join(ROOT, 'renderer'), { etag: false }));
 app.use('/assets', express.static(path.join(ROOT, 'assets'), { etag: false }));
 app.use('/locales', express.static(path.join(ROOT, 'locales'), { etag: false }));
-app.use('/core', express.static(path.join(ROOT, 'core'), { etag: false }));
+app.get('/core/i18n.js', (_req, res) => res.sendFile(path.join(ROOT, 'core', 'i18n.js')));
 app.use('/website', express.static(path.join(ROOT, 'website'), { etag: false }));
 
 app.get('/', (_req, res) => {
-  res.redirect('/renderer/index.html');
+  res.redirect(`/renderer/index.html?t=${sessionSecret}`);
 });
 
 // The diagnostic engine is for local preview only; host the static website separately.
 // Do not expose unauthenticated reports or control endpoints on a public interface.
 app.listen(PORT, '127.0.0.1', () => {
-  console.log(`MiPnP+ PRO 1132 VETO v${pkg.version} preview running on http://127.0.0.1:${PORT}`);
+  console.log(`MiPnP+ PRO 1132 VETO v${pkg.version} preview running on http://127.0.0.1:${PORT}/renderer/index.html?t=${sessionSecret}`);
 });
