@@ -213,7 +213,14 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method !== 'GET') return respond(res, 405, { error: 'Method not allowed.' });
     const relative = url.pathname === '/' ? 'renderer/index.html' : decodeURIComponent(url.pathname).replace(/^\/+/, '');
-    const target = path.resolve(ROOT, relative);
+    const normalized = path.posix.normalize(relative.replace(/\\/g, '/'));
+    const allowedStatic = normalized === 'core/i18n.js'
+      || normalized.startsWith('renderer/')
+      || normalized.startsWith('assets/')
+      || normalized.startsWith('locales/')
+      || normalized.startsWith('website/');
+    if (!allowedStatic) return respond(res, 403, { error: 'Path not permitted.' });
+    const target = path.resolve(ROOT, normalized);
     if (!target.startsWith(ROOT + path.sep)) return respond(res, 403, { error: 'Invalid path.' });
     const extension = path.extname(target).toLowerCase();
     if (!MIME[extension] || !fs.existsSync(target) || !fs.statSync(target).isFile()) return respond(res, 404, { error: 'Not found.' });

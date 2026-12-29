@@ -11,31 +11,48 @@ const crypto = require('node:crypto');
 const KNOWN_PUBLIC_CAS = /digicert|sectigo|globalsign|let'?s encrypt|amazon|google trust|cloudflare|entrust|quovadis|godaddy|baltimore|usertrust|comodo|starfield|identrust|isrg|zoom/i;
 const KNOWN_PROXY_VENDORS = /zscaler|netskope|palo alto|fortinet|fortigate|cisco umbrella|bluecoat|symantec|forcepoint|checkpoint|sophos|mcafee|barracuda|iboss|cloudflare gateway|warp|mitmproxy|charles|fiddler|corporate|internal|enterprise/i;
 
-function makeCheck(id, name, status, detail, recommendation = '', category = 'network', meta = undefined) {
-  const out = { id, name, status, detail, recommendation, category, testedAt: new Date().toISOString() };
-  if (meta) out.meta = meta;
-  return out;
-}
+const { check: makeCheck } = require('./check-model');
 
-function fetchZoomDateHeader(timeout = 4500) {
+const CLOCK_TLS_ERROR_RE = /CERT_NOT_YET_VALID|CERT_HAS_EXPIRED|ERR_TLS_CERT_ALTNAME_INVALID/i;
+
+function fetchZoomDateHeader(timeout = 4500, signal = null) {
   return new Promise(resolve => {
+    if (signal?.aborted) return resolve(null);
     let settled = false;
-    const done = value => { if (settled) return; settled = true; resolve(value); };
+    const done = value => {
+      if (settled) return;
+      settled = true;
+      if (signal) signal.removeEventListener('abort', onAbort);
+      resolve(value);
+    };
     const req = https.request('https://zoom.us/', { method: 'HEAD', timeout }, res => {
       const dateHeader = res.headers?.date || '';
       res.resume();
       const parsed = dateHeader ? Date.parse(dateHeader) : NaN;
       done(Number.isFinite(parsed) ? parsed : null);
     });
+    const onAbort = () => { req.destroy(); done(null); };
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
     req.on('timeout', () => { req.destroy(); done(null); });
     req.on('error', () => done(null));
     req.end();
   });
 }
 
-async function clockSkewCheck({ fetchDate = fetchZoomDateHeader, now = () => Date.now() } = {}) {
-  const remoteMs = await fetchDate();
+async function clockSkewCheck({ fetchDate = fetchZoomDateHeader, now = () => Date.now(), tlsReason = '', signal = null } = {}) {
+  const remoteMs = await fetchDate(4500, signal);
   if (!Number.isFinite(remoteMs)) {
+    if (/CERT_NOT_YET_VALID|CERT_HAS_EXPIRED/i.test(String(tlsReason || ''))) {
+      return makeCheck(
+        'clock-skew',
+        'System clock accuracy',
+        'fail',
+        `TLS certificate validation rejected (${tlsReason}), which strongly indicates a severely incorrect system clock.`,
+        'Enable automatic date and time (NTP) in operating-system settings, then rerun diagnostics.',
+        'system',
+        { skew_seconds: null, inferred_from_tls: String(tlsReason) }
+      );
+    }
     return makeCheck('clock-skew', 'System clock accuracy', 'info', 'System clock skew could not be measured against zoom.us.', '', 'system');
   }
   const skewSec = Math.round(Math.abs(now() - remoteMs) / 1000);
@@ -134,8 +151,9 @@ function buildStunBindingRequest() {
   return { buf, txId };
 }
 
-function sendStunProbe({ host = 'stun.zoom.us', port = 3478, timeoutMs = 2400 } = {}) {
+function sendStunSingle({ host = 'stun.zoom.us', port = 3478, timeoutMs = 2400, family = 'udp4', signal = null } = {}) {
   return new Promise(resolve => {
+    if (signal?.aborted) return resolve({ ok: false, reason: 'cancelled' });
     let settled = false;
     let socket;
     const started = process.hrtime.bigint();
@@ -143,18 +161,22 @@ function sendStunProbe({ host = 'stun.zoom.us', port = 3478, timeoutMs = 2400 } 
       if (settled) return;
       settled = true;
       clearTimeout(timer);
+      if (signal) signal.removeEventListener('abort', onAbort);
       try { socket?.close(); } catch {}
       resolve(value);
     };
+    const onAbort = () => finish({ ok: false, reason: 'cancelled' });
+    if (signal) signal.addEventListener('abort', onAbort, { once: true });
     const timer = setTimeout(() => finish({ ok: false, reason: 'timeout' }), timeoutMs);
+    if (typeof timer.unref === 'function') timer.unref();
     try {
-      socket = dgram.createSocket('udp4');
+      socket = dgram.createSocket(family);
       const { buf, txId } = buildStunBindingRequest();
       socket.on('error', err => finish({ ok: false, reason: err.code || err.message }));
       socket.on('message', msg => {
         if (msg.length >= 20 && msg.readUInt32BE(4) === 0x2112A442 && msg.subarray(8, 20).equals(txId)) {
           const rttMs = Math.round(Number(process.hrtime.bigint() - started) / 1e6);
-          finish({ ok: true, rttMs });
+          finish({ ok: true, rttMs, family });
         }
       });
       socket.send(buf, port, host, err => {
@@ -166,8 +188,19 @@ function sendStunProbe({ host = 'stun.zoom.us', port = 3478, timeoutMs = 2400 } 
   });
 }
 
-async function udpMediaProbe({ probe = sendStunProbe } = {}) {
-  const res = await probe({ host: 'stun.zoom.us', port: 3478, timeoutMs: 2400 });
+async function sendStunProbe({ host = 'stun.zoom.us', port = 3478, timeoutMs = 2400, signal = null } = {}) {
+  const v4 = await sendStunSingle({ host, port, timeoutMs, family: 'udp4', signal });
+  if (v4.ok || signal?.aborted) return v4;
+  // Fall back to IPv6 UDP for IPv6-only / NAT64 networks when IPv4 is unreachable.
+  if (['EAFNOSUPPORT', 'ENETUNREACH', 'EHOSTUNREACH', 'ENOTFOUND'].includes(v4.reason)) {
+    const v6 = await sendStunSingle({ host, port, timeoutMs: Math.min(timeoutMs, 1800), family: 'udp6', signal });
+    if (v6.ok) return v6;
+  }
+  return v4;
+}
+
+async function udpMediaProbe({ probe = sendStunProbe, signal = null } = {}) {
+  const res = await probe({ host: 'stun.zoom.us', port: 3478, timeoutMs: 2400, signal });
   if (res && res.ok) {
     return makeCheck(
       'media-udp',
@@ -176,11 +209,9 @@ async function udpMediaProbe({ probe = sendStunProbe } = {}) {
       `UDP media path reachable (${res.rttMs} ms STUN round-trip).`,
       '',
       'network',
-      { udp_rtt_ms: res.rttMs, reachable: true }
+      { udp_rtt_ms: res.rttMs, reachable: true, family: res.family || 'udp4' }
     );
   }
-  // UDP may be blocked by strict corporate firewalls (causing Zoom to fall back to TCP and degrade A/V),
-  // or unavailable in isolated sandboxes. Treat explicit timeout/EACCES/EPERM as a soft warning/info.
   const reason = res?.reason || 'blocked';
   const blocked = reason === 'timeout' || reason === 'EACCES' || reason === 'EPERM' || reason === 'EHOSTUNREACH';
   return makeCheck(

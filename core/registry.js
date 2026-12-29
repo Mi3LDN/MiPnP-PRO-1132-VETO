@@ -37,7 +37,7 @@ class CheckRegistry {
   list(platform = process.platform) {
     return this.items.filter(p => !p.platforms || p.platforms.includes(platform));
   }
-  async runAll({ context = {}, onCheck = () => {}, platform = process.platform, concurrency = 4 } = {}) {
+  async runAll({ context = {}, onCheck = () => {}, platform = process.platform, concurrency = 4, signal = null, defaultTimeoutMs = 15000 } = {}) {
     const active = this.list(platform);
     const sequential = active.filter(p => p.parallel === false);
     const parallel = active.filter(p => p.parallel !== false);
@@ -53,18 +53,49 @@ class CheckRegistry {
       }
     };
 
+    const runPlugin = async plugin => {
+      if (signal?.aborted) return null;
+      const timeoutMs = Number.isFinite(plugin.timeoutMs) ? plugin.timeoutMs : defaultTimeoutMs;
+      let timer = null;
+      try {
+        const execPromise = Promise.resolve().then(() => plugin.run({ ...context, signal }));
+        if (timeoutMs > 0) {
+          const timeoutPromise = new Promise((_, reject) => {
+            timer = setTimeout(() => reject(new Error(`Check "${plugin.id}" timed out after ${timeoutMs}ms.`)), timeoutMs);
+            if (typeof timer.unref === 'function') timer.unref();
+          });
+          return await Promise.race([execPromise, timeoutPromise]);
+        }
+        return await execPromise;
+      } catch (error) {
+        if (signal?.aborted || error?.code === 'CANCELLED') return null;
+        return {
+          id: plugin.id,
+          name: plugin.name || plugin.id,
+          status: 'warn',
+          detail: `Diagnostic probe could not complete: ${error?.message || String(error)}`,
+          recommendation: 'Retry diagnostics; if this persists, inspect the local console log.',
+          category: plugin.category || 'system',
+          testedAt: new Date().toISOString()
+        };
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
+    };
+
     for (const plugin of sequential) {
-      const res = await plugin.run(context);
+      if (signal?.aborted) break;
+      const res = await runPlugin(plugin);
       await emitChecks(res);
     }
 
     // Bounded concurrency for independent read-only probes
     const queue = [...parallel];
     const workers = Array.from({ length: Math.min(concurrency, queue.length || 1) }, async () => {
-      while (queue.length) {
+      while (queue.length && !signal?.aborted) {
         const plugin = queue.shift();
         if (!plugin) break;
-        const res = await plugin.run(context);
+        const res = await runPlugin(plugin);
         await emitChecks(res);
       }
     });
@@ -79,11 +110,17 @@ class RepairRegistry {
   }
   register(repair) {
     if (!repair || typeof repair.id !== 'string') throw new Error('Repair plugin requires an id.');
-    this.repairs.set(repair.id, repair);
+    this.repairs.set(repair.id, { risk: 'reversible', ...repair });
     return this;
   }
   get(id) { return this.repairs.get(id) || null; }
+  has(id) { return this.repairs.has(id); }
   list() { return [...this.repairs.values()]; }
+  async execute(id, context = {}) {
+    const repair = this.get(id);
+    if (!repair || typeof repair.run !== 'function') throw new Error(`Repair "${id}" is not registered.`);
+    return repair.run(context);
+  }
 }
 
 module.exports = { ACTION_IDS, MUTATING_REPAIR_ACTIONS, CheckRegistry, RepairRegistry };

@@ -38,12 +38,13 @@ test('Windows installer check matches the Organisation field exactly and accepts
   assert.equal(windowsSubjectOk(''), false);
 });
 
-test('all recovery automation defaults are enabled by default while start prompt still lets users review', () => {
+test('standard recovery defaults are enabled safely while deep reset remains opt-in', () => {
   const root = tmp(); try {
     const s = new Store(root).get();
-    for (const k of ['autoDeviceTest', 'automaticZoomUpdates', 'automaticSafeMaintenance', 'maintenanceConsent', 'advancedResetEnabled', 'startZoomAfterCare', 'closeZoomFirst']) assert.equal(s[k], true, k);
-    assert.equal(s.recoveryProfile, 'deep');
-    assert.equal(s.settingsVersion, 4);
+    for (const k of ['autoDeviceTest', 'automaticZoomUpdates', 'automaticSafeMaintenance', 'maintenanceConsent', 'startZoomAfterCare', 'closeZoomFirst']) assert.equal(s[k], true, k);
+    assert.equal(s.advancedResetEnabled, false);
+    assert.equal(s.recoveryProfile, 'standard');
+    assert.equal(s.settingsVersion, 5);
   } finally { fs.rmSync(root, { recursive: true, force: true }); }
 });
 

@@ -11,17 +11,14 @@ const { checkZoomUpdate } = require('./zoom-update');
 const { meetingHealthChecks } = require('./system-health');
 const { OFFICIAL } = require('./links');
 const { clockSkewCheck, tlsIssuerCheck, udpMediaProbe } = require('./media-probes');
+const { networkQuality } = require('./network-quality');
+const { CheckRegistry } = require('./registry');
+const { check } = require('./check-model');
 
 const isMac = process.platform === 'darwin';
 const isWindows = process.platform === 'win32';
 const home = os.homedir();
 const exists = p => { try { return fs.existsSync(p); } catch { return false; } };
-
-function check(id, name, status, detail, recommendation = '', category = 'system', meta = undefined) {
-  const out = { id, name, status, detail, recommendation, category, testedAt: new Date().toISOString() };
-  if (meta) out.meta = meta;
-  return out;
-}
 
 function getZoomInstallCandidates(platform = process.platform, env = process.env, userHome = os.homedir()) {
   if (platform === 'darwin') {
@@ -167,11 +164,48 @@ function memoryCheck({ platform = process.platform, readVmStat = null } = {}) {
   return { total, free, method: 'os.freemem' };
 }
 
+async function memoryCheckAsync({ platform = process.platform, readVmStat = null } = {}) {
+  const total = os.totalmem() / (1024 ** 3);
+  if (platform === 'darwin') {
+    try {
+      const raw = readVmStat ? await readVmStat() : await command('/usr/bin/vm_stat', [], 1500);
+      const available = parseMacVmStat(raw);
+      if (available !== null) return { total, free: Math.min(total, available), method: 'vm_stat' };
+    } catch { /* fall back to os.freemem */ }
+  }
+  const free = os.freemem() / (1024 ** 3);
+  return { total, free, method: 'os.freemem' };
+}
+
 function diskCheck() {
   try {
     const s = fs.statfsSync(home);
     return { free: (s.bavail * s.bsize) / (1024 ** 3), total: (s.blocks * s.bsize) / (1024 ** 3) };
   } catch { return null; }
+}
+
+async function diskCheckAsync() {
+  try {
+    const s = await fs.promises.statfs(home);
+    return { free: (s.bavail * s.bsize) / (1024 ** 3), total: (s.blocks * s.bsize) / (1024 ** 3) };
+  } catch { return diskCheck(); }
+}
+
+async function dnsLookupWithTimeout(hostname, timeoutMs = 4200, signal = null) {
+  if (signal?.aborted) return null;
+  let timer = null;
+  try {
+    const lookup = dns.lookup(hostname);
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error('timeout')), timeoutMs);
+      if (typeof timer.unref === 'function') timer.unref();
+    });
+    return await Promise.race([lookup, timeout]);
+  } catch {
+    return null;
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 const MAC_NAMES = { 11: 'Big Sur', 12: 'Monterey', 13: 'Ventura', 14: 'Sonoma', 15: 'Sequoia', 26: 'Tahoe' };
@@ -227,71 +261,112 @@ function osSummary() {
 
 const TOTAL_EXPECTED_CHECKS = 20;
 
-async function scan(onCheck = () => {}) {
-  const checks = [];
-  const emit = async item => { checks.push(item); await onCheck(item, checks.length, TOTAL_EXPECTED_CHECKS); };
-
-  // Phase 1: Parallel independent local & network probes
-  const [zoom, dnsResult, primary, support, healthItems] = await Promise.all([
-    detectZoom(),
-    Promise.race([dns.lookup('zoom.us'), new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4200))]).catch(() => null),
-    tlsProbe('zoom.us'),
-    tlsProbe('support.zoom.com'),
-    meetingHealthChecks()
-  ]);
-
-  await emit(check('install', 'Zoom installation', zoom.installed ? 'pass' : 'warn', zoom.installed ? `Zoom detected${zoom.version ? ` · version ${zoom.version}` : ''}.` : 'No supported Zoom desktop installation found.', zoom.installed ? 'MiPnP+ PRO 1132 VETO checks the current public Zoom release automatically.' : 'Install the official Zoom Workplace client.', 'zoom'));
-  zoom.update = await checkZoomUpdate(zoom);
-  const updateStatus = zoom.update.status === 'update-available' ? 'warn' : zoom.update.status === 'current' ? 'pass' : 'info';
-  const updateDetail = zoom.update.status === 'current' ? `Zoom ${zoom.update.currentVersion} is current against Zoom’s public ${zoom.update.latestVersion} release.`
-    : zoom.update.status === 'update-available' ? `Zoom ${zoom.update.currentVersion} is behind the public ${zoom.update.latestVersion} release.`
-    : zoom.update.status === 'not-installed' ? 'No Zoom installation was found to check.'
-    : zoom.update.detail || 'Zoom’s public release could not be verified. No version has been assumed.';
-  await emit(check('zoom-update', 'Zoom version & updates', updateStatus, updateDetail, zoom.update.status === 'update-available' ? 'The official Zoom installer can be prepared automatically.' : '', 'zoom'));
-  await emit(check('running', 'Zoom process', zoom.running ? 'warn' : 'pass', zoom.running ? 'Zoom is still running; repairs that need Zoom closed were skipped.' : 'Zoom is closed; repairs can run safely.', zoom.running ? 'Quit Zoom and run again.' : '', 'zoom'));
-
-  const caches = getCacheCandidates().filter(exists);
-  await emit(check('cache', 'Repairable app cache', 'pass', caches.length ? `${caches.length} known cache location(s) found. No login data or recordings selected.` : 'No eligible Zoom cache directories detected.', caches.length ? 'Optional: use Backup & Refresh Cache if Zoom is closed.' : '', 'zoom'));
-
-  const mem = memoryCheck();
-  await emit(check('memory', 'Available memory', mem.free < 1.0 ? 'warn' : 'pass', `${mem.free.toFixed(1)} GB available of ${mem.total.toFixed(1)} GB installed.`, mem.free < 1.0 ? 'Close heavy background applications before your meeting.' : '', 'system'));
-
-  const disk = diskCheck();
-  await emit(check('storage', 'Free storage', !disk ? 'info' : disk.free < 2 ? 'warn' : 'pass', disk ? `${disk.free.toFixed(1)} GB available.` : 'Storage information was not available.', disk && disk.free < 2 ? 'Free at least 2 GB before updating or recording.' : '', 'system'));
-
-  const cpus = os.cpus().length;
-  await emit(check('cpu', 'Processor capacity', cpus < 2 ? 'warn' : 'pass', `${cpus} logical processor(s) available.`, cpus < 2 ? 'Consider a device with more processing capacity for video meetings.' : '', 'system'));
-
-  await emit(check('dns', 'Zoom DNS resolution', dnsResult ? 'pass' : 'fail', dnsResult ? 'zoom.us resolved through the system DNS resolver.' : 'Could not resolve zoom.us.', dnsResult ? '' : 'Check DNS, VPN, captive portals and network settings.', 'network'));
-  await emit(check('secure', 'HTTPS/TLS connectivity', primary.ok ? 'pass' : 'fail', primary.ok ? 'Verified HTTPS/TLS connection to zoom.us.' : `Secure connection failed: ${primary.reason}`, primary.ok ? '' : 'Check firewall, proxy, system clock or VPN settings.', 'network'));
-  await emit(check('support', 'Zoom support access', support.ok ? 'pass' : 'warn', support.ok ? 'Verified HTTPS/TLS connection to Zoom Support.' : `Support connection failed: ${support.reason}`, support.ok ? '' : 'You may need another network to send a Zoom support report.', 'network'));
-
-  // Phase 2: Parallel next-gen media, clock, TLS-issuer, and network quality probes
-  let network = null;
-  if (primary.ok) {
-    const [q, clock, issuer, udp] = await Promise.all([
-      require('./network-quality').networkQuality(),
-      clockSkewCheck(),
-      tlsIssuerCheck(),
-      udpMediaProbe()
-    ]);
-    network = { ...q.metrics, udp_reachable: udp.meta?.reachable ?? null, ssl_inspection: issuer.meta?.ssl_inspection ?? false, clock_skew_s: clock.meta?.skew_seconds ?? null };
-    for (const c of q.checks) await emit(c);
-    await emit(clock);
-    await emit(issuer);
-    await emit(udp);
-  } else {
-    for (const [id, name] of [['latency', 'Latency to Zoom'], ['jitter', 'Connection stability (jitter)'], ['bandwidth', 'Download speed to Zoom']]) {
-      await emit(check(id, name, 'info', 'Not measured: secure connection to zoom.us failed.', '', 'network'));
+function createDefaultCheckRegistry() {
+  const reg = new CheckRegistry();
+  reg.register({
+    id: 'zoom-local',
+    name: 'Zoom installation & updates',
+    category: 'zoom',
+    parallel: false,
+    async run(ctx) {
+      const zoom = ctx.existingZoom || await detectZoom();
+      ctx.zoom = zoom;
+      const items = [
+        check('install', 'Zoom installation', zoom.installed ? 'pass' : 'warn', zoom.installed ? `Zoom detected${zoom.version ? ` · version ${zoom.version}` : ''}.` : 'No supported Zoom desktop installation found.', zoom.installed ? 'MiPnP+ PRO 1132 VETO checks the current public Zoom release automatically.' : 'Install the official Zoom Workplace client.', 'zoom')
+      ];
+      zoom.update = await checkZoomUpdate(zoom);
+      const updateStatus = zoom.update.status === 'update-available' ? 'warn' : zoom.update.status === 'current' ? 'pass' : 'info';
+      const updateDetail = zoom.update.status === 'current' ? `Zoom ${zoom.update.currentVersion} is current against Zoom’s public ${zoom.update.latestVersion} release.`
+        : zoom.update.status === 'update-available' ? `Zoom ${zoom.update.currentVersion} is behind the public ${zoom.update.latestVersion} release.`
+        : zoom.update.status === 'not-installed' ? 'No Zoom installation was found to check.'
+        : zoom.update.detail || 'Zoom’s public release could not be verified. No version has been assumed.';
+      items.push(check('zoom-update', 'Zoom version & updates', updateStatus, updateDetail, zoom.update.status === 'update-available' ? 'The official Zoom installer can be prepared automatically.' : '', 'zoom'));
+      items.push(check('running', 'Zoom process', zoom.running ? 'warn' : 'pass', zoom.running ? 'Zoom is still running; repairs that need Zoom closed were skipped.' : 'Zoom is closed; repairs can run safely.', zoom.running ? 'Quit Zoom and run again.' : '', 'zoom'));
+      const caches = getCacheCandidates().filter(exists);
+      items.push(check('cache', 'Repairable app cache', 'pass', caches.length ? `${caches.length} known cache location(s) found. No login data or recordings selected.` : 'No eligible Zoom cache directories detected.', caches.length ? 'Optional: use Backup & Refresh Cache if Zoom is closed.' : '', 'zoom'));
+      return items;
     }
-    const clock = await clockSkewCheck();
-    await emit(clock);
-    await emit(check('tls-issuer', 'TLS certificate integrity', 'info', 'Not measured: secure connection to zoom.us failed.', '', 'network'));
-    await emit(check('media-udp', 'UDP media path (STUN)', 'info', 'Not measured: zoom.us unreachable.', '', 'network'));
-  }
+  });
+  reg.register({
+    id: 'resources',
+    name: 'System resources',
+    category: 'system',
+    parallel: true,
+    async run() {
+      const [mem, disk] = await Promise.all([memoryCheckAsync(), diskCheckAsync()]);
+      const cpus = os.cpus().length;
+      return [
+        check('memory', 'Available memory', mem.free < 1.0 ? 'warn' : 'pass', `${mem.free.toFixed(1)} GB available of ${mem.total.toFixed(1)} GB installed.`, mem.free < 1.0 ? 'Close heavy background applications before your meeting.' : '', 'system'),
+        check('storage', 'Free storage', !disk ? 'info' : disk.free < 2 ? 'warn' : 'pass', disk ? `${disk.free.toFixed(1)} GB available.` : 'Storage information was not available.', disk && disk.free < 2 ? 'Free at least 2 GB before updating or recording.' : '', 'system'),
+        check('cpu', 'Processor capacity', cpus < 2 ? 'warn' : 'pass', `${cpus} logical processor(s) available.`, cpus < 2 ? 'Consider a device with more processing capacity for video meetings.' : '', 'system')
+      ];
+    }
+  });
+  reg.register({
+    id: 'connectivity',
+    name: 'DNS, TLS, and media path',
+    category: 'network',
+    parallel: true,
+    timeoutMs: 22000,
+    async run(ctx) {
+      const [dnsResult, primary, support] = await Promise.all([
+        dnsLookupWithTimeout('zoom.us', 4200, ctx.signal),
+        tlsProbe('zoom.us'),
+        tlsProbe('support.zoom.com')
+      ]);
+      const items = [
+        check('dns', 'Zoom DNS resolution', dnsResult ? 'pass' : 'fail', dnsResult ? 'zoom.us resolved through the system DNS resolver.' : 'Could not resolve zoom.us.', dnsResult ? '' : 'Check DNS, VPN, captive portals and network settings.', 'network'),
+        check('secure', 'HTTPS/TLS connectivity', primary.ok ? 'pass' : 'fail', primary.ok ? 'Verified HTTPS/TLS connection to zoom.us.' : `Secure connection failed: ${primary.reason}`, primary.ok ? '' : 'Check firewall, proxy, system clock or VPN settings.', 'network'),
+        check('support', 'Zoom support access', support.ok ? 'pass' : 'warn', support.ok ? 'Verified HTTPS/TLS connection to Zoom Support.' : `Support connection failed: ${support.reason}`, support.ok ? '' : 'You may need another network to send a Zoom support report.', 'network')
+      ];
+      if (primary.ok) {
+        const [q, clock, issuer, udp] = await Promise.all([
+          networkQuality({ signal: ctx.signal }),
+          clockSkewCheck({ signal: ctx.signal }),
+          tlsIssuerCheck(),
+          udpMediaProbe({ signal: ctx.signal })
+        ]);
+        ctx.network = { ...q.metrics, udp_reachable: udp.meta?.reachable ?? null, ssl_inspection: issuer.meta?.ssl_inspection ?? false, clock_skew_s: clock.meta?.skew_seconds ?? null };
+        items.push(...q.checks, clock, issuer, udp);
+      } else {
+        for (const [id, name] of [['latency', 'Latency to Zoom'], ['jitter', 'Connection stability (jitter)'], ['bandwidth', 'Download speed to Zoom']]) {
+          items.push(check(id, name, 'info', 'Not measured: secure connection to zoom.us failed.', '', 'network'));
+        }
+        const clock = await clockSkewCheck({ tlsReason: primary.reason, signal: ctx.signal });
+        items.push(clock);
+        items.push(check('tls-issuer', 'TLS certificate integrity', 'info', 'Not measured: secure connection to zoom.us failed.', '', 'network'));
+        items.push(check('media-udp', 'UDP media path (STUN)', 'info', 'Not measured: zoom.us unreachable.', '', 'network'));
+      }
+      return items;
+    }
+  });
+  reg.register({
+    id: 'meeting-health',
+    name: 'Meeting health checks',
+    category: 'system',
+    parallel: true,
+    async run() {
+      return meetingHealthChecks();
+    }
+  });
+  return reg;
+}
 
-  for (const item of healthItems) await emit(item);
-  return { checks, zoom, network, summary: osSummary(), at: new Date().toISOString() };
+async function scan(onCheck = () => {}, options = {}) {
+  const ctx = {
+    existingZoom: options.existingZoom || null,
+    zoom: null,
+    network: null,
+    signal: options.signal || null
+  };
+  const reg = options.registry || createDefaultCheckRegistry();
+  const checks = await reg.runAll({
+    context: ctx,
+    signal: options.signal || null,
+    concurrency: 3,
+    onCheck: async (item, index) => onCheck(item, index, TOTAL_EXPECTED_CHECKS)
+  });
+  return { checks, zoom: ctx.zoom || await detectZoom(), network: ctx.network, summary: osSummary(), at: new Date().toISOString() };
 }
 
 // Prevent overlapping guidance checks from double-penalizing the same low-RAM/CPU/storage condition.

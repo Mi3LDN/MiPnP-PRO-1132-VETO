@@ -27,7 +27,36 @@ const C = {
 const statusColour = st => ({ passed: C.green, warning: C.amber, deferred: C.amber, failed: C.red, skipped: C.dim })[st] || (s => s);
 const readinessColour = n => n === 100 ? C.green : n >= 75 ? C.amber : C.red;
 
+const args = new Set(process.argv.slice(2));
+const jsonMode = args.has('--json');
+const quietMode = args.has('--quiet') || jsonMode;
+const showHelp = args.has('--help') || args.has('-h');
+
+function exitCodeForOutcome(outcome) {
+  if (outcome === 'Ready') return 0;
+  if (outcome === 'Incomplete' || outcome === 'Cancelled') return 1;
+  return 2; // Needs attention / Deferred (actionable for MDM/fleet scripts)
+}
+
 async function run() {
+  if (showHelp) {
+    console.log([
+      `MiPnP+ PRO 1132 VETO v${require('./package.json').version} — Read-Only CLI Diagnostic Runner`,
+      '',
+      'Usage: node cli.js [options]',
+      '  --json          Output redacted diagnostic report JSON to stdout',
+      '  --quiet         Suppress live per-task progress lines',
+      '  --open-report   Open the generated summary PDF when finished',
+      '  -h, --help      Show this help message',
+      '',
+      'Exit codes:',
+      '  0  Ready (all checks passed)',
+      '  2  Needs attention or Deferred (actionable findings)',
+      '  1  Incomplete, cancelled, or runtime error'
+    ].join('\n'));
+    return;
+  }
+
   const root = resolveStateRoot();
   fs.mkdirSync(root, { recursive: true, mode: 0o700 });
   const store = new Store(root);
@@ -44,15 +73,24 @@ async function run() {
     record: item => store.record(item)
   };
   const engine = new AutonomousEngine(root, safeStore, { networkPreflight, mediaPermissions });
-  console.log('\n' + ansiBanner({ colour: useColour, columns: process.stdout.columns || 80, version: require('./package.json').version }));
-  console.log('\n  ' + C.silver('READ-ONLY DIAGNOSTIC RUN (QUICK PREFLIGHT)'));
-  console.log('==============================================\n');
-  engine.on('event', e => {
-    if (e.status === 'running') return;
-    console.log(`${C.dim(new Date(e.timestamp_utc).toLocaleTimeString().padEnd(12))} ${statusColour(e.status)(statusLabel(e.status).padEnd(5))} ${e.task_label.padEnd(37)} ${redact(e.detail).slice(0, 110)}`);
-  });
+  if (!quietMode) {
+    console.log('\n' + ansiBanner({ colour: useColour, columns: process.stdout.columns || 80, version: require('./package.json').version }));
+    console.log('\n  ' + C.silver('READ-ONLY DIAGNOSTIC RUN (QUICK PREFLIGHT)'));
+    console.log('==============================================\n');
+    engine.on('event', e => {
+      if (e.status === 'running') return;
+      console.log(`${C.dim(new Date(e.timestamp_utc).toLocaleTimeString().padEnd(12))} ${statusColour(e.status)(statusLabel(e.status).padEnd(5))} ${e.task_label.padEnd(37)} ${redact(e.detail).slice(0, 110)}`);
+    });
+  }
   const result = await engine.run({ profile: 'quick' });
   const pdf = engine.reports.exportFile(result.run_id, 'pdf');
+
+  if (jsonMode) {
+    process.stdout.write(JSON.stringify(result, null, 2) + '\n');
+    process.exitCode = exitCodeForOutcome(result.outcome);
+    return;
+  }
+
   const checks = Array.isArray(result.checks) ? result.checks : [];
   const checkColour = st => ({ pass: C.green, warn: C.amber, fail: C.red, info: C.silver })[st] || C.dim;
   const checkTag = st => ({ pass: '[PASS]', warn: '[WARN]', fail: '[FAIL]', info: '[INFO]' })[st] || '[----]';
@@ -81,14 +119,18 @@ async function run() {
   console.log(`\n RUN ID:    ${result.run_id}`);
   console.log(` PDF:       ${pdf}`);
   console.log(C.dim('══════════════════════════════════════════════════════════\n'));
-  if (process.argv.includes('--open-report')) {
+  if (args.has('--open-report')) {
     const opener = process.platform === 'darwin' ? ['open', [pdf]]
       : process.platform === 'win32' ? ['cmd.exe', ['/c', 'start', '', '"' + pdf + '"']]
       : ['xdg-open', [pdf]];
     try { const proc = spawn(opener[0], opener[1], { detached: true, stdio: 'ignore' }); proc.unref(); }
     catch { console.log('Open the PDF path above to review the report.'); }
   }
-  process.exitCode = result.outcome === 'Incomplete' ? 1 : 0;
+  process.exitCode = exitCodeForOutcome(result.outcome);
 }
 
-run().catch(e => { console.error('Diagnostic runner failed:', e.message); process.exitCode = 1; });
+if (require.main === module) {
+  run().catch(e => { console.error('Diagnostic runner failed:', e.message); process.exitCode = 1; });
+}
+
+module.exports = { exitCodeForOutcome, statusLabel };

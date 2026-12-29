@@ -20,11 +20,12 @@
   let historyItems = [];
   let appUpdate = null;
   let runChoices = null;
-  let selectedProfile = 'deep';
+  let selectedProfile = 'standard';
   let systemInfo = null;
   const media = { camera: null, mic: null, ctx: null, raf: null, peak: 0 };
 
-  const AUTOMATION_NAMES = {
+  const UIH = window.VetoUiHelpers || {};
+  const AUTOMATION_NAMES = UIH.AUTOMATION_NAMES || {
     devices: 'Automated device check',
     closeZoom: 'Close Zoom',
     updates: 'Zoom updates',
@@ -33,18 +34,18 @@
     launch: 'Start Zoom'
   };
 
-  const PROFILE_PRESETS = {
+  const PROFILE_PRESETS = UIH.PROFILE_PRESETS || {
     quick: { closeZoom: false, endMeeting: false, updates: false, cache: false, deep: false, launch: false, devices: false },
     standard: { closeZoom: true, endMeeting: false, updates: true, cache: true, deep: false, launch: true, devices: true },
     deep: { closeZoom: true, endMeeting: false, updates: true, cache: true, deep: true, launch: true, devices: true }
   };
 
-  const escapeHTML = v => String(v ?? '').replace(/[&<>"']/g, x => ({
+  const escapeHTML = UIH.escapeHTML || (v => String(v ?? '').replace(/[&<>"']/g, x => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-  }[x]));
+  }[x])));
 
   // One colour rule everywhere: 100 green, 75-99 amber, below 75 red.
-  const toneFor = n => (n === null || n === undefined || Number.isNaN(n)) ? 'none' : n >= 100 ? 'pass' : n >= 75 ? 'warn' : 'fail';
+  const toneFor = UIH.toneFor || (n => (n === null || n === undefined || Number.isNaN(n)) ? 'none' : n >= 100 ? 'pass' : n >= 75 ? 'warn' : 'fail');
 
   function notify(message, error = false) {
     const div = document.createElement('div');
@@ -585,8 +586,12 @@
     const box = $('triage-panel');
     const triage = report?.triage;
     if (!triage?.primaryDiagnosis) { box.hidden = true; return; }
-    const p = triage.primaryDiagnosis;
     box.hidden = false;
+    if (window.VetoTriageRenderer?.renderTriageHtml) {
+      box.innerHTML = window.VetoTriageRenderer.renderTriageHtml(triage, L);
+      return;
+    }
+    const p = triage.primaryDiagnosis;
     const actionsHtml = (triage.actionPlan || []).map(a =>
       `<button type="button" class="secondary" data-action-type="${escapeHTML(a.actionType || '')}" data-action-target="${escapeHTML(a.actionTarget || '')}">${escapeHTML(t(a.title))}</button>`
     ).join('');
@@ -773,7 +778,7 @@
   };
 
   function applyProfileToDialog(profileName) {
-    selectedProfile = PROFILE_PRESETS[profileName] ? profileName : 'deep';
+    selectedProfile = PROFILE_PRESETS[profileName] ? profileName : 'standard';
     const preset = PROFILE_PRESETS[selectedProfile];
     for (const [k, [id]] of Object.entries(RUN_OPTIONS)) {
       $(id).checked = Boolean(preset[k]);
@@ -1400,6 +1405,16 @@
     api.onComplete(onComplete);
     api.onToast(e => notify(tr(e.title) + ': ' + tr(e.body), e.level === 'error'));
     api.onManual(addManual);
+    if (api.onUpdate) {
+      api.onUpdate(info => {
+        const msg = UIH.formatDownloadProgress ? UIH.formatDownloadProgress(info) : '';
+        if (msg && $('live-text')) $('live-text').textContent = tr(msg);
+        if (info?.status === 'downloading' && Number.isFinite(info.pct) && $('progress-fill') && $('progress-label')) {
+          $('progress-fill').style.width = `${info.pct}%`;
+          $('progress-label').textContent = `${info.pct}%`;
+        }
+      });
+    }
     if (api.onAppUpdate) api.onAppUpdate(showUpdate);
 
     const data = await safeCall(() => api.bootstrap(), 'Could not access the diagnostic service');

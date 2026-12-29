@@ -106,10 +106,23 @@ function setupTray() {
 }
 
 function buildWindow() {
-  const area = screen.getDisplayNearestPoint(screen.getCursorScreenPoint()).workArea;
+  const savedBounds = store?.get().windowBounds;
+  const anchorPoint = savedBounds
+    ? { x: savedBounds.x + Math.round(savedBounds.width / 2), y: savedBounds.y + Math.round(savedBounds.height / 2) }
+    : screen.getCursorScreenPoint();
+  const area = screen.getDisplayNearestPoint(anchorPoint).workArea;
+  const fallback = fitWindow(area);
+  const initialBounds = savedBounds && savedBounds.width <= area.width && savedBounds.height <= area.height
+    ? {
+      width: Math.max(Math.min(900, area.width), savedBounds.width),
+      height: Math.max(Math.min(660, area.height), savedBounds.height),
+      x: Math.max(area.x, Math.min(savedBounds.x, area.x + area.width - savedBounds.width)),
+      y: Math.max(area.y, Math.min(savedBounds.y, area.y + area.height - savedBounds.height))
+    }
+    : fallback;
   window = new BrowserWindow({
     title: APP_NAME,
-    ...fitWindow(area),
+    ...initialBounds,
     minWidth: Math.min(900, area.width),
     minHeight: Math.min(660, area.height),
     backgroundColor: '#16181D',
@@ -126,9 +139,21 @@ function buildWindow() {
     }
   });
   watchDisplays(window, screen);
+  let boundsTimer = null;
+  const persistBounds = () => {
+    if (!window || window.isDestroyed() || window.isMinimized() || window.isMaximized() || !store) return;
+    if (boundsTimer) clearTimeout(boundsTimer);
+    boundsTimer = setTimeout(() => {
+      if (!window || window.isDestroyed() || !store) return;
+      try { store.patch({ windowBounds: window.getBounds() }); } catch {}
+    }, 400);
+  };
+  window.on('resize', persistBounds);
+  window.on('move', persistBounds);
   window.loadFile(path.join(__dirname, 'renderer', 'index.html'));
   window.once('ready-to-show', () => window.show());
   window.on('close', event => {
+    if (boundsTimer) clearTimeout(boundsTimer);
     if (!isQuitting && store?.get().minimizeToTray && tray) {
       event.preventDefault();
       window.hide();
@@ -244,8 +269,10 @@ async function prepareUpdate(automatic = false, knownUpdate = null, { authorised
     if (!zoom.installed) throw new Error('Zoom is not installed. Use the official download link first.');
     const update = knownUpdate?.status === 'update-available' ? knownUpdate : await checkZoomUpdate(zoom);
     if (update.status !== 'update-available') return { status: update.status, message: update.detail || 'No verified update available.' };
-    push('update', { status: 'downloading', version: update.latestVersion });
-    const staged = await stageZoomInstaller(app.getPath('userData'), update);
+    push('update', { status: 'downloading', version: update.latestVersion, pct: 0, received: 0, total: null });
+    const staged = await stageZoomInstaller(app.getPath('userData'), update, {
+      onProgress: progress => push('update', { status: 'downloading', version: update.latestVersion, ...progress })
+    });
     logManual('zoom-update', `Signature-verified official Zoom ${staged.version} installer staged`, { version: staged.version });
     if (await zoomRunning()) {
       pendingInstaller = { ...staged, authorised };
@@ -325,6 +352,7 @@ function register() {
   handler('run:list', () => engine.reports.list().slice(0, 50));
   handler('run:detail', id => engine.reports.get(id));
   handler('run:export', async (id, format) => {
+    if (format === 'pdf' && localizing.has(id)) await localizing.get(id);
     const source = engine.reports.exportFile(id, format);
     if (!fs.existsSync(source)) throw new Error('Report file is not available.');
     const result = await dialog.showSaveDialog(window, {
@@ -338,6 +366,7 @@ function register() {
     return { cancelled: false };
   });
   handler('run:open', async (id, format) => {
+    if (format === 'pdf' && localizing.has(id)) await localizing.get(id);
     const source = engine.reports.exportFile(id, format);
     if (!fs.existsSync(source)) throw new Error('Report file is not available.');
     const error = await shell.openPath(source);

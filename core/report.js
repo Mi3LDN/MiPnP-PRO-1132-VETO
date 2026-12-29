@@ -8,12 +8,20 @@ const { pdfSummary } = require('./summary-pdf');
 function redact(value) {
   const home = os.homedir();
   let result = String(value ?? '');
-  if (home && home !== '/') result = result.split(home).join('~');
+  if (home && home !== '/') {
+    const escapedHome = home.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    result = result.replace(new RegExp(escapedHome, process.platform === 'win32' ? 'gi' : 'g'), '~');
+  }
   // IPv4 addresses, but not four-part version numbers such as "Zoom 7.2.5.123" or "7.2.5.1 -> 7.2.6.124".
   result = result.replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, (match, offset, all) => {
     if (!match.split('.').every(part => Number(part) <= 255)) return match;
     const before = all.slice(Math.max(0, offset - 24), offset), after = all.slice(offset + match.length, offset + match.length + 6);
     if (/(?:\bv|\bversion|\bzoom|->|→)\s*$/i.test(before) || /^\s*(?:->|→)/.test(after)) return match;
+    return '[IP REDACTED]';
+  });
+  // IPv6 addresses (full or compressed with >=2 colons, excluding ISO timestamps like 12:34:56).
+  result = result.replace(/\b(?:[0-9a-f]{1,4}:){2,7}[0-9a-f]{1,4}\b|\b(?:[0-9a-f]{1,4}:){1,6}:[0-9a-f]{0,4}\b/gi, match => {
+    if (/^\d{2}:\d{2}:\d{2}$/.test(match)) return match;
     return '[IP REDACTED]';
   });
   result = result.replace(/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g, '[EMAIL REDACTED]');
